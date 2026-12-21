@@ -4,11 +4,11 @@ import CourseLock from "../components/CourseLock";
 import Layout from "../components/Layout";
 import LessonVideo from "../components/LessonVideo";
 import TimeZoneSelect from "../components/TimeZoneSelect";
+import WeekCarousel from "../components/WeekCarousel";
 import { fetchCourseSession, saveProgress, saveTimeZone, type CourseSession } from "../lib/api";
 import {
   COURSE_RESOURCES,
   COURSE_WEEKS,
-  GROWTH_PILLARS,
   type WeekLesson,
 } from "../../shared/course";
 
@@ -116,16 +116,16 @@ export default function CoursePage() {
 
   return (
     <Layout dark signedIn>
-      {/* Progress Banner */}
+      {/* Compact progress header */}
       <section className="border-b border-white/10 bg-charcoal-2/80">
-        <div className="mx-auto max-w-6xl px-5 py-8">
+        <div className="mx-auto max-w-6xl px-5 py-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue-bright">
-                BeFulfilled Master Class · Self-Paced
+                BeFulfilled Master Class
               </p>
               <h1 className="mt-1 font-serif text-3xl text-cream sm:text-4xl">
-                {session.firstName ? `Welcome back, ${session.firstName}` : "Your 12-Week Class Dashboard"}
+                {session.firstName ? `Welcome back, ${session.firstName}` : "Your 12-Week Class"}
               </h1>
             </div>
             <div className="w-full sm:w-72">
@@ -141,7 +141,7 @@ export default function CoursePage() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Course completion progress"
-                className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white/10"
+                className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10"
               >
                 <div
                   className="h-full rounded-full transition-all duration-500"
@@ -153,7 +153,7 @@ export default function CoursePage() {
               </div>
             </div>
           </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/10 pt-3">
             <TimeZoneSelect
               id="course-timezone"
               label="Weekly 7 AM check-in time zone:"
@@ -170,183 +170,99 @@ export default function CoursePage() {
         </div>
       </section>
 
-      {/* Main Course Player + 12-Week Selector */}
-      <section className="mx-auto max-w-6xl px-5 py-10">
-        <div className="grid gap-8 lg:grid-cols-[1.45fr_0.85fr]">
-          {/* Active Week Video + Reflection */}
-          <div>
-            <LessonVideo
-              lessonId={currentWeek.id}
-              title={`Week ${currentWeek.week}: ${currentWeek.title}`}
-              poster={currentWeek.image}
-            />
+      {/* Focused player above the 12-week carousel */}
+      <section className="mx-auto min-w-0 max-w-6xl overflow-hidden px-5 py-8 sm:py-10">
+        <div className="mx-auto max-w-4xl">
+          <LessonVideo
+            lessonId={currentWeek.id}
+            title={`Week ${currentWeek.week}: ${currentWeek.title}`}
+            poster={currentWeek.image}
+          />
 
-            <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
-                  {currentWeek.pillar} · {currentWeek.pillarName} · Week{" "}{currentWeek.week} · {currentWeek.duration}
-                </p>
-                <h2 className="mt-1 font-serif text-3xl text-cream sm:text-4xl">
-                  {currentWeek.title}
-                </h2>
-              </div>
-
-              <button
-                type="button"
-                disabled={savingWeek === currentWeek.week}
-                onClick={() => toggleWeekComplete(currentWeek.week)}
-                className={
-                  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition " +
-                  (isCurrentComplete
-                    ? "border border-bf-blue-bright/50 bg-bf-blue/20 text-bf-ice hover:bg-bf-blue/30"
-                    : "bg-bf-blue text-white shadow-md shadow-bf-blue/25 hover:bg-bf-blue-hover")
-                }
-              >
-                {isCurrentComplete ? "✓ Week Complete" : `Mark Week ${currentWeek.week} Complete`}
-              </button>
-            </div>
-
-            {saveError && (
-              <p role="alert" className="mt-4 rounded-xl border border-red-400/35 bg-red-500/12 px-4 py-2.5 text-sm text-red-200">
-                {saveError}
-              </p>
-            )}
-
-            <div className="mt-6 space-y-5 rounded-2xl border border-white/10 bg-charcoal-2 p-6">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
-                  Lesson Focus
-                </p>
-                <p className="mt-2 text-sm leading-7 text-cream/82">{currentWeek.reflection}</p>
-              </div>
-
-              {currentWeek.quote && (
-                <blockquote className="border-l-2 border-bf-blue-bright pl-4 italic text-bf-ice/90">
-                  “{currentWeek.quote.text}”
-                  <footer className="mt-1 text-xs not-italic text-cream/60">
-                    — {currentWeek.quote.author}
-                  </footer>
-                </blockquote>
-              )}
-
-              <div className="rounded-xl border border-bf-blue-bright/25 bg-bf-blue/10 p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
-                  This Week&apos;s Journal Prompt
-                </p>
-                <p className="mt-1.5 text-sm leading-6 text-cream">{currentWeek.prompt}</p>
-              </div>
-            </div>
-
-            {/* Prev / Next Navigation */}
-            <div className="mt-6 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                disabled={currentWeek.week === 1}
-                onClick={() => setSelectedWeekNum((w) => Math.max(1, w - 1))}
-                className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-cream/85 transition hover:border-bf-blue-bright disabled:opacity-35"
-              >
-                ← Previous Week
-              </button>
-              <button
-                type="button"
-                disabled={currentWeek.week === 12}
-                onClick={() => setSelectedWeekNum((w) => Math.min(12, w + 1))}
-                className="rounded-full border border-bf-blue-bright/45 bg-bf-blue/15 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-bf-ice transition hover:bg-bf-blue hover:text-white disabled:opacity-35"
-              >
-                Next Week →
-              </button>
-            </div>
-
-            {/* Downloadable Printable Resources */}
-            <div className="mt-10">
+          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
-                Printable Resources
+                {currentWeek.pillarName} · Week{"\u00A0"}{currentWeek.week} · {currentWeek.duration}
               </p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {COURSE_RESOURCES.map((res) => (
-                  <a
-                    key={res.id}
-                    href={res.apiPath}
-                    className="bfmc-card flex items-center gap-4 rounded-2xl border border-white/10 bg-charcoal-2 p-4"
-                  >
-                    <img
-                      src={res.previewImage}
-                      alt={res.title}
-                      width={64}
-                      height={84}
-                      className="h-20 w-16 shrink-0 rounded border border-white/15 object-cover"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold text-bf-blue-bright">{res.subtitle}</p>
-                      <p className="mt-0.5 text-sm font-semibold text-cream">{res.title}</p>
-                      <span className="mt-1.5 inline-block text-xs text-bf-ice/80 underline underline-offset-4">
-                        Download PDF
-                      </span>
-                    </div>
-                  </a>
-                ))}
-              </div>
+              <h2 className="mt-1 font-serif text-3xl text-cream sm:text-4xl">
+                {currentWeek.title}
+              </h2>
             </div>
+
+            <button
+              type="button"
+              disabled={savingWeek === currentWeek.week}
+              onClick={() => toggleWeekComplete(currentWeek.week)}
+              className={
+                "inline-flex shrink-0 items-center justify-center gap-2 self-start whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition " +
+                (isCurrentComplete
+                  ? "border border-bf-blue-bright/50 bg-bf-blue/20 text-bf-ice hover:bg-bf-blue/30"
+                  : "bg-bf-blue text-white shadow-md shadow-bf-blue/25 hover:bg-bf-blue-hover")
+              }
+            >
+              {isCurrentComplete ? "✓ Week Complete" : `Mark Week\u00A0${currentWeek.week} Complete`}
+            </button>
           </div>
 
-          {/* 6 Pillars / 12 Weeks Sidebar */}
-          <aside aria-label="12-week course outline" className="space-y-4">
-            {GROWTH_PILLARS.map((pillar) => {
-              const pillarWeeks = COURSE_WEEKS.filter((w) => w.pillar === pillar.key);
-              return (
-                <div
-                  key={pillar.key}
-                  className="rounded-2xl border border-white/10 bg-charcoal-2 p-4"
-                >
-                  <div className="mb-3 flex items-center gap-2.5">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-bf-blue/25 text-xs font-bold text-bf-blue-bright">
-                      {pillar.letter}
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-ice">
-                      {pillar.name}
-                    </span>
-                  </div>
-                  <div className="space-y-2">
-                    {pillarWeeks.map((week) => {
-                      const active = week.week === currentWeek.week;
-                      const done = session.completedWeeks.includes(week.week);
-                      return (
-                        <button
-                          key={week.id}
-                          type="button"
-                          onClick={() => setSelectedWeekNum(week.week)}
-                          className={
-                            "flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition " +
-                            (active
-                              ? "border border-bf-blue-bright/60 bg-bf-blue/20 text-white"
-                              : "border border-transparent bg-charcoal/55 text-cream/80 hover:border-white/15 hover:text-white")
-                          }
-                        >
-                          <div className="min-w-0">
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bf-blue-bright">
-                              Week{" "}{week.week} · {week.duration}
-                            </p>
-                            <p className="truncate text-sm font-medium">{week.title}</p>
-                          </div>
-                          <span
-                            aria-label={done ? "Completed" : "Not completed"}
-                            className={
-                              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs " +
-                              (done
-                                ? "border-bf-blue-bright bg-bf-blue text-white"
-                                : "border-white/20 text-transparent")
-                            }
-                          >
-                            ✓
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </aside>
+          {saveError && (
+            <p role="alert" className="mt-4 rounded-xl border border-red-400/35 bg-red-500/12 px-4 py-2.5 text-sm text-red-200">
+              {saveError}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-8 min-w-0">
+          <WeekCarousel
+            activeWeek={currentWeek.week}
+            completedWeeks={session.completedWeeks}
+            onSelect={(week) => setSelectedWeekNum(week.week)}
+          />
+        </div>
+
+        <div className="mx-auto mt-8 max-w-4xl space-y-5 rounded-2xl border border-white/10 bg-charcoal-2 p-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
+              Lesson Focus
+            </p>
+            <p className="mt-2 text-sm leading-7 text-cream/82">{currentWeek.reflection}</p>
+          </div>
+
+          {currentWeek.quote && (
+            <blockquote className="border-l-2 border-bf-blue-bright pl-4 italic text-bf-ice/90">
+              “{currentWeek.quote.text}”
+              <footer className="mt-1 text-xs not-italic text-cream/60">
+                — {currentWeek.quote.author}
+              </footer>
+            </blockquote>
+          )}
+
+          <div className="rounded-xl border border-bf-blue-bright/25 bg-bf-blue/10 p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
+              This Week&apos;s Journal Prompt
+            </p>
+            <p className="mt-1.5 text-sm leading-6 text-cream">{currentWeek.prompt}</p>
+          </div>
+        </div>
+
+        {/* Compact companion download bar */}
+        <div className="mx-auto mt-6 flex max-w-4xl flex-col gap-2 rounded-xl border border-white/10 bg-charcoal-2/60 px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-5">
+          <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-bf-ice/70">
+            Companion PDFs
+          </span>
+          <div className="flex flex-wrap gap-x-5 gap-y-1.5">
+            {COURSE_RESOURCES.map((res) => (
+              <a
+                key={res.id}
+                href={res.apiPath}
+                className="inline-flex items-center gap-1.5 text-cream/85 underline-offset-4 transition hover:text-white hover:underline"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 text-bf-blue-bright" aria-hidden="true">
+                  <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />
+                </svg>
+                {res.title}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </Layout>

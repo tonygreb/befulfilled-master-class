@@ -297,7 +297,7 @@ export function findWeekLesson(lessonId: string): WeekLesson | null {
   return COURSE_WEEKS.find((w) => w.id === lessonId) ?? null;
 }
 
-export const COPYRIGHT = "© 2026 Tony Grebmeier / TAEO, LLC. All rights reserved.";
+export const COPYRIGHT = "© 2026 TAEO, LLC. All rights reserved.";
 
 export const EDUCATIONAL_DISCLAIMER =
   "Educational content only. This master class is for personal growth and informational purposes and is not medical, psychological, financial, or legal advice. Individual results depend on your own effort and consistency.";

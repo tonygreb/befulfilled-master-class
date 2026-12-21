@@ -1,84 +1,73 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import EnrollForm from "../components/EnrollForm";
 import FaqAccordion from "../components/FaqAccordion";
 import Layout from "../components/Layout";
+import LessonVideo from "../components/LessonVideo";
+import WeekCarousel from "../components/WeekCarousel";
+import { fetchCourseSession, type CourseSession } from "../lib/api";
 import { FAQ_ITEMS } from "../lib/faq";
-import {
-  COURSE_RESOURCES,
-  COURSE_WEEKS,
-  GROWTH_PILLARS,
-  type PillarKey,
-} from "../../shared/course";
+import { type WeekLesson } from "../../shared/course";
 
-const benefits = [
+const takeaways = [
   {
-    eyebrow: "12 Focused Video Lessons",
-    title: "Watch in minutes and apply all week",
-    body: "Every lesson runs between 90 seconds and 9 minutes so you get one clear idea from Tony without drowning in hours of theory, then spend your week actually living it out.",
+    title: "Short lessons you can apply all week",
+    body: "Each of the twelve videos runs between 90 seconds and 9 minutes, so you get one clear idea from Tony and then spend the week putting it into practice.",
   },
   {
-    eyebrow: "The 6 G.R.O.W.T.H. Pillars",
-    title: "Build lasting habits in the right order",
-    body: "Move step by step through Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty so awareness turns into daily follow-through instead of short-lived motivation.",
+    title: "The six G.R.O.W.T.H. pillars in the right order",
+    body: "You move step by step through Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty, turning awareness into daily follow-through.",
   },
   {
-    eyebrow: "New 2026 Week 1 Journal Sample",
-    title: "Start putting pen to paper right away",
-    body: "Download seven full printable days from the new 200-page Version Six BeFulfilled Journal alongside your Week 1 Assignment Worksheet so you can experience the morning and evening rhythm today.",
-  },
-  {
-    eyebrow: "Self-Paced + Weekly Check-Ins",
-    title: "Move on your schedule without losing momentum",
-    body: "All twelve weeks unlock immediately after you confirm your email, with built-in progress tracking inside your dashboard and gentle 7:00 AM local-time weekly check-in emails to keep you steady.",
-  },
-];
-
-const journalSpreads = [
-  {
-    src: "/images/journal-sample.webp",
-    label: "Version Six Cover",
-    alt: "2026 Version Six BeFulfilled Journal Week 1 Sample cover",
-  },
-  {
-    src: "/images/journal-sample-week.webp",
-    label: "Plan Your Week",
-    alt: "Sunday Plan Your Week spread from the 2026 BeFulfilled Journal",
-  },
-  {
-    src: "/images/journal-sample-morning.webp",
-    label: "Plan Your Day",
-    alt: "Morning Plan Your Day page from the 2026 BeFulfilled Journal",
-  },
-  {
-    src: "/images/journal-sample-evening.webp",
-    label: "Close Your Day",
-    alt: "Evening Close Your Day rating and reflection page from the 2026 BeFulfilled Journal",
+    title: "Self-paced with gentle weekly check-ins",
+    body: "All twelve weeks unlock as soon as you confirm your email, and a short check-in arrives at 7:00 AM in your local time zone each week to keep you steady.",
   },
 ];
 
 export default function LandingPage() {
-  const [activePillar, setActivePillar] = useState<PillarKey | "ALL">("ALL");
+  const [session, setSession] = useState<CourseSession | null>(null);
+  const [selectedWeek, setSelectedWeek] = useState<WeekLesson | null>(null);
+  const playerRef = useRef<HTMLDivElement>(null);
 
-  const visibleWeeks =
-    activePillar === "ALL"
-      ? COURSE_WEEKS
-      : COURSE_WEEKS.filter((w) => w.pillar === activePillar);
+  useEffect(() => {
+    let active = true;
+    fetchCourseSession()
+      .then((res) => {
+        if (active && res.session) setSession(res.session);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const selectedPillarInfo =
-    activePillar === "ALL"
-      ? null
-      : GROWTH_PILLARS.find((p) => p.key === activePillar) ?? null;
+  const enrolled = Boolean(session);
+
+  function handleSelect(week: WeekLesson) {
+    setSelectedWeek(week);
+    requestAnimationFrame(() => {
+      playerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function handleLocked() {
+    const target = document.getElementById("enroll");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => {
+      document.getElementById("enroll-email")?.focus({ preventScroll: true });
+    }, 650);
+  }
 
   return (
-    <Layout dark>
-      {/* BEFULFILLED BLUE SHOWCASE HERO — NO PORTRAIT */}
+    <Layout dark signedIn={enrolled}>
+      {/* HERO — bespoke obsidian/blue artwork, no portrait */}
       <section className="bfmc-hero relative overflow-hidden border-b border-white/10 bg-charcoal">
         <div className="bfmc-hero-art pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="bfmc-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="bfmc-hero-glow bfmc-aura pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="bfmc-hero-beam pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden="true" />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pb-10 pt-7 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-16 lg:pt-14">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-16 lg:pt-14">
           <div className="relative z-10 text-center lg:text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bf-blue-bright">
               BeFulfilled Master Class
@@ -91,24 +80,23 @@ export default function LandingPage() {
               Twelve short video lessons walk you through the six G.R.O.W.T.H. pillars so gratitude, honesty, and daily follow-through become the way you actually live.
             </p>
 
-            <div className="mt-6 flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center sm:gap-6 lg:justify-start">
-              <a
-                href="#enroll"
-                className="bfmc-hero-cta inline-flex h-12 w-full items-center justify-center rounded-full bg-bf-blue px-8 text-sm font-semibold tracking-[0.06em] text-white sm:w-auto"
-              >
-                Start Class Free
-              </a>
-              <a
-                href="#why"
-                className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-cream/78 underline-offset-4 transition hover:text-cream hover:underline"
-              >
-                Why Take This Class <span aria-hidden="true">↓</span>
-              </a>
+            <div className="mt-7 flex justify-center lg:justify-start">
+              {enrolled ? (
+                <Link
+                  to="/course"
+                  className="bfmc-hero-cta inline-flex h-12 w-full items-center justify-center rounded-full bg-bf-blue px-8 text-sm font-semibold tracking-[0.06em] text-white sm:w-auto"
+                >
+                  Continue Your Class
+                </Link>
+              ) : (
+                <a
+                  href="#enroll"
+                  className="bfmc-hero-cta inline-flex h-12 w-full items-center justify-center rounded-full bg-bf-blue px-8 text-sm font-semibold tracking-[0.06em] text-white sm:w-auto"
+                >
+                  Start Class Free
+                </a>
+              )}
             </div>
-
-            <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-bf-ice/70">
-              12 Weeks <span className="px-1.5 text-bf-blue-bright">·</span> 12 Video Lessons <span className="px-1.5 text-bf-blue-bright">·</span> Self-Paced
-            </p>
           </div>
 
           <div className="bfmc-stage relative mx-auto flex w-full max-w-[440px] items-center justify-center lg:max-w-none" aria-label="Version Six BeFulfilled Journal">
@@ -127,245 +115,100 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* THE GUT PUNCH + FEATURES & BENEFITS */}
-      <section id="why" className="relative border-b border-white/10 bg-charcoal-2/65 py-16 sm:py-22">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-45"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 90% at 50% 0%, rgba(55,108,190,0.22), transparent 72%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-5">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+      {/* 12-WEEK VIDEO CAROUSEL */}
+      <section id="curriculum" className="relative overflow-hidden border-b border-white/10 bg-charcoal py-14 sm:py-20">
+        <div className="relative mx-auto min-w-0 max-w-6xl px-5">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
-                Why Take This Class
+                The 12-Week Class
               </p>
-              <h2 className="mt-2 font-serif text-4xl leading-[1.08] text-cream sm:text-5xl">
-                You can check every box on your calendar and still feel empty at the end of the day
+              <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
+                Twelve weekly video lessons
               </h2>
             </div>
-            <div className="space-y-4 text-sm leading-7 text-cream/80 sm:text-base">
-              <p>
-                From the outside, you look capable, reliable, and put together. Inside, it is exhausting to wake up on autopilot, react to everyone else&apos;s urgencies all day, carry work home to the dinner table, and wonder why pushing harder never actually feels like fulfillment.
-              </p>
-              <p>
-                More willpower and longer to-do lists will not fix a life that has drifted off course. The BeFulfilled Master Class gives you a simple, repeatable daily and weekly operating system rooted in the six G.R.O.W.T.H. pillars so you can cut what drains you, show up fully for the people you love, and follow through on what matters most.
-              </p>
-            </div>
+            <p className="text-sm text-bf-ice/70">
+              {enrolled
+                ? "Swipe or use the arrows to choose any week."
+                : "Confirm your email to unlock every week."}
+            </p>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {benefits.map((item) => (
+          {enrolled && selectedWeek && (
+            <div ref={playerRef} className="mt-8 scroll-mt-24">
+              <LessonVideo
+                lessonId={selectedWeek.id}
+                title={"Week " + selectedWeek.week + ": " + selectedWeek.title}
+                poster={selectedWeek.image}
+              />
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
+                    {selectedWeek.pillarName} · Week{"\u00A0"}{selectedWeek.week} · {selectedWeek.duration}
+                  </p>
+                  <h3 className="mt-1 font-serif text-2xl text-cream sm:text-3xl">
+                    {selectedWeek.title}
+                  </h3>
+                </div>
+                <Link
+                  to="/course"
+                  className="text-sm font-medium text-bf-blue-bright underline-offset-4 hover:underline"
+                >
+                  Open your class dashboard →
+                </Link>
+              </div>
+            </div>
+          )}
+
+          <div className="mt-8 min-w-0">
+            <WeekCarousel
+              locked={!enrolled}
+              activeWeek={selectedWeek?.week ?? null}
+              completedWeeks={session?.completedWeeks ?? []}
+              onSelect={handleSelect}
+              onLockedSelect={handleLocked}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* WHY THIS COURSE WORKS */}
+      <section id="why" className="relative border-b border-white/10 bg-charcoal-2/65 py-14 sm:py-20">
+        <div className="relative mx-auto max-w-6xl px-5">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
+              Why This Course Works
+            </p>
+            <h2 className="mt-2 font-serif text-4xl leading-[1.08] text-cream sm:text-5xl">
+              You can check every box on your calendar and still feel empty at the end of the day
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-cream/80 sm:text-base">
+              More willpower and longer to-do lists will not fix a life that has drifted off course. The BeFulfilled Master Class gives you a simple, repeatable daily and weekly rhythm rooted in the six G.R.O.W.T.H. pillars so you can let go of what drains you and follow through on what matters most.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {takeaways.map((item) => (
               <div
                 key={item.title}
-                className="bfmc-card rounded-2xl border border-bf-blue-bright/20 bg-charcoal/90 p-6 sm:p-7"
+                className="rounded-2xl border border-bf-blue-bright/20 bg-charcoal/90 p-6"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
-                  {item.eyebrow}
-                </p>
-                <h3 className="mt-2 font-serif text-2xl text-cream sm:text-[1.7rem]">
-                  {item.title}
-                </h3>
+                <h3 className="font-serif text-2xl leading-snug text-cream">{item.title}</h3>
                 <p className="mt-2.5 text-sm leading-6 text-cream/75">{item.body}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* INTERACTIVE 6 G.R.O.W.T.H. PILLARS + 12 WEEKLY LESSONS */}
-      <section id="curriculum" className="relative border-b border-white/10 bg-charcoal py-16 sm:py-20">
-        <div className="relative mx-auto max-w-6xl px-5">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
-                The G.R.O.W.T.H. Framework
-              </p>
-              <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
-                Twelve weekly lessons unlocked at your own pace
-              </h2>
-            </div>
-            <p className="text-sm text-bf-ice/70">
-              12 videos · 43 minutes total · All unlocked immediately
-            </p>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter lessons by G.R.O.W.T.H. pillar"
-            className="mt-8 flex flex-wrap gap-2"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activePillar === "ALL"}
-              onClick={() => setActivePillar("ALL")}
-              className={
-                "rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition " +
-                (activePillar === "ALL"
-                  ? "bg-bf-blue text-white shadow-md shadow-bf-blue/30"
-                  : "border border-white/15 bg-charcoal-2 text-cream/75 hover:border-bf-blue-bright/50 hover:text-cream")
-              }
-            >
-              All 12 Weeks
-            </button>
-            {GROWTH_PILLARS.map((pillar) => {
-              const active = activePillar === pillar.key;
-              return (
-                <button
-                  key={pillar.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActivePillar(pillar.key)}
-                  className={
-                    "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition " +
-                    (active
-                      ? "bg-bf-blue text-white shadow-md shadow-bf-blue/30"
-                      : "border border-white/15 bg-charcoal-2 text-cream/75 hover:border-bf-blue-bright/50 hover:text-cream")
-                  }
-                >
-                  <span className={active ? "text-bf-ice" : "text-bf-blue-bright"}>
-                    {pillar.letter}
-                  </span>
-                  <span>{pillar.name}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {selectedPillarInfo && (
-            <div className="mt-5 rounded-2xl border border-bf-blue-bright/30 bg-bf-blue/10 px-5 py-4 text-sm text-bf-ice">
-              <span className="font-semibold text-white">
-                {selectedPillarInfo.letter} — {selectedPillarInfo.name}:
-              </span>{" "}
-              {selectedPillarInfo.tagline}
-            </div>
-          )}
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleWeeks.map((lesson) => (
-              <a
-                key={lesson.id}
-                href="#enroll"
-                className="bfmc-card group overflow-hidden rounded-2xl border border-white/10 bg-charcoal-2"
-              >
-                <div className="relative aspect-video overflow-hidden bg-black">
-                  <img
-                    src={lesson.image}
-                    alt={`Tony Grebmeier teaching Week ${lesson.week}: ${lesson.title}`}
-                    width={960}
-                    height={540}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent" />
-                  <span className="absolute left-3.5 top-3 rounded-full border border-bf-blue-bright/40 bg-charcoal/80 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bf-ice backdrop-blur-sm">
-                    {lesson.pillar} · {lesson.pillarName}
-                  </span>
-                  <span className="absolute bottom-3 right-3 rounded bg-charcoal/85 px-2 py-0.5 text-[11px] font-medium text-cream/90 backdrop-blur-sm">
-                    {lesson.duration}
-                  </span>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-charcoal/65 text-white backdrop-blur-sm transition duration-300 group-hover:scale-110 group-hover:border-bf-blue-bright group-hover:bg-bf-blue">
-                      <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-4 w-4" aria-hidden="true">
-                        <path d="M8 5.14v14l11-7-11-7z" />
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
-                    Week{" "}{lesson.week}
-                  </p>
-                  <h3 className="mt-1 font-serif text-2xl leading-snug text-cream">
-                    {lesson.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-cream/70">{lesson.summary}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* NEW 2026 VERSION SIX WEEK 1 JOURNAL SAMPLE & PRINTABLE RESOURCES */}
-      <section className="border-b border-white/10 bg-charcoal-2/60 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
-              New 2026 Printable Companion Resources
-            </p>
-            <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
-              Try a full week of the new Version Six BeFulfilled Journal
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-cream/75 sm:text-base">
-              Inside your course dashboard, you get immediate printable PDF access to a brand-new 16-page Week{" "}1 sample from the 200-page Version Six BeFulfilled Journal (90-day path) plus Tony&apos;s Week{" "}1 Assignment Worksheet.
-            </p>
-          </div>
-
-          {/* 4-Spread Preview Gallery of the 2026 Journal Sample */}
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {journalSpreads.map((spread) => (
-              <a
-                key={spread.label}
-                href="#enroll"
-                className="bfmc-card group overflow-hidden rounded-2xl border border-white/10 bg-charcoal p-3 text-center"
-              >
-                <img
-                  src={spread.src}
-                  alt={spread.alt}
-                  width={360}
-                  height={466}
-                  loading="lazy"
-                  className="aspect-[8.5/11] w-full rounded-lg border border-white/10 object-cover shadow-md transition duration-300 group-hover:scale-[1.02]"
-                />
-                <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-bf-ice">
-                  {spread.label}
-                </p>
-              </a>
-            ))}
-          </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {COURSE_RESOURCES.map((res) => (
-              <div
-                key={res.id}
-                className="bfmc-card flex flex-col gap-5 rounded-2xl border border-white/10 bg-charcoal-2 p-5 sm:flex-row sm:items-center"
-              >
-                <img
-                  src={res.previewImage}
-                  alt={`Preview of ${res.title}`}
-                  width={220}
-                  height={285}
-                  loading="lazy"
-                  className="h-40 w-32 shrink-0 self-center rounded-lg border border-white/15 object-cover shadow-lg sm:self-auto"
-                />
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
-                    {res.subtitle}
-                  </p>
-                  <h3 className="mt-1 font-serif text-2xl text-cream">{res.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-cream/72">{res.description}</p>
-                  <a
-                    href="#enroll"
-                    className="mt-4 inline-flex items-center text-xs font-semibold uppercase tracking-[0.14em] text-bf-blue-bright transition hover:text-bf-ice"
-                  >
-                    Unlock inside the class →
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-cream/60">
+            Your enrollment also includes a companion PDF with the Week{"\u00A0"}1 journal sample and assignment worksheet.
+          </p>
         </div>
       </section>
 
       {/* INSTRUCTOR BIO */}
-      <section className="border-b border-white/10 bg-charcoal py-16 sm:py-20">
+      <section className="border-b border-white/10 bg-charcoal py-14 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="mx-auto w-full max-w-[320px]">
+          <div className="mx-auto w-full max-w-[300px]">
             <img
               src="/images/tony-instructor-blazer.webp"
               alt="Tony Grebmeier"
@@ -398,7 +241,7 @@ export default function LandingPage() {
       </section>
 
       {/* ENROLLMENT CARD */}
-      <section id="enroll" className="relative border-b border-white/10 bg-charcoal-2/70 py-16 sm:py-24">
+      <section id="enroll" className="relative scroll-mt-16 border-b border-white/10 bg-charcoal-2/70 py-14 sm:py-20">
         <div
           className="pointer-events-none absolute inset-0 opacity-60"
           style={{
@@ -408,22 +251,33 @@ export default function LandingPage() {
         />
         <div className="relative mx-auto max-w-2xl px-5 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
-            Instant Self-Paced Access
+            Start Free
           </p>
           <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
             Begin the BeFulfilled Master Class today
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-cream/75 sm:text-base">
-            Enter your name and email below to receive your confirmation link and unlock all twelve weekly video lessons plus the new 2026 Week{" "}1 BeFulfilled Journal Sample right away.
+            {enrolled
+              ? "You are already enrolled, so you can head straight to your class dashboard."
+              : "Enter your name and email below, then confirm the link in your inbox to unlock all twelve weekly video lessons."}
           </p>
           <div className="mt-8 rounded-3xl border border-bf-blue-bright/30 bg-charcoal/95 p-6 shadow-2xl shadow-bf-blue/15 sm:p-9">
-            <EnrollForm />
+            {enrolled ? (
+              <Link
+                to="/course"
+                className="inline-flex h-12 w-full items-center justify-center rounded-full bg-bf-blue px-8 text-sm font-semibold tracking-[0.04em] text-white transition hover:bg-bf-blue-hover sm:w-auto"
+              >
+                Continue Your Class
+              </Link>
+            ) : (
+              <EnrollForm />
+            )}
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="bg-charcoal py-16 sm:py-20">
+      <section className="bg-charcoal py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-5">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
             Common Questions
