@@ -1,0 +1,180 @@
+export type EmailTemplateKey = "confirm" | "welcome" | "signin";
+
+export type EmailTemplateOverride = {
+  template_key: string;
+  subject: string;
+  body_text: string;
+  updated_at?: string;
+};
+
+export type EmailTemplateMeta = {
+  key: EmailTemplateKey;
+  label: string;
+  description: string;
+  defaultSubject: string;
+  defaultBody: string;
+  placeholders: string[];
+};
+
+export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
+  {
+    key: "confirm",
+    label: "Confirmation Email",
+    description: "Sent immediately when a student signs up so they can verify their inbox and unlock all 12 weeks.",
+    defaultSubject: "Confirm your email to unlock the BeFulfilled Master Class",
+    defaultBody: [
+      "Hi {{firstName}},",
+      "",
+      "Thank you for signing up for the BeFulfilled Master Class with Tony Grebmeier.",
+      "",
+      "Click the button below to confirm your email address and unlock immediate, self-paced access to all 12 weekly video lessons across the six G.R.O.W.T.H. pillars plus your printable Week 1 resources.",
+      "",
+      "{{actionUrl}}",
+      "",
+      "If you did not request this course, you can safely ignore this message and nothing further will be sent.",
+      "",
+      "In gratitude,",
+      "Tony Grebmeier",
+    ].join("\n"),
+    placeholders: ["{{firstName}}", "{{actionUrl}}"],
+  },
+  {
+    key: "welcome",
+    label: "Welcome Email",
+    description: "Sent once right after the student confirms their email address.",
+    defaultSubject: "Welcome to the BeFulfilled Master Class (all 12 weeks unlocked)",
+    defaultBody: [
+      "Hi {{firstName}},",
+      "",
+      "You are officially in, and all 12 weekly lessons of the BeFulfilled Master Class are unlocked for you right now.",
+      "",
+      "You can move through the six G.R.O.W.T.H. pillars (Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty) at your own pace, download the Week 1 Assignment Worksheet and BeFulfilled Journal Week 1 Sample PDF, and check off each week as you go.",
+      "",
+      "Open your course anytime here:",
+      "{{courseUrl}}",
+      "",
+      "Take a few quiet minutes today to watch Week 1 and put pen to paper.",
+      "",
+      "In gratitude,",
+      "Tony Grebmeier",
+    ].join("\n"),
+    placeholders: ["{{firstName}}", "{{courseUrl}}"],
+  },
+  {
+    key: "signin",
+    label: "Sign-In Link Email",
+    description: "Sent when an already-enrolled student requests a fresh sign-in link to return to /course.",
+    defaultSubject: "Your BeFulfilled Master Class sign-in link",
+    defaultBody: [
+      "Hi {{firstName}},",
+      "",
+      "Here is your fresh sign-in link for the BeFulfilled Master Class. It expires in 24 hours and takes you straight back to your 12 weekly lessons and progress tracker.",
+      "",
+      "{{actionUrl}}",
+      "",
+      "If you did not ask for this link, you can safely ignore this email.",
+      "",
+      "In gratitude,",
+      "Tony Grebmeier",
+    ].join("\n"),
+    placeholders: ["{{firstName}}", "{{actionUrl}}"],
+  },
+];
+
+export const VALID_TEMPLATE_KEYS = new Set<string>(EMAIL_TEMPLATE_META.map((m) => m.key));
+
+export function getTemplateMeta(key: EmailTemplateKey): EmailTemplateMeta {
+  return EMAIL_TEMPLATE_META.find((m) => m.key === key)!;
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function substitute(template: string, vars: Record<string, string>): string {
+  let out = template;
+  for (const [k, v] of Object.entries(vars)) {
+    out = out.replaceAll(`{{${k}}}`, v);
+  }
+  return out;
+}
+
+export function renderEmailFromTemplate(input: {
+  key: EmailTemplateKey;
+  firstName: string | null;
+  actionUrl: string;
+  ctaLabel: string;
+  unsubscribeUrl: string;
+  override?: EmailTemplateOverride | null;
+}): { subject: string; text: string; html: string } {
+  const meta = getTemplateMeta(input.key);
+  const name = input.firstName?.trim() || "friend";
+  const vars: Record<string, string> = {
+    firstName: name,
+    actionUrl: input.actionUrl,
+    courseUrl: input.actionUrl,
+  };
+
+  const subject = substitute(input.override?.subject?.trim() || meta.defaultSubject, vars);
+  const rawBody = substitute(input.override?.body_text?.trim() || meta.defaultBody, vars);
+
+  const text = [
+    rawBody,
+    "",
+    "---",
+    "BeFulfilled Master Class · Tony Grebmeier / TAEO, LLC",
+    `Unsubscribe with one click: ${input.unsubscribeUrl}`,
+  ].join("\n");
+
+  const paragraphs = rawBody
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+
+  const bodyHtml = paragraphs
+    .map((block) => {
+      if (block === input.actionUrl) {
+        return `<p style="margin:24px 0;"><a href="${escapeHtml(input.actionUrl)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px;">${escapeHtml(input.ctaLabel)}</a></p>`;
+      }
+      const lines = block
+        .split("\n")
+        .map((line) => {
+          const trimmed = line.trim();
+          if (trimmed === input.actionUrl) {
+            return `<a href="${escapeHtml(input.actionUrl)}" style="color:#5B94E8;text-decoration:underline;word-break:break-all;">${escapeHtml(input.actionUrl)}</a>`;
+          }
+          return escapeHtml(line);
+        })
+        .join("<br />");
+      return `<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#E6EEF9;">${lines}</p>`;
+    })
+    .join("");
+
+  const html = `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:0;background:#090C12;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#E6EEF9;">
+    <div style="max-width:600px;margin:0 auto;padding:32px 20px;">
+      <div style="background:#111622;border:1px solid rgba(91,148,232,0.22);border-radius:18px;padding:32px 28px;">
+        <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#5B94E8;">
+          BeFulfilled Master Class
+        </p>
+        <div style="height:2px;width:44px;background:#376CBE;margin:0 0 24px;border-radius:2px;"></div>
+        ${bodyHtml}
+      </div>
+      <div style="padding:20px 8px 0;text-align:center;font-size:12px;line-height:1.6;color:#8EA3C2;">
+        <p style="margin:0 0 6px;">Tony Grebmeier / TAEO, LLC · BeFulfilled Master Class</p>
+        <p style="margin:0;">
+          <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#5B94E8;text-decoration:underline;">Unsubscribe in one click</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>`;
+
+  return { subject, text, html };
+}
