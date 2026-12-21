@@ -129,7 +129,7 @@ export async function POST(request: Request): Promise<Response> {
     enrollment,
     key: "confirm",
     actionUrl: confirmUrl,
-    ctaLabel: "Confirm Email & Unlock All 12 Weeks",
+    ctaLabel: "Confirm Email",
     skipSendableCheck: true,
   });
 

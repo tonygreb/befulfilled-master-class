@@ -48,11 +48,9 @@ const weeklyTemplates: EmailTemplateMeta[] = COURSE_WEEKS.filter((w) => w.week >
       "",
       `This week's journal prompt: ${w.prompt}`,
       "",
-      "Watch this week's lesson and check off your progress here:",
       "{{courseUrl}}",
       "",
-      "In gratitude,",
-      "Tony Grebmeier",
+      "Tony",
     ].join("\n"),
     placeholders: ["{{firstName}}", "{{courseUrl}}"],
   };
@@ -75,8 +73,7 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
       "",
       "If you did not request this course, you can safely ignore this message and nothing further will be sent.",
       "",
-      "In gratitude,",
-      "Tony Grebmeier",
+      "Tony",
     ].join("\n"),
     placeholders: ["{{firstName}}", "{{actionUrl}}"],
   },
@@ -94,11 +91,9 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
       "",
       "We will also send a gentle weekly check-in email at 7:00 AM in your local time zone for Weeks 2 through 12 to help you stay consistent.",
       "",
-      "Open your course anytime here:",
       "{{courseUrl}}",
       "",
-      "In gratitude,",
-      "Tony Grebmeier",
+      "Tony",
     ].join("\n"),
     placeholders: ["{{firstName}}", "{{courseUrl}}"],
   },
@@ -116,8 +111,7 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
       "",
       "If you did not ask for this link, you can safely ignore this email.",
       "",
-      "In gratitude,",
-      "Tony Grebmeier",
+      "Tony",
     ].join("\n"),
     placeholders: ["{{firstName}}", "{{actionUrl}}"],
   },
@@ -179,24 +173,33 @@ export function renderEmailFromTemplate(input: {
     .map((block) => block.trim())
     .filter(Boolean);
 
-  const bodyHtml = paragraphs
-    .map((block) => {
-      if (block === input.actionUrl) {
-        return `<p style="margin:24px 0;"><a href="${escapeHtml(input.actionUrl)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px;">${escapeHtml(input.ctaLabel)}</a></p>`;
-      }
-      const lines = block
-        .split("\n")
-        .map((line) => {
-          const trimmed = line.trim();
-          if (trimmed === input.actionUrl) {
-            return `<a href="${escapeHtml(input.actionUrl)}" style="color:#5B94E8;text-decoration:underline;word-break:break-all;">${escapeHtml(input.actionUrl)}</a>`;
-          }
-          return escapeHtml(line);
-        })
-        .join("<br />");
-      return `<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#E6EEF9;">${lines}</p>`;
-    })
-    .join("");
+
+
+  const bodyParts = paragraphs.map((block) => {
+    if (block === input.actionUrl) {
+      return `<p style="margin:22px 0;"><a href="${escapeHtml(input.actionUrl)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:9px 18px;border-radius:6px;white-space:nowrap;">${escapeHtml(input.ctaLabel)}</a></p>`;
+    }
+    const lines = block
+      .split("\n")
+      .map((line) => {
+        const trimmed = line.trim();
+        if (trimmed === input.actionUrl) {
+          return `<a href="${escapeHtml(input.actionUrl)}" style="color:#5B94E8;text-decoration:underline;word-break:break-all;">${escapeHtml(input.actionUrl)}</a>`;
+        }
+        return escapeHtml(line);
+      })
+      .join("<br />");
+    return `<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#E6EEF9;">${lines}</p>`;
+  });
+
+  const hasButton = bodyParts.some((part) => part.includes("padding:9px 18px"));
+  if (!hasButton) {
+    const fallbackButton = `<p style="margin:22px 0;"><a href="${escapeHtml(input.actionUrl)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:9px 18px;border-radius:6px;white-space:nowrap;">${escapeHtml(input.ctaLabel)}</a></p>`;
+    const last = paragraphs[paragraphs.length - 1] ?? "";
+    if (/^tony/i.test(last.trim())) bodyParts.splice(bodyParts.length - 1, 0, fallbackButton);
+    else bodyParts.push(fallbackButton);
+  }
+  const bodyHtml = bodyParts.join("");
 
   const html = `<!doctype html>
 <html lang="en">

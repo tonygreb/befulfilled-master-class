@@ -68,7 +68,7 @@ export async function POST(request: Request): Promise<Response> {
         enrollment,
         key: purpose,
         actionUrl,
-        ctaLabel: purpose === "signin" ? "Sign In to Your Class" : "Confirm Email & Unlock Class",
+        ctaLabel: purpose === "signin" ? "Sign In" : "Confirm Email",
         skipSendableCheck: true,
       });
     }

@@ -82,7 +82,7 @@ export async function POST(request: Request): Promise<Response> {
       key: key as EmailTemplateKey,
       firstName: "Tony",
       actionUrl: `${siteUrl}/course`,
-      ctaLabel: "Open BeFulfilled Master Class",
+      ctaLabel: "Open Course",
       unsubscribeUrl: `${siteUrl}/unsubscribe`,
       override: subject && bodyText ? { template_key: key, subject, body_text: bodyText } : null,
     });

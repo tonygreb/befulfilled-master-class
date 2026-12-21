@@ -130,7 +130,7 @@ export async function sendAdminLoginEmail(input: {
       <div style="max-width:520px;margin:0 auto;background:#111622;border:1px solid rgba(91,148,232,0.25);border-radius:16px;padding:28px;">
         <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#5B94E8;">BeFulfilled Master Class Admin</p>
         <p style="margin:0 0 20px;font-size:15px;line-height:1.6;">Click below to sign in to your admin dashboard. This link expires in 15 minutes.</p>
-        <a href="${input.loginUrl}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:999px;">Sign In to Admin</a>
+        <a href="${input.loginUrl}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:9px 18px;border-radius:6px;white-space:nowrap;">Admin Sign In</a>
       </div>
     </div>`,
   });

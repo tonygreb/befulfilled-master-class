@@ -80,7 +80,7 @@ export async function GET(request: Request): Promise<Response> {
       enrollment: confirmed,
       key: "welcome",
       actionUrl: `${getSiteUrl()}/course`,
-      ctaLabel: "Open Your 12-Week Class",
+      ctaLabel: "Open Course",
     });
     if (welcomeRes.ok) {
       await supabase.from("bfmc_enrollments").update({ last_week_emailed: 1, last_email_sent_at: now }).eq("id", confirmed.id);

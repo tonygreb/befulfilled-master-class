@@ -60,7 +60,7 @@ export async function GET(request: Request): Promise<Response> {
       enrollment: row,
       key: templateKey,
       actionUrl: `${siteUrl}/course`,
-      ctaLabel: `Open Week ${nextWeek} in Your Class`,
+      ctaLabel: `Open Week ${nextWeek}`,
     });
 
     if (res.ok) {
