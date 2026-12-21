@@ -20,6 +20,9 @@ export type EnrollmentRow = {
   confirm_token_hash: string | null;
   confirm_token_expires_at: string | null;
   confirmed_ip: string | null;
+  timezone: string | null;
+  last_week_emailed: number;
+  last_email_sent_at: string | null;
 };
 
 let client: SupabaseClient | null = null;

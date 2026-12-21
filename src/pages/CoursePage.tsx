@@ -3,7 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import CourseLock from "../components/CourseLock";
 import Layout from "../components/Layout";
 import LessonVideo from "../components/LessonVideo";
-import { fetchCourseSession, saveProgress, type CourseSession } from "../lib/api";
+import TimeZoneSelect from "../components/TimeZoneSelect";
+import { fetchCourseSession, saveProgress, saveTimeZone, type CourseSession } from "../lib/api";
 import {
   COURSE_RESOURCES,
   COURSE_WEEKS,
@@ -19,6 +20,7 @@ export default function CoursePage() {
   const [selectedWeekNum, setSelectedWeekNum] = useState<number>(1);
   const [savingWeek, setSavingWeek] = useState<number | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [tzSaved, setTzSaved] = useState(false);
 
   useEffect(() => {
     const confirmParam = searchParams.get("confirm");
@@ -95,6 +97,19 @@ export default function CoursePage() {
     );
   }
 
+  async function handleTimeZoneChange(nextTz: string) {
+    if (!session) return;
+    setTzSaved(false);
+    setSession({ ...session, timezone: nextTz });
+    try {
+      const saved = await saveTimeZone(nextTz);
+      setSession((prev) => (prev ? { ...prev, timezone: saved } : prev));
+      setTzSaved(true);
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : "Could not save time zone.");
+    }
+  }
+
   const completedCount = session.completedWeeks.length;
   const pct = Math.round((completedCount / COURSE_WEEKS.length) * 100);
   const isCurrentComplete = session.completedWeeks.includes(currentWeek.week);
@@ -137,6 +152,20 @@ export default function CoursePage() {
                 />
               </div>
             </div>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <TimeZoneSelect
+              id="course-timezone"
+              label="Weekly 7 AM check-in time zone:"
+              value={session.timezone}
+              onChange={handleTimeZoneChange}
+              compact
+            />
+            {tzSaved && (
+              <span className="text-xs font-medium text-bf-blue-bright">
+                Time zone saved
+              </span>
+            )}
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { safeTimeZone } from "../shared/course.js";
 import {
   getClientIp,
   getSiteUrl,
@@ -33,6 +34,7 @@ export async function POST(request: Request): Promise<Response> {
     utm_medium?: unknown;
     utm_campaign?: unknown;
     source?: unknown;
+    timezone?: unknown;
   };
   try {
     body = (await readJson(request)) as typeof body;
@@ -96,6 +98,7 @@ export async function POST(request: Request): Promise<Response> {
         utm_medium: typeof body.utm_medium === "string" ? body.utm_medium.slice(0, 120) : null,
         utm_campaign: typeof body.utm_campaign === "string" ? body.utm_campaign.slice(0, 120) : null,
         ip_address: ip === "unknown" ? null : ip,
+        timezone: safeTimeZone(body.timezone),
       })
       .select("*")
       .single();

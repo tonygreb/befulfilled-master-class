@@ -3,11 +3,13 @@ export type CourseSession = {
   enrolledAt: string;
   completedWeeks: number[];
   completedAt: string | null;
+  timezone: string;
 };
 
 export async function enroll(payload: {
   email: string;
   firstName?: string;
+  timezone?: string;
   website?: string;
   utm_source?: string;
   utm_medium?: string;
@@ -54,6 +56,7 @@ export async function fetchCourseSession(): Promise<{
       enrolledAt: data.enrolledAt,
       completedWeeks: Array.isArray(data.completedWeeks) ? data.completedWeeks : [],
       completedAt: data.completedAt ?? null,
+      timezone: data.timezone || "America/Denver",
     },
     needsAuth: false,
   };
@@ -74,6 +77,20 @@ export async function saveProgress(completedWeeks: number[]): Promise<{ complete
     completedWeeks: data.completedWeeks ?? completedWeeks,
     completedAt: data.completedAt ?? null,
   };
+}
+
+export async function saveTimeZone(timezone: string): Promise<string> {
+  const response = await fetch("/api/timezone", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ timezone }),
+  });
+  const data = (await response.json()) as { timezone?: string; error?: string };
+  if (!response.ok || !data.timezone) {
+    throw new Error(data.error || "Could not save your time zone.");
+  }
+  return data.timezone;
 }
 
 export async function fetchVideoUrl(lessonId: string): Promise<string> {

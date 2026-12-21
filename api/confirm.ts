@@ -76,12 +76,15 @@ export async function GET(request: Request): Promise<Response> {
   }
 
   if (firstConfirmation) {
-    await sendTemplateEmail({
+    const welcomeRes = await sendTemplateEmail({
       enrollment: confirmed,
       key: "welcome",
       actionUrl: `${getSiteUrl()}/course`,
       ctaLabel: "Open Your 12-Week Class",
     });
+    if (welcomeRes.ok) {
+      await supabase.from("bfmc_enrollments").update({ last_week_emailed: 1, last_email_sent_at: now }).eq("id", confirmed.id);
+    }
   }
 
   const sessionValue = createSessionValue(confirmed.id);

@@ -10,6 +10,52 @@ import {
   type PillarKey,
 } from "../../shared/course";
 
+const benefits = [
+  {
+    eyebrow: "12 Focused Video Lessons",
+    title: "Watch in minutes and apply all week",
+    body: "Every lesson runs between 90 seconds and 9 minutes so you get one clear idea from Tony without drowning in hours of theory, then spend your week actually living it out.",
+  },
+  {
+    eyebrow: "The 6 G.R.O.W.T.H. Pillars",
+    title: "Build lasting habits in the right order",
+    body: "Move step by step through Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty so awareness turns into daily follow-through instead of short-lived motivation.",
+  },
+  {
+    eyebrow: "New 2026 Week 1 Journal Sample",
+    title: "Start putting pen to paper right away",
+    body: "Download seven full printable days from the new 200-page Version Six BeFulfilled Journal alongside your Week 1 Assignment Worksheet so you can experience the morning and evening rhythm today.",
+  },
+  {
+    eyebrow: "Self-Paced + Weekly Check-Ins",
+    title: "Move on your schedule without losing momentum",
+    body: "All twelve weeks unlock immediately after you confirm your email, with built-in progress tracking inside your dashboard and gentle 7:00 AM local-time weekly check-in emails to keep you steady.",
+  },
+];
+
+const journalSpreads = [
+  {
+    src: "/images/journal-sample.webp",
+    label: "Version Six Cover",
+    alt: "2026 Version Six BeFulfilled Journal Week 1 Sample cover",
+  },
+  {
+    src: "/images/journal-sample-week.webp",
+    label: "Plan Your Week",
+    alt: "Sunday Plan Your Week spread from the 2026 BeFulfilled Journal",
+  },
+  {
+    src: "/images/journal-sample-morning.webp",
+    label: "Plan Your Day",
+    alt: "Morning Plan Your Day page from the 2026 BeFulfilled Journal",
+  },
+  {
+    src: "/images/journal-sample-evening.webp",
+    label: "Close Your Day",
+    alt: "Evening Close Your Day rating and reflection page from the 2026 BeFulfilled Journal",
+  },
+];
+
 export default function LandingPage() {
   const [activePillar, setActivePillar] = useState<PillarKey | "ALL">("ALL");
 
@@ -37,7 +83,6 @@ export default function LandingPage() {
 
         <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-4 sm:py-16 lg:py-20">
           <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
-            {/* Portrait visual with luminous BeFulfilled blue rim glow */}
             <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[360px] lg:order-2 lg:max-w-[440px]">
               <div
                 className="pointer-events-none absolute -inset-4 rounded-full opacity-55 blur-3xl"
@@ -54,27 +99,25 @@ export default function LandingPage() {
                 className="portrait-vignette relative mx-auto aspect-[4/4.2] w-full object-cover object-top sm:aspect-[4/4.8]"
               />
 
-              {/* Floating printable resource badge on tablet/desktop */}
               <div className="hidden items-center gap-3 rounded-xl border border-bf-blue-bright/30 bg-charcoal-2/92 p-2.5 shadow-2xl shadow-bf-blue/20 backdrop-blur-md sm:absolute sm:bottom-5 sm:left-0 sm:flex">
                 <img
                   src="/images/journal-sample.webp"
-                  alt="BeFulfilled Journal Week 1 Sample preview"
+                  alt="New 2026 BeFulfilled Journal Week 1 Sample cover"
                   width={48}
                   height={62}
                   className="h-14 w-11 rounded border border-white/15 object-cover"
                 />
                 <div className="pr-2">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
-                    Included Resources
+                    New 2026 Sample Included
                   </p>
                   <p className="text-xs font-medium text-cream">
-                    Week{" "}1 Worksheet &amp; Journal Sample
+                    Week{" "}1 Journal &amp; Worksheet PDFs
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Title Lockup */}
             <div className="relative z-10 -mt-8 text-center sm:mt-0 lg:order-1 lg:text-left">
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-bf-blue-bright">
                 Tony Grebmeier
@@ -85,11 +128,10 @@ export default function LandingPage() {
                   BeFulfilled Master Class
                 </span>
               </h1>
-              <p className="mx-auto mt-4 max-w-lg text-base text-cream/80 sm:text-lg lg:mx-0">
-                Walk through the six G.R.O.W.T.H. pillars across twelve focused video lessons and build a daily practice of awareness, accountability, and lasting fulfillment.
+              <p className="mx-auto mt-4 max-w-lg text-base text-cream/82 sm:text-lg lg:mx-0">
+                Stop running your life on autopilot and build a daily practice of clarity, accountability, and real fulfillment across the six G.R.O.W.T.H. pillars.
               </p>
 
-              {/* Metadata Row — clean, balanced, no "Free" text above the button */}
               <div className="mt-5 flex flex-col items-center gap-y-1 text-xs font-medium tracking-[0.05em] text-bf-ice/80 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2.5 sm:text-sm lg:justify-start">
                 <span className="whitespace-nowrap">
                   6 G.R.O.W.T.H. Pillars{" "}
@@ -97,11 +139,10 @@ export default function LandingPage() {
                 </span>
                 <span className="hidden text-bf-blue-bright sm:inline">·</span>
                 <span className="whitespace-nowrap">
-                  Self-Paced <span className="px-1 text-bf-blue-bright">·</span> Printable Resources
+                  Self-Paced <span className="px-1 text-bf-blue-bright">·</span> 2026 Journal Sample
                 </span>
               </div>
 
-              {/* Primary CTAs */}
               <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
                 <a
                   href="#enroll"
@@ -110,10 +151,10 @@ export default function LandingPage() {
                   Start Class Free
                 </a>
                 <a
-                  href="#curriculum"
+                  href="#why"
                   className="inline-flex h-12 w-full items-center justify-center rounded-full border border-bf-blue-bright/35 px-7 text-sm font-medium text-cream/90 transition hover:border-bf-blue-bright hover:bg-bf-blue/10 hover:text-cream sm:w-auto"
                 >
-                  Explore the 12 Weeks
+                  Why Take This Class
                 </a>
               </div>
             </div>
@@ -121,15 +162,56 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* INTERACTIVE 6 G.R.O.W.T.H. PILLARS + 12 WEEKLY LESSONS */}
-      <section id="curriculum" className="relative border-b border-white/10 bg-charcoal py-16 sm:py-20">
+      {/* THE GUT PUNCH + FEATURES & BENEFITS */}
+      <section id="why" className="relative border-b border-white/10 bg-charcoal-2/65 py-16 sm:py-22">
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-72 opacity-50"
+          className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-45"
           style={{
             background:
-              "radial-gradient(ellipse 60% 100% at 50% 0%, rgba(55,108,190,0.18), transparent 72%)",
+              "radial-gradient(ellipse 65% 90% at 50% 0%, rgba(55,108,190,0.22), transparent 72%)",
           }}
         />
+        <div className="relative mx-auto max-w-6xl px-5">
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
+                Why Take This Class
+              </p>
+              <h2 className="mt-2 font-serif text-4xl leading-[1.08] text-cream sm:text-5xl">
+                You can check every box on your calendar and still feel empty at the end of the day
+              </h2>
+            </div>
+            <div className="space-y-4 text-sm leading-7 text-cream/80 sm:text-base">
+              <p>
+                From the outside, you look capable, reliable, and put together. Inside, it is exhausting to wake up on autopilot, react to everyone else&apos;s urgencies all day, carry work home to the dinner table, and wonder why pushing harder never actually feels like fulfillment.
+              </p>
+              <p>
+                More willpower and longer to-do lists will not fix a life that has drifted off course. The BeFulfilled Master Class gives you a simple, repeatable daily and weekly operating system rooted in the six G.R.O.W.T.H. pillars so you can cut what drains you, show up fully for the people you love, and follow through on what matters most.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            {benefits.map((item) => (
+              <div
+                key={item.title}
+                className="bfmc-card rounded-2xl border border-bf-blue-bright/20 bg-charcoal/90 p-6 sm:p-7"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
+                  {item.eyebrow}
+                </p>
+                <h3 className="mt-2 font-serif text-2xl text-cream sm:text-[1.7rem]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-6 text-cream/75">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INTERACTIVE 6 G.R.O.W.T.H. PILLARS + 12 WEEKLY LESSONS */}
+      <section id="curriculum" className="relative border-b border-white/10 bg-charcoal py-16 sm:py-20">
         <div className="relative mx-auto max-w-6xl px-5">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -145,7 +227,6 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Interactive Pillar Filter Bar */}
           <div
             role="tablist"
             aria-label="Filter lessons by G.R.O.W.T.H. pillar"
@@ -199,7 +280,6 @@ export default function LandingPage() {
             </div>
           )}
 
-          {/* Episode Cards Grid */}
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visibleWeeks.map((lesson) => (
               <a
@@ -225,12 +305,7 @@ export default function LandingPage() {
                   </span>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-charcoal/65 text-white backdrop-blur-sm transition duration-300 group-hover:scale-110 group-hover:border-bf-blue-bright group-hover:bg-bf-blue">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        className="ml-0.5 h-4 w-4"
-                        aria-hidden="true"
-                      >
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-4 w-4" aria-hidden="true">
                         <path d="M8 5.14v14l11-7-11-7z" />
                       </svg>
                     </span>
@@ -251,22 +326,45 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* INCLUDED PRINTABLE RESOURCES */}
+      {/* NEW 2026 VERSION SIX WEEK 1 JOURNAL SAMPLE & PRINTABLE RESOURCES */}
       <section className="border-b border-white/10 bg-charcoal-2/60 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
-              Printable Companion Resources
+              New 2026 Printable Companion Resources
             </p>
             <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
-              Put pen to paper from your very first day
+              Try a full week of the new Version Six BeFulfilled Journal
             </h2>
-            <p className="mt-3 text-sm leading-6 text-cream/72 sm:text-base">
-              Both downloadable PDFs unlock immediately inside your course dashboard so you can start reflecting right alongside Week{" "}1.
+            <p className="mt-3 text-sm leading-6 text-cream/75 sm:text-base">
+              Inside your course dashboard, you get immediate printable PDF access to a brand-new 16-page Week{" "}1 sample from the 200-page Version Six BeFulfilled Journal (90-day path) plus Tony&apos;s Week{" "}1 Assignment Worksheet.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {/* 4-Spread Preview Gallery of the 2026 Journal Sample */}
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {journalSpreads.map((spread) => (
+              <a
+                key={spread.label}
+                href="#enroll"
+                className="bfmc-card group overflow-hidden rounded-2xl border border-white/10 bg-charcoal p-3 text-center"
+              >
+                <img
+                  src={spread.src}
+                  alt={spread.alt}
+                  width={360}
+                  height={466}
+                  loading="lazy"
+                  className="aspect-[8.5/11] w-full rounded-lg border border-white/10 object-cover shadow-md transition duration-300 group-hover:scale-[1.02]"
+                />
+                <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-bf-ice">
+                  {spread.label}
+                </p>
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {COURSE_RESOURCES.map((res) => (
               <div
                 key={res.id}
@@ -278,7 +376,7 @@ export default function LandingPage() {
                   width={220}
                   height={285}
                   loading="lazy"
-                  className="h-44 w-36 shrink-0 self-center rounded-lg border border-white/15 object-cover shadow-lg sm:self-auto"
+                  className="h-40 w-32 shrink-0 self-center rounded-lg border border-white/15 object-cover shadow-lg sm:self-auto"
                 />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
@@ -299,7 +397,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* INSTRUCTOR BIO — ACCURATE 2026 TONY GREBMEIER BIO */}
+      {/* INSTRUCTOR BIO */}
       <section className="border-b border-white/10 bg-charcoal py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="mx-auto w-full max-w-[320px]">
@@ -351,7 +449,7 @@ export default function LandingPage() {
             Begin the BeFulfilled Master Class today
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-cream/75 sm:text-base">
-            Enter your name and email below to receive your confirmation link and unlock all twelve weekly video lessons plus both printable Week{" "}1 resources right away.
+            Enter your name and email below to receive your confirmation link and unlock all twelve weekly video lessons plus the new 2026 Week{" "}1 BeFulfilled Journal Sample right away.
           </p>
           <div className="mt-8 rounded-3xl border border-bf-blue-bright/30 bg-charcoal/95 p-6 shadow-2xl shadow-bf-blue/15 sm:p-9">
             <EnrollForm />

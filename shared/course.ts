@@ -304,3 +304,51 @@ export const EDUCATIONAL_DISCLAIMER =
 
 export const AI_DISCLOSURE =
   "Some course administration, written summaries, and website tools are supported with AI assistance under Tony Grebmeier's review.";
+
+export const DEFAULT_TIMEZONE = "America/Denver";
+
+export function isValidTimeZone(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  const tz = value.trim();
+  if (!tz || tz.length > 80) return false;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz }).format(new Date());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function safeTimeZone(value: unknown): string {
+  return isValidTimeZone(value) ? value.trim() : DEFAULT_TIMEZONE;
+}
+
+export function localDateParts(date: Date, timeZone: string): { year: number; month: number; day: number; hour: number } {
+  const tz = safeTimeZone(timeZone);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hour12: false,
+  }).formatToParts(date);
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  const rawHour = get("hour");
+  return {
+    year: get("year"),
+    month: get("month"),
+    day: get("day"),
+    hour: rawHour === 24 ? 0 : rawHour,
+  };
+}
+
+export function localDaysSinceEnrollment(enrolledAtIso: string, timeZone: string, now = new Date()): number {
+  const enrolled = new Date(enrolledAtIso);
+  if (Number.isNaN(enrolled.getTime())) return 0;
+  const start = localDateParts(enrolled, timeZone);
+  const cur = localDateParts(now, timeZone);
+  const startUtc = Date.UTC(start.year, start.month - 1, start.day);
+  const curUtc = Date.UTC(cur.year, cur.month - 1, cur.day);
+  return Math.max(0, Math.floor((curUtc - startUtc) / (24 * 60 * 60 * 1000)));
+}

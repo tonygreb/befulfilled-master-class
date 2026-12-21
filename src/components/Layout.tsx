@@ -97,44 +97,37 @@ export default function Layout({ children, dark = false, signedIn = false }: Lay
 
       <main id="main">{children}</main>
 
-      {/* Clean, airy 3-tier footer modeled on tonygrebmeier.com */}
+      {/* Footer modeled on tonygrebmeier.com: brand on top, 2 side-by-side columns even on mobile, compact disclosures, single copyright line */}
       <footer className="on-dark border-t border-white/10 bg-charcoal text-cream">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:py-16">
-          {/* Tier 1: Brand row */}
-          <div className="flex flex-col gap-3 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Link
-                to="/"
-                className="font-serif text-2xl tracking-tight text-cream transition hover:text-bf-blue-bright sm:text-3xl"
-              >
-                BeFulfilled Master Class
-              </Link>
-              <p className="mt-1.5 max-w-md text-sm text-cream/65">
-                Twelve self-paced video lessons with Tony Grebmeier across the six G.R.O.W.T.H. pillars.
-              </p>
-            </div>
-            <span className="inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
-              Grateful · Real · Open-Minded · Willingness · Teachable · Honesty
-            </span>
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:py-14">
+          <div className="pb-8">
+            <Link
+              to="/"
+              className="font-serif text-2xl tracking-tight text-cream transition hover:text-bf-blue-bright sm:text-3xl"
+            >
+              BeFulfilled Master Class
+            </Link>
+            <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
+              Tony Grebmeier
+            </p>
           </div>
 
-          {/* Tier 2: Structured 2-column navigation */}
-          <div className="grid gap-10 py-10 sm:grid-cols-2 md:grid-cols-[1fr_1fr_1.4fr]">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-6 pb-8 sm:max-w-lg">
             <nav aria-label="Course" className="flex flex-col gap-2.5 text-sm">
               <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
                 Course
               </p>
-              <Link to="/" className="w-fit text-cream/75 transition hover:text-cream">
+              <Link to="/" className="w-fit text-cream/78 transition hover:text-cream">
                 Overview
               </Link>
-              <Link to="/#curriculum" className="w-fit text-cream/75 transition hover:text-cream">
+              <Link to="/#curriculum" className="w-fit text-cream/78 transition hover:text-cream">
                 12-Week Curriculum
               </Link>
-              <Link to="/course" className="w-fit text-cream/75 transition hover:text-cream">
+              <Link to="/course" className="w-fit text-cream/78 transition hover:text-cream">
                 Student Sign In
               </Link>
-              <Link to="/faq" className="w-fit text-cream/75 transition hover:text-cream">
-                Frequently Asked Questions
+              <Link to="/faq" className="w-fit text-cream/78 transition hover:text-cream">
+                FAQ
               </Link>
             </nav>
 
@@ -142,49 +135,31 @@ export default function Layout({ children, dark = false, signedIn = false }: Lay
               <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
                 Policies
               </p>
-              <Link to="/privacy" className="w-fit text-cream/75 transition hover:text-cream">
+              <Link to="/privacy" className="w-fit text-cream/78 transition hover:text-cream">
                 Privacy Policy
               </Link>
-              <Link to="/privacy#california" className="w-fit text-cream/75 transition hover:text-cream">
-                Your California Privacy Rights
+              <Link to="/privacy#california" className="w-fit text-cream/78 transition hover:text-cream">
+                California Privacy
               </Link>
-              <Link to="/terms" className="w-fit text-cream/75 transition hover:text-cream">
+              <Link to="/terms" className="w-fit text-cream/78 transition hover:text-cream">
                 Terms &amp; Disclaimer
               </Link>
-              <Link to="/opt-out" className="w-fit text-cream/75 transition hover:text-cream">
+              <Link to="/opt-out" className="w-fit text-cream/78 transition hover:text-cream">
                 How to Opt Out
               </Link>
-              <Link to="/accessibility" className="w-fit text-cream/75 transition hover:text-cream">
+              <Link to="/accessibility" className="w-fit text-cream/78 transition hover:text-cream">
                 Accessibility
               </Link>
             </nav>
-
-            <div className="space-y-3 text-xs leading-5 text-cream/55">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
-                Disclosures
-              </p>
-              <p>{EDUCATIONAL_DISCLAIMER}</p>
-              <p>{AI_DISCLOSURE}</p>
-            </div>
           </div>
 
-          {/* Tier 3: Legal bottom bar */}
-          <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">
-            <span>{COPYRIGHT}</span>
-            <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
-              <Link to="/privacy" className="transition hover:text-cream">
-                Privacy
-              </Link>
-              <Link to="/terms" className="transition hover:text-cream">
-                Terms
-              </Link>
-              <Link to="/opt-out" className="transition hover:text-cream">
-                Opt Out
-              </Link>
-              <Link to="/accessibility" className="transition hover:text-cream">
-                Accessibility
-              </Link>
-            </nav>
+          <div className="max-w-3xl space-y-2 pb-6 text-xs leading-5 text-cream/55">
+            <p>{EDUCATIONAL_DISCLAIMER}</p>
+            <p>{AI_DISCLOSURE}</p>
+          </div>
+
+          <div className="border-t border-white/10 pt-5 text-xs text-cream/65">
+            <p>{COPYRIGHT}</p>
           </div>
         </div>
       </footer>

@@ -1,4 +1,20 @@
-export type EmailTemplateKey = "confirm" | "welcome" | "signin";
+import { COURSE_WEEKS } from "../shared/course.js";
+
+export type EmailTemplateKey =
+  | "confirm"
+  | "welcome"
+  | "signin"
+  | "week-02"
+  | "week-03"
+  | "week-04"
+  | "week-05"
+  | "week-06"
+  | "week-07"
+  | "week-08"
+  | "week-09"
+  | "week-10"
+  | "week-11"
+  | "week-12";
 
 export type EmailTemplateOverride = {
   template_key: string;
@@ -16,6 +32,32 @@ export type EmailTemplateMeta = {
   placeholders: string[];
 };
 
+const weeklyTemplates: EmailTemplateMeta[] = COURSE_WEEKS.filter((w) => w.week >= 2).map((w) => {
+  const key = `week-${String(w.week).padStart(2, "0")}` as EmailTemplateKey;
+  return {
+    key,
+    label: `Week ${w.week} Check-In (${w.pillarName}: ${w.title})`,
+    description: `Sent at 7:00 AM in the student's local time zone ${w.week - 1} week(s) after confirmation.`,
+    defaultSubject: `Week ${w.week} of BeFulfilled Master Class: ${w.title}`,
+    defaultBody: [
+      "Hi {{firstName}},",
+      "",
+      `You are stepping into Week ${w.week} of the BeFulfilled Master Class under our ${w.pillarName} pillar: ${w.title}.`,
+      "",
+      w.reflection,
+      "",
+      `This week's journal prompt: ${w.prompt}`,
+      "",
+      "Watch this week's lesson and check off your progress here:",
+      "{{courseUrl}}",
+      "",
+      "In gratitude,",
+      "Tony Grebmeier",
+    ].join("\n"),
+    placeholders: ["{{firstName}}", "{{courseUrl}}"],
+  };
+});
+
 export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
   {
     key: "confirm",
@@ -27,7 +69,7 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
       "",
       "Thank you for signing up for the BeFulfilled Master Class with Tony Grebmeier.",
       "",
-      "Click the button below to confirm your email address and unlock immediate, self-paced access to all 12 weekly video lessons across the six G.R.O.W.T.H. pillars plus your printable Week 1 resources.",
+      "Click the button below to confirm your email address and unlock immediate, self-paced access to all 12 weekly video lessons across the six G.R.O.W.T.H. pillars plus your printable Week 1 BeFulfilled Journal Sample and worksheet.",
       "",
       "{{actionUrl}}",
       "",
@@ -40,7 +82,7 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
   },
   {
     key: "welcome",
-    label: "Welcome Email",
+    label: "Welcome Email (Week 1)",
     description: "Sent once right after the student confirms their email address.",
     defaultSubject: "Welcome to the BeFulfilled Master Class (all 12 weeks unlocked)",
     defaultBody: [
@@ -48,12 +90,12 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
       "",
       "You are officially in, and all 12 weekly lessons of the BeFulfilled Master Class are unlocked for you right now.",
       "",
-      "You can move through the six G.R.O.W.T.H. pillars (Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty) at your own pace, download the Week 1 Assignment Worksheet and BeFulfilled Journal Week 1 Sample PDF, and check off each week as you go.",
+      "You can move through the six G.R.O.W.T.H. pillars (Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty) at your own pace, download the new 2026 Week 1 BeFulfilled Journal Sample PDF and Week 1 Assignment Worksheet, and check off each week as you go.",
+      "",
+      "We will also send a gentle weekly check-in email at 7:00 AM in your local time zone for Weeks 2 through 12 to help you stay consistent.",
       "",
       "Open your course anytime here:",
       "{{courseUrl}}",
-      "",
-      "Take a few quiet minutes today to watch Week 1 and put pen to paper.",
       "",
       "In gratitude,",
       "Tony Grebmeier",
@@ -79,6 +121,7 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
     ].join("\n"),
     placeholders: ["{{firstName}}", "{{actionUrl}}"],
   },
+  ...weeklyTemplates,
 ];
 
 export const VALID_TEMPLATE_KEYS = new Set<string>(EMAIL_TEMPLATE_META.map((m) => m.key));

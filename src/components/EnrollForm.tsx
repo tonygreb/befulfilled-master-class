@@ -1,10 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { enroll } from "../lib/api";
+import { detectBrowserTimeZone } from "../lib/timezones";
 import { readUtmParams } from "../lib/utm";
+import TimeZoneSelect from "./TimeZoneSelect";
 
 export default function EnrollForm() {
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
+  const [timezone, setTimezone] = useState(detectBrowserTimeZone);
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -19,6 +22,7 @@ export default function EnrollForm() {
       const result = await enroll({
         firstName: firstName.trim() || undefined,
         email: email.trim(),
+        timezone,
         website,
         ...utm,
       });
@@ -97,7 +101,8 @@ export default function EnrollForm() {
         </div>
       </div>
 
-      {/* Honeypot field */}
+      <TimeZoneSelect id="enroll-timezone" value={timezone} onChange={setTimezone} />
+
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="enroll-website">Website</label>
         <input
@@ -126,7 +131,7 @@ export default function EnrollForm() {
       </button>
 
       <p className="text-xs leading-5 text-cream/55">
-        We will send a one-click confirmation link to verify your inbox and unlock all twelve weeks immediately. You can unsubscribe with one click anytime.
+        Confirm your inbox with one click to unlock all twelve weeks and the new 2026 Week{" "}1 BeFulfilled Journal Sample immediately. Weekly check-in emails arrive at 7:00 AM in your local time zone, and you can unsubscribe anytime.
       </p>
     </form>
   );

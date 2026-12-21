@@ -1,3 +1,4 @@
+import { safeTimeZone } from "../shared/course.js";
 import { getConfirmedEnrollment } from "./_lib/auth.js";
 import { hasCourseAuthEnv } from "./_lib/env.js";
 import { json, methodNotAllowed } from "./_lib/http.js";
@@ -25,6 +26,7 @@ export async function GET(request: Request): Promise<Response> {
     enrolledAt: enrollment.enrolled_at,
     completedWeeks: completedWeeksFromEnrollment(enrollment),
     completedAt: enrollment.completed_at,
+    timezone: safeTimeZone(enrollment.timezone),
   });
 }
 

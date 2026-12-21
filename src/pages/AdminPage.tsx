@@ -10,6 +10,8 @@ type Enrollment = {
   completed_weeks: number[] | null;
   completed_at: string | null;
   utm_source: string | null;
+  timezone?: string | null;
+  last_week_emailed?: number;
 };
 
 type OverviewData = {
@@ -174,12 +176,14 @@ export default function AdminPage() {
   function exportCsv() {
     if (!overview) return;
     const rows = [
-      ["Email", "First Name", "Confirmed", "Completed Weeks", "Enrolled At"],
+      ["Email", "First Name", "Confirmed", "Time Zone", "Completed Weeks", "Weeks Emailed", "Enrolled At"],
       ...overview.enrollments.map((e) => [
         e.email,
         e.first_name ?? "",
         e.email_confirmed_at ? "Yes" : "Pending",
+        e.timezone ?? "America/Denver",
         String((e.completed_weeks ?? []).length),
+        String(e.last_week_emailed ?? 0),
         e.enrolled_at,
       ]),
     ];
@@ -360,6 +364,7 @@ export default function AdminPage() {
                   <tr>
                     <th className="px-4 py-3">Student</th>
                     <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3">Time Zone</th>
                     <th className="px-4 py-3">Progress</th>
                     <th className="px-4 py-3">Enrolled</th>
                     <th className="px-4 py-3 text-right">Actions</th>
@@ -378,6 +383,9 @@ export default function AdminPage() {
                         ) : (
                           <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-cream/70">Pending</span>
                         )}
+                      </td>
+                      <td className="px-4 py-3 text-xs text-cream/75">
+                        {(row.timezone ?? "America/Denver").replaceAll("_", " ")}
                       </td>
                       <td className="px-4 py-3 text-xs text-cream/80">
                         {(row.completed_weeks ?? []).length} / 12 weeks
@@ -414,7 +422,7 @@ export default function AdminPage() {
                   ))}
                   {filtered.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="px-4 py-8 text-center text-cream/55">
+                      <td colSpan={6} className="px-4 py-8 text-center text-cream/55">
                         No enrollments yet.
                       </td>
                     </tr>
