@@ -78,13 +78,12 @@ export default function LandingPage() {
         <div className="bfmc-hero-glow bfmc-aura pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="bfmc-hero-beam pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden="true" />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 pb-10 pt-6 sm:pt-12 lg:gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-16 lg:pt-14">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pb-10 pt-7 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-16 lg:pt-14">
           <div className="relative z-10 text-center lg:text-left">
-            <p className="inline-flex items-center gap-2 rounded-full border border-bf-blue-bright/35 bg-bf-blue/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-bf-ice">
-              <span className="h-1.5 w-1.5 rounded-full bg-bf-blue-bright shadow-[0_0_10px_#5B94E8]" aria-hidden="true" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bf-blue-bright">
               BeFulfilled Master Class
             </p>
-            <h1 className="mt-4 font-serif text-[2.85rem] leading-[0.98] tracking-tight text-cream sm:text-6xl lg:text-[4.6rem]">
+            <h1 className="mt-3 font-serif text-[2.85rem] leading-[0.98] tracking-tight text-cream sm:text-6xl lg:text-[4.6rem]">
               Build a life you are{" "}
               <span className="bfmc-hero-accent italic">proud to live</span>
             </h1>
@@ -92,7 +91,7 @@ export default function LandingPage() {
               Twelve short video lessons walk you through the six G.R.O.W.T.H. pillars so gratitude, honesty, and daily follow-through become the way you actually live.
             </p>
 
-            <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <div className="mt-6 flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center sm:gap-6 lg:justify-start">
               <a
                 href="#enroll"
                 className="bfmc-hero-cta inline-flex h-12 w-full items-center justify-center rounded-full bg-bf-blue px-8 text-sm font-semibold tracking-[0.06em] text-white sm:w-auto"
@@ -101,100 +100,28 @@ export default function LandingPage() {
               </a>
               <a
                 href="#why"
-                className="inline-flex h-12 w-full items-center justify-center rounded-full border border-bf-blue-bright/40 bg-white/[0.02] px-7 text-sm font-medium text-cream/92 transition hover:border-bf-blue-bright hover:bg-bf-blue/15 sm:w-auto"
+                className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-cream/78 underline-offset-4 transition hover:text-cream hover:underline"
               >
-                Why Take This Class
+                Why Take This Class <span aria-hidden="true">↓</span>
               </a>
             </div>
 
-            <ul className="mt-4 flex flex-wrap items-center justify-center gap-2 lg:mt-6 lg:justify-start">
-              {["12 Weeks", "12 Video Lessons", "2026 Week 1 Journal Sample", "Self-Paced"].map((stat) => (
-                <li
-                  key={stat}
-                  className="rounded-full border border-bf-blue-bright/25 bg-charcoal-2/70 px-3 py-1 text-[11px] font-medium tracking-[0.04em] text-bf-ice/90"
-                >
-                  {stat}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-bf-ice/70">
+              12 Weeks <span className="px-1.5 text-bf-blue-bright">·</span> 12 Video Lessons <span className="px-1.5 text-bf-blue-bright">·</span> Self-Paced
+            </p>
           </div>
 
-          <div className="bfmc-stage relative mx-auto w-full max-w-[440px] pr-7 sm:pr-0 lg:max-w-none" aria-label="BeFulfilled Master Class showcase">
-            <div className="bfmc-stage-halo pointer-events-none absolute left-1/2 top-[46%] h-[90%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
-
-            {/* Mobile: journal beside the six pillars so the showcase sits near the fold */}
-            <div className="relative grid grid-cols-[132px_1fr] items-center gap-3 sm:hidden">
-              <div className="relative flex h-[196px] items-end justify-center">
-                <div className="bfmc-book-back pointer-events-none absolute bottom-1 h-[168px] w-[112px] rounded-[8px]" aria-hidden="true" />
-                <img
-                  src="/images/journal-cover-v6.webp"
-                  alt="Version Six BeFulfilled Journal cover"
-                  width={560}
-                  height={824}
-                  className="bfmc-book relative z-10 h-[184px] w-auto rounded-[6px]"
-                />
-              </div>
-              <div>
-                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
-                  The G.R.O.W.T.H. Roadmap
-                </p>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {GROWTH_PILLARS.map((pillar) => (
-                    <a
-                      key={pillar.key}
-                      href="#curriculum"
-                      onClick={() => setActivePillar(pillar.key)}
-                      className="bfmc-pillar flex items-center gap-2 rounded-xl border border-bf-blue-bright/30 bg-[#0d1422]/82 px-2 py-2 backdrop-blur-md"
-                    >
-                      <span className="font-serif text-lg leading-none text-bf-blue-bright">{pillar.letter}</span>
-                      <span className="text-[10px] font-medium leading-tight text-bf-ice/90">{pillar.name}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="relative hidden sm:block">
-              <div className="bfmc-stage-ring pointer-events-none absolute left-1/2 top-[46%] h-[86%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
-              <div className="relative mx-auto flex h-[430px] w-full items-end justify-center lg:h-[520px]">
-                <div className="bfmc-book-back pointer-events-none absolute bottom-8 h-[320px] w-[216px] rounded-[10px] lg:h-[390px] lg:w-[262px]" aria-hidden="true" />
-                <img
-                  src="/images/journal-cover-v6.webp"
-                  alt="Version Six BeFulfilled Journal cover"
-                  width={560}
-                  height={824}
-                  className="bfmc-book relative z-10 h-[340px] w-auto rounded-[8px] lg:h-[414px]"
-                />
-
-                <div className="bfmc-float-card bfmc-float-a absolute left-0 top-8 z-20 w-[156px] rounded-2xl border border-bf-blue-bright/30 bg-[#0d1422]/88 p-3 text-left shadow-2xl backdrop-blur-md lg:left-2 lg:top-10 lg:w-[168px]">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">Included</p>
-                  <p className="mt-1 font-serif text-lg leading-tight text-cream">2026 Week 1 Journal Sample</p>
-                </div>
-
-                <div className="bfmc-float-card bfmc-float-b absolute right-0 top-20 z-20 w-[150px] rounded-2xl border border-bf-blue-bright/30 bg-[#0d1422]/90 p-3 text-left shadow-2xl backdrop-blur-md lg:right-1 lg:w-[164px]">
-                  <p className="font-serif text-3xl leading-none text-cream">12</p>
-                  <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-bf-ice/85">Video lessons, all unlocked</p>
-                </div>
-
-                <div className="bfmc-float-card bfmc-float-c absolute bottom-16 left-0 z-20 w-[156px] rounded-2xl border border-bf-blue-bright/30 bg-[#0d1422]/90 p-3 text-left shadow-2xl backdrop-blur-md lg:left-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">Self-paced</p>
-                  <p className="mt-1 text-sm font-medium leading-snug text-cream">Start any week and move at your pace</p>
-                </div>
-              </div>
-
-              <div className="relative z-20 -mt-2 grid grid-cols-6 gap-2">
-                {GROWTH_PILLARS.map((pillar) => (
-                  <a
-                    key={pillar.key}
-                    href="#curriculum"
-                    onClick={() => setActivePillar(pillar.key)}
-                    className="bfmc-pillar flex flex-col items-center rounded-xl border border-bf-blue-bright/25 bg-[#0d1422]/80 px-1 py-2 text-center backdrop-blur-md"
-                  >
-                    <span className="font-serif text-2xl leading-none text-bf-blue-bright">{pillar.letter}</span>
-                    <span className="mt-1 text-[10px] font-medium leading-tight text-bf-ice/85">{pillar.name}</span>
-                  </a>
-                ))}
-              </div>
+          <div className="bfmc-stage relative mx-auto flex w-full max-w-[440px] items-center justify-center lg:max-w-none" aria-label="Version Six BeFulfilled Journal">
+            <div className="bfmc-stage-halo pointer-events-none absolute left-1/2 top-1/2 h-[110%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
+            <div className="relative flex items-end justify-center py-2 sm:py-6">
+              <div className="bfmc-book-back pointer-events-none absolute bottom-3 h-[226px] w-[152px] rounded-[8px] sm:bottom-8 sm:h-[320px] sm:w-[216px] lg:h-[390px] lg:w-[262px]" aria-hidden="true" />
+              <img
+                src="/images/journal-cover-v6.webp"
+                alt="Version Six BeFulfilled Journal cover"
+                width={560}
+                height={824}
+                className="bfmc-book relative z-10 h-[240px] w-auto rounded-[6px] sm:h-[340px] sm:rounded-[8px] lg:h-[440px]"
+              />
             </div>
           </div>
         </div>
