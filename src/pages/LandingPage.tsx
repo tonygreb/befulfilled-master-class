@@ -59,24 +59,19 @@ export default function LandingPage() {
   }
 
   return (
-    <Layout dark signedIn={enrolled}>
-      {/* HERO — bespoke obsidian/blue artwork, no portrait */}
-      <section className="bfmc-hero relative overflow-hidden border-b border-white/10 bg-charcoal">
-        <div className="bfmc-hero-art pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="bfmc-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="bfmc-hero-glow bfmc-aura pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="bfmc-hero-beam pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden="true" />
-
+    <Layout signedIn={enrolled}>
+      {/* HERO — bright editorial stage with journal showcase */}
+      <section className="bfmc-hero relative overflow-hidden border-b border-line">
         <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-16 lg:pt-14">
           <div className="relative z-10 text-center lg:text-left">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bf-blue-bright">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bf-blue">
               BeFulfilled Master Class
             </p>
-            <h1 className="mt-3 font-serif text-[2.85rem] leading-[0.98] tracking-tight text-cream sm:text-6xl lg:text-[4.6rem]">
+            <h1 className="mt-3 font-serif text-[2.85rem] leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-[4.6rem]">
               Build a life you are{" "}
               <span className="bfmc-hero-accent italic">proud to live</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-[1.02rem] leading-relaxed text-cream/84 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-4 max-w-xl text-[1.02rem] leading-relaxed text-muted sm:text-lg lg:mx-0">
               Twelve short video lessons walk you through the six G.R.O.W.T.H. pillars so gratitude, honesty, and daily follow-through become the way you actually live.
             </p>
 
@@ -100,7 +95,6 @@ export default function LandingPage() {
           </div>
 
           <div className="bfmc-stage relative mx-auto flex w-full max-w-[440px] items-center justify-center lg:max-w-none" aria-label="Version Six BeFulfilled Journal">
-            <div className="bfmc-stage-halo pointer-events-none absolute left-1/2 top-1/2 h-[110%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
             <div className="relative flex items-end justify-center py-2 sm:py-6">
               <div className="bfmc-book-back pointer-events-none absolute bottom-3 h-[226px] w-[152px] rounded-[8px] sm:bottom-8 sm:h-[320px] sm:w-[216px] lg:h-[390px] lg:w-[262px]" aria-hidden="true" />
               <img
@@ -116,18 +110,18 @@ export default function LandingPage() {
       </section>
 
       {/* 12-WEEK VIDEO CAROUSEL */}
-      <section id="curriculum" className="relative overflow-hidden border-b border-white/10 bg-charcoal py-14 sm:py-20">
+      <section id="curriculum" className="relative overflow-hidden border-b border-line bg-white py-14 sm:py-20">
         <div className="relative mx-auto min-w-0 max-w-6xl px-5">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
                 The 12-Week Class
               </p>
-              <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
+              <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
                 Twelve weekly video lessons
               </h2>
             </div>
-            <p className="text-sm text-bf-ice/70">
+            <p className="text-sm text-muted">
               {enrolled
                 ? "Swipe or use the arrows to choose any week."
                 : "Confirm your email to unlock every week."}
@@ -143,16 +137,16 @@ export default function LandingPage() {
               />
               <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue">
                     {selectedWeek.pillarName} · Week{"\u00A0"}{selectedWeek.week} · {selectedWeek.duration}
                   </p>
-                  <h3 className="mt-1 font-serif text-2xl text-cream sm:text-3xl">
+                  <h3 className="mt-1 font-serif text-2xl text-ink sm:text-3xl">
                     {selectedWeek.title}
                   </h3>
                 </div>
                 <Link
                   to="/course"
-                  className="text-sm font-medium text-bf-blue-bright underline-offset-4 hover:underline"
+                  className="text-sm font-medium text-bf-blue underline-offset-4 hover:underline"
                 >
                   Open your class dashboard →
                 </Link>
@@ -173,16 +167,16 @@ export default function LandingPage() {
       </section>
 
       {/* WHY THIS COURSE WORKS */}
-      <section id="why" className="relative border-b border-white/10 bg-charcoal-2/65 py-14 sm:py-20">
+      <section id="why" className="relative border-b border-line bg-sage py-14 sm:py-20">
         <div className="relative mx-auto max-w-6xl px-5">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
               Why This Course Works
             </p>
-            <h2 className="mt-2 font-serif text-4xl leading-[1.08] text-cream sm:text-5xl">
+            <h2 className="mt-2 font-serif text-4xl leading-[1.08] text-ink sm:text-5xl">
               You can check every box on your calendar and still feel empty at the end of the day
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-cream/80 sm:text-base">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base">
               More willpower and longer to-do lists will not fix a life that has drifted off course. The BeFulfilled Master Class gives you a simple, repeatable daily and weekly rhythm rooted in the six G.R.O.W.T.H. pillars so you can let go of what drains you and follow through on what matters most.
             </p>
           </div>
@@ -191,41 +185,40 @@ export default function LandingPage() {
             {takeaways.map((item) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-bf-blue-bright/20 bg-charcoal/90 p-6"
+                className="bfmc-card rounded-2xl border border-line bg-white p-6"
               >
-                <h3 className="font-serif text-2xl leading-snug text-cream">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-6 text-cream/75">{item.body}</p>
+                <h3 className="font-serif text-2xl leading-snug text-ink">{item.title}</h3>
+                <p className="mt-2.5 text-sm leading-6 text-muted">{item.body}</p>
               </div>
             ))}
           </div>
 
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-cream/60">
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
             Your enrollment also includes a companion PDF with the Week{"\u00A0"}1 journal sample and assignment worksheet.
           </p>
         </div>
       </section>
 
       {/* INSTRUCTOR BIO */}
-      <section className="border-b border-white/10 bg-charcoal py-14 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="mx-auto w-full max-w-[300px]">
+      <section className="border-b border-line bg-white py-14 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="bfmc-portrait-frame mx-auto w-full max-w-[560px]">
             <img
-              src="/images/tony-instructor-blazer.webp"
-              alt="Tony Grebmeier"
-              width={880}
-              height={1100}
+              src="/images/tony-grebmeier-studio.webp"
+              alt="Tony Grebmeier, instructor of the BeFulfilled Master Class"
+              width={1600}
+              height={1066}
               loading="lazy"
-              className="portrait-vignette aspect-[4/4.6] w-full rounded-2xl object-cover object-top"
             />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
               Your Instructor
             </p>
-            <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
+            <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
               Meet Tony Grebmeier
             </h2>
-            <div className="mt-5 space-y-4 text-sm leading-7 text-cream/78 sm:text-base">
+            <div className="mt-5 space-y-4 text-sm leading-7 text-muted sm:text-base">
               <p>
                 Tony Grebmeier is an entrepreneur, speaker, and coach who spent a decade behind the microphone in Northern California commercial radio from 1991 to 2001, learning how to listen closely, ask honest questions, and speak directly to one person even when thousands are listening.
               </p>
@@ -241,27 +234,20 @@ export default function LandingPage() {
       </section>
 
       {/* ENROLLMENT CARD */}
-      <section id="enroll" className="relative scroll-mt-16 border-b border-white/10 bg-charcoal-2/70 py-14 sm:py-20">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 45%, rgba(55,108,190,0.22), transparent 60%)",
-          }}
-        />
+      <section id="enroll" className="relative scroll-mt-16 border-b border-line bg-cool py-14 sm:py-20">
         <div className="relative mx-auto max-w-2xl px-5 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
             Start Free
           </p>
-          <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
+          <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
             Begin the BeFulfilled Master Class today
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-cream/75 sm:text-base">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted sm:text-base">
             {enrolled
               ? "You are already enrolled, so you can head straight to your class dashboard."
               : "Enter your name and email below, then confirm the link in your inbox to unlock all twelve weekly video lessons."}
           </p>
-          <div className="mt-8 rounded-3xl border border-bf-blue-bright/30 bg-charcoal/95 p-6 shadow-2xl shadow-bf-blue/15 sm:p-9">
+          <div className="mt-8 rounded-3xl border border-line bg-white p-6 shadow-[0_18px_40px_-24px_rgba(20,32,51,0.28)] sm:p-9">
             {enrolled ? (
               <Link
                 to="/course"
@@ -277,16 +263,16 @@ export default function LandingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-charcoal py-14 sm:py-20">
+      <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue-bright">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
             Common Questions
           </p>
-          <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
+          <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
             Frequently asked questions
           </h2>
           <div className="mt-8">
-            <FaqAccordion items={FAQ_ITEMS} dark />
+            <FaqAccordion items={FAQ_ITEMS} />
           </div>
         </div>
       </section>

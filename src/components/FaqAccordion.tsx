@@ -3,7 +3,6 @@ import type { FaqItem } from "../lib/faq";
 
 export default function FaqAccordion({
   items,
-  dark = false,
 }: {
   items: FaqItem[];
   dark?: boolean;
@@ -11,7 +10,7 @@ export default function FaqAccordion({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className={dark ? "divide-y divide-white/10 border-y border-white/10" : "divide-y divide-ink/10 border-y border-ink/10"}>
+    <div className="divide-y divide-line border-y border-line">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -22,15 +21,15 @@ export default function FaqAccordion({
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               className="flex w-full items-center justify-between gap-4 text-left"
             >
-              <span className={dark ? "font-serif text-xl text-cream sm:text-2xl" : "font-serif text-xl text-ink sm:text-2xl"}>
+              <span className="font-serif text-xl text-ink sm:text-2xl">
                 {item.question}
               </span>
-              <span className={dark ? "text-xl text-bf-blue-bright" : "text-xl text-bf-blue"} aria-hidden="true">
+              <span className="text-xl text-bf-blue" aria-hidden="true">
                 {isOpen ? "−" : "+"}
               </span>
             </button>
             {isOpen && (
-              <p className={dark ? "mt-3 pr-8 text-sm leading-6 text-cream/75" : "mt-3 pr-8 text-sm leading-6 text-muted"}>
+              <p className="mt-3 pr-8 text-sm leading-6 text-muted">
                 {item.answer}
               </p>
             )}
