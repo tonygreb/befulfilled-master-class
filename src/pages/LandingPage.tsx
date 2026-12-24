@@ -363,8 +363,16 @@ export default function LandingPage() {
             <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
               Meet Tony Grebmeier
             </h2>
-            <p className="mt-5 text-sm leading-7 text-muted sm:text-base">
-              Tony Grebmeier spent ten years behind the mic in Northern California commercial radio before co-founding ShipOffers in 2001. Over the years, he has interviewed more than 500 guests on his own podcast, joined over 100 others as a guest, and sent more than 35,000 BeFulfilled Journals into the world. He built this 12-week class the same way he built the journal: simple, honest, and meant to be used in the middle of a real, busy life.
+            <div className="mt-5 space-y-4 text-sm leading-7 text-muted sm:text-base">
+              <p>
+                Tony knows firsthand what it feels like to build a big life and still feel stretched thin. He started ShipOffers in his garage in 2001 while raising a young family and spent the next 25 years as CEO growing it into an 11x Inc. 5000 company. Along the way, he learned the hard way that being busy is not the same as being fulfilled, and that the wrong habits and commitments will quietly drain your energy if you do not protect it.
+              </p>
+              <p>
+                That is why he teaches. After years of coaching entrepreneurs, creating the BeFulfilled Journal, and sitting down with hundreds of guests on his podcast to talk honestly about what actually works in life and business, Tony shares the exact tools he uses himself. A decade in Northern California radio taught him to skip the fluff and speak to one person at a time, so everything in this class is plain, practical, and built to help you make real changes starting today.
+              </p>
+            </div>
+            <p className="mt-6 border-t border-line pt-4 text-xs leading-relaxed tracking-[0.02em] text-muted sm:text-sm">
+              Co-Founder &amp; Co-Chair, ShipOffers · Creator of the BeFulfilled Journal · Host of The Real Stories Behind Success
             </p>
           </div>
         </div>
