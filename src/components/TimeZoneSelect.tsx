@@ -22,8 +22,8 @@ export default function TimeZoneSelect({
         htmlFor={id}
         className={
           compact
-            ? "whitespace-nowrap text-xs font-medium text-bf-ice/80"
-            : "mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-bf-ice/80"
+            ? "whitespace-nowrap text-xs font-medium text-muted"
+            : "mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted"
         }
       >
         {label}
@@ -34,8 +34,8 @@ export default function TimeZoneSelect({
         onChange={(e) => onChange(e.target.value)}
         className={
           compact
-            ? "rounded-xl border border-white/15 bg-[#121824] px-3 py-1.5 text-sm text-cream focus:border-bf-blue-bright focus:outline-none"
-            : "w-full rounded-xl border border-white/15 bg-[#121824] px-4 py-3 text-sm text-cream focus:border-bf-blue-bright focus:outline-none"
+            ? "rounded-xl border border-line bg-white px-3 py-1.5 text-sm text-ink focus:border-bf-blue focus:outline-none"
+            : "bfmc-field"
         }
       >
         {options.map((opt) => (

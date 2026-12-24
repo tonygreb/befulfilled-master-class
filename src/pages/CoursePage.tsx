@@ -81,8 +81,8 @@ export default function CoursePage() {
 
   if (loading) {
     return (
-      <Layout dark>
-        <div className="mx-auto max-w-6xl px-5 py-24 text-center text-sm text-bf-ice/75">
+      <Layout>
+        <div className="mx-auto max-w-6xl px-5 py-24 text-center text-sm text-muted">
           Loading your BeFulfilled Master Class...
         </div>
       </Layout>
@@ -91,7 +91,7 @@ export default function CoursePage() {
 
   if (!session) {
     return (
-      <Layout dark>
+      <Layout>
         <CourseLock notice={lockNotice} />
       </Layout>
     );
@@ -115,25 +115,25 @@ export default function CoursePage() {
   const isCurrentComplete = session.completedWeeks.includes(currentWeek.week);
 
   return (
-    <Layout dark signedIn>
+    <Layout signedIn>
       {/* Compact progress header */}
-      <section className="border-b border-white/10 bg-charcoal-2/80">
+      <section className="border-b border-line bg-sage">
         <div className="mx-auto max-w-6xl px-5 py-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue-bright">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue">
                 BeFulfilled Master Class
               </p>
-              <h1 className="mt-1 font-serif text-3xl text-cream sm:text-4xl">
+              <h1 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
                 {session.firstName ? `Welcome back, ${session.firstName}` : "Your 12-Week Class"}
               </h1>
             </div>
             <div className="w-full sm:w-72">
-              <div className="flex items-center justify-between text-xs font-medium text-bf-ice">
+              <div className="flex items-center justify-between text-xs font-medium text-muted">
                 <span>
                   {completedCount} of {COURSE_WEEKS.length} weeks complete
                 </span>
-                <span className="font-semibold text-bf-blue-bright">{pct}%</span>
+                <span className="font-semibold text-bf-blue">{pct}%</span>
               </div>
               <div
                 role="progressbar"
@@ -141,19 +141,19 @@ export default function CoursePage() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Course completion progress"
-                className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10"
+                className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white"
               >
                 <div
                   className="h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${pct}%`,
-                    background: "linear-gradient(90deg, #2458A6, #376CBE, #5B94E8)",
+                    background: "linear-gradient(90deg, #2458A6, #376CBE, #4579C9)",
                   }}
                 />
               </div>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/10 pt-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-3">
             <TimeZoneSelect
               id="course-timezone"
               label="Weekly 7 AM check-in time zone:"
@@ -162,7 +162,7 @@ export default function CoursePage() {
               compact
             />
             {tzSaved && (
-              <span className="text-xs font-medium text-bf-blue-bright">
+              <span className="text-xs font-medium text-bf-blue">
                 Time zone saved
               </span>
             )}
@@ -181,10 +181,10 @@ export default function CoursePage() {
 
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue-bright">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue">
                 {currentWeek.pillarName} · Week{"\u00A0"}{currentWeek.week} · {currentWeek.duration}
               </p>
-              <h2 className="mt-1 font-serif text-3xl text-cream sm:text-4xl">
+              <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
                 {currentWeek.title}
               </h2>
             </div>
@@ -196,8 +196,8 @@ export default function CoursePage() {
               className={
                 "inline-flex shrink-0 items-center justify-center gap-2 self-start whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition " +
                 (isCurrentComplete
-                  ? "border border-bf-blue-bright/50 bg-bf-blue/20 text-bf-ice hover:bg-bf-blue/30"
-                  : "bg-bf-blue text-white shadow-md shadow-bf-blue/25 hover:bg-bf-blue-hover")
+                  ? "border border-bf-blue bg-sage text-ink hover:bg-cool"
+                  : "bg-bf-blue text-white shadow-md shadow-bf-blue/20 hover:bg-bf-blue-hover")
               }
             >
               {isCurrentComplete ? "✓ Week Complete" : `Mark Week\u00A0${currentWeek.week} Complete`}
@@ -205,7 +205,7 @@ export default function CoursePage() {
           </div>
 
           {saveError && (
-            <p role="alert" className="mt-4 rounded-xl border border-red-400/35 bg-red-500/12 px-4 py-2.5 text-sm text-red-200">
+            <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
               {saveError}
             </p>
           )}
@@ -219,34 +219,34 @@ export default function CoursePage() {
           />
         </div>
 
-        <div className="mx-auto mt-8 max-w-4xl space-y-5 rounded-2xl border border-white/10 bg-charcoal-2 p-6">
+        <div className="mx-auto mt-8 max-w-4xl space-y-5 rounded-2xl border border-line bg-white p-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
               Lesson Focus
             </p>
-            <p className="mt-2 text-sm leading-7 text-cream/82">{currentWeek.reflection}</p>
+            <p className="mt-2 text-sm leading-7 text-muted">{currentWeek.reflection}</p>
           </div>
 
           {currentWeek.quote && (
-            <blockquote className="border-l-2 border-bf-blue-bright pl-4 italic text-bf-ice/90">
+            <blockquote className="border-l-2 border-bf-blue pl-4 italic text-ink">
               “{currentWeek.quote.text}”
-              <footer className="mt-1 text-xs not-italic text-cream/60">
+              <footer className="mt-1 text-xs not-italic text-muted">
                 — {currentWeek.quote.author}
               </footer>
             </blockquote>
           )}
 
-          <div className="rounded-xl border border-bf-blue-bright/25 bg-bf-blue/10 p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
+          <div className="rounded-xl border border-line bg-sage p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
               This Week&apos;s Journal Prompt
             </p>
-            <p className="mt-1.5 text-sm leading-6 text-cream">{currentWeek.prompt}</p>
+            <p className="mt-1.5 text-sm leading-6 text-ink">{currentWeek.prompt}</p>
           </div>
         </div>
 
         {/* Compact companion download bar */}
-        <div className="mx-auto mt-6 flex max-w-4xl flex-col gap-2 rounded-xl border border-white/10 bg-charcoal-2/60 px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-5">
-          <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-bf-ice/70">
+        <div className="mx-auto mt-6 flex max-w-4xl flex-col gap-2 rounded-xl border border-line bg-cool px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-5">
+          <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
             Companion PDFs
           </span>
           <div className="flex flex-wrap gap-x-5 gap-y-1.5">
@@ -254,9 +254,9 @@ export default function CoursePage() {
               <a
                 key={res.id}
                 href={res.apiPath}
-                className="inline-flex items-center gap-1.5 text-cream/85 underline-offset-4 transition hover:text-white hover:underline"
+                className="inline-flex items-center gap-1.5 text-ink underline-offset-4 transition hover:text-bf-blue hover:underline"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 text-bf-blue-bright" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 text-bf-blue" aria-hidden="true">
                   <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />
                 </svg>
                 {res.title}

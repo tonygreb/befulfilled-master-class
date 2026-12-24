@@ -140,7 +140,7 @@ export async function POST(request: Request): Promise<Response> {
   return json({
     ok: true,
     pendingConfirmation: true,
-    message: "Check your inbox and click the confirmation link to unlock all 12 weeks immediately.",
+    message: "Check your inbox and click the confirmation link to open all 12 weeks right away.",
   });
 }
 

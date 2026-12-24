@@ -197,7 +197,7 @@ export default function AdminPage() {
 
   if (checking) {
     return (
-      <div className="on-dark flex min-h-screen items-center justify-center bg-charcoal px-5 text-sm text-bf-ice/75">
+      <div className="flex min-h-screen items-center justify-center bg-white px-5 text-sm text-muted">
         Checking admin session...
       </div>
     );
@@ -205,23 +205,23 @@ export default function AdminPage() {
 
   if (!authed) {
     return (
-      <div className="on-dark flex min-h-screen items-center justify-center bg-charcoal px-5 py-12">
-        <div className="w-full max-w-md rounded-3xl border border-bf-blue-bright/30 bg-charcoal-2 p-8 shadow-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue-bright">
+      <div className="flex min-h-screen items-center justify-center bg-cool px-5 py-12">
+        <div className="w-full max-w-md rounded-3xl border border-line bg-white p-8 shadow-[0_18px_40px_-24px_rgba(20,32,51,0.28)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue">
             BeFulfilled Master Class
           </p>
-          <h1 className="mt-2 font-serif text-3xl text-cream">Admin Sign In</h1>
-          <p className="mt-2 text-sm text-cream/70">
+          <h1 className="mt-2 font-serif text-3xl text-ink">Admin Sign In</h1>
+          <p className="mt-2 text-sm text-muted">
             One-time login links are sent exclusively to {adminEmail}.
           </p>
 
           {authErr && (
-            <p className="mt-4 rounded-xl border border-red-400/35 bg-red-500/12 px-4 py-2.5 text-sm text-red-200">
+            <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
               {authErr}
             </p>
           )}
           {authMsg && (
-            <p className="mt-4 rounded-xl border border-bf-blue-bright/40 bg-bf-blue/15 px-4 py-2.5 text-sm text-bf-ice">
+            <p className="mt-4 rounded-xl border border-line bg-sage px-4 py-2.5 text-sm text-ink">
               {authMsg}
             </p>
           )}
@@ -235,8 +235,8 @@ export default function AdminPage() {
             Email me a one-time login link
           </button>
 
-          <form onSubmit={submitPassword} className="mt-6 border-t border-white/10 pt-6">
-            <label htmlFor="admin-password" className="block text-xs font-semibold uppercase tracking-[0.14em] text-bf-ice/75">
+          <form onSubmit={submitPassword} className="mt-6 border-t border-line pt-6">
+            <label htmlFor="admin-password" className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted">
               Or use backup password
             </label>
             <input
@@ -245,12 +245,12 @@ export default function AdminPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Admin password"
-              className="dark-input mt-2 w-full rounded-xl border border-white/15 bg-[#121824] px-4 py-3 text-sm text-cream focus:border-bf-blue-bright focus:outline-none"
+              className="bfmc-field mt-2"
             />
             <button
               type="submit"
               disabled={busy || !password}
-              className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-full border border-bf-blue-bright/45 text-sm font-semibold text-bf-ice transition hover:bg-bf-blue/15 disabled:opacity-50"
+              className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-full border border-ink text-sm font-semibold text-ink transition hover:bg-sage disabled:opacity-50"
             >
               Sign In with Password
             </button>
@@ -270,27 +270,27 @@ export default function AdminPage() {
   });
 
   return (
-    <div className="on-dark min-h-screen bg-charcoal text-cream">
-      <header className="border-b border-white/10 bg-charcoal-2/90">
+    <div className="min-h-screen bg-white text-ink">
+      <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-bf-blue-bright">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-bf-blue">
               BeFulfilled Master Class
             </p>
-            <h1 className="font-serif text-2xl text-cream">Admin Dashboard</h1>
+            <h1 className="font-serif text-2xl text-ink">Admin Dashboard</h1>
           </div>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={exportCsv}
-              className="rounded-full border border-bf-blue-bright/40 px-4 py-1.5 text-xs font-semibold text-bf-ice transition hover:bg-bf-blue/15"
+              className="rounded-full border border-line px-4 py-1.5 text-xs font-semibold text-ink transition hover:bg-sage"
             >
               Export CSV
             </button>
             <button
               type="button"
               onClick={logout}
-              className="rounded-full border border-white/20 px-4 py-1.5 text-xs font-medium text-cream/80 transition hover:border-white/40"
+              className="rounded-full border border-line px-4 py-1.5 text-xs font-medium text-muted transition hover:border-ink hover:text-ink"
             >
               Sign Out
             </button>
@@ -300,7 +300,7 @@ export default function AdminPage() {
 
       <main className="mx-auto max-w-6xl px-5 py-8">
         {banner && (
-          <div className="mb-6 rounded-xl border border-bf-blue-bright/40 bg-bf-blue/15 px-4 py-3 text-sm text-bf-ice">
+          <div className="mb-6 rounded-xl border border-line bg-sage px-4 py-3 text-sm text-ink">
             {banner}
           </div>
         )}
@@ -316,9 +316,9 @@ export default function AdminPage() {
               ["Unsubscribed", overview.stats.unsubscribed],
               ["Suppressed", overview.stats.suppressed],
             ].map(([label, val]) => (
-              <div key={String(label)} className="rounded-2xl border border-white/10 bg-charcoal-2 p-4">
-                <p className="text-[11px] uppercase tracking-[0.14em] text-bf-blue-bright">{label}</p>
-                <p className="mt-1 font-serif text-3xl text-cream">{val}</p>
+              <div key={String(label)} className="rounded-2xl border border-line bg-cool p-4">
+                <p className="text-[11px] uppercase tracking-[0.14em] text-bf-blue">{label}</p>
+                <p className="mt-1 font-serif text-3xl text-ink">{val}</p>
               </div>
             ))}
           </div>
@@ -341,7 +341,7 @@ export default function AdminPage() {
                 "rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition " +
                 (tab === id
                   ? "bg-bf-blue text-white"
-                  : "border border-white/15 bg-charcoal-2 text-cream/75 hover:border-bf-blue-bright/50")
+                  : "border border-line bg-white text-muted hover:border-bf-blue")
               }
             >
               {label}
@@ -356,11 +356,11 @@ export default function AdminPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by email or first name..."
-              className="dark-input w-full max-w-md rounded-xl border border-white/15 bg-[#121824] px-4 py-2.5 text-sm text-cream focus:border-bf-blue-bright focus:outline-none"
+              className="bfmc-field w-full max-w-md"
             />
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-charcoal-2">
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-white">
               <table className="w-full min-w-[680px] text-left text-sm">
-                <thead className="border-b border-white/10 text-xs uppercase tracking-[0.14em] text-bf-blue-bright">
+                <thead className="border-b border-line text-xs uppercase tracking-[0.14em] text-bf-blue">
                   <tr>
                     <th className="px-4 py-3">Student</th>
                     <th className="px-4 py-3">Status</th>
@@ -370,27 +370,27 @@ export default function AdminPage() {
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/8">
+                <tbody className="divide-y divide-line">
                   {filtered.map((row) => (
                     <tr key={row.id}>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-cream">{row.email}</p>
-                        {row.first_name && <p className="text-xs text-cream/60">{row.first_name}</p>}
+                        <p className="font-medium text-ink">{row.email}</p>
+                        {row.first_name && <p className="text-xs text-muted">{row.first_name}</p>}
                       </td>
                       <td className="px-4 py-3 text-xs">
                         {row.email_confirmed_at ? (
-                          <span className="rounded-full bg-bf-blue/25 px-2.5 py-0.5 text-bf-ice">Confirmed</span>
+                          <span className="rounded-full bg-sage px-2.5 py-0.5 text-ink">Confirmed</span>
                         ) : (
-                          <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-cream/70">Pending</span>
+                          <span className="rounded-full bg-cool px-2.5 py-0.5 text-muted">Pending</span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-xs text-cream/75">
+                      <td className="px-4 py-3 text-xs text-muted">
                         {(row.timezone ?? "America/Denver").replaceAll("_", " ")}
                       </td>
-                      <td className="px-4 py-3 text-xs text-cream/80">
+                      <td className="px-4 py-3 text-xs text-muted">
                         {(row.completed_weeks ?? []).length} / 12 weeks
                       </td>
-                      <td className="px-4 py-3 text-xs text-cream/65">
+                      <td className="px-4 py-3 text-xs text-muted">
                         {new Date(row.enrolled_at).toLocaleDateString()}
                       </td>
                       <td className="px-4 py-3 text-right text-xs">
@@ -398,21 +398,21 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => subscriberAction({ action: "resend_signin", id: row.id })}
-                            className="rounded-full border border-bf-blue-bright/40 px-3 py-1 text-bf-ice hover:bg-bf-blue/20"
+                            className="rounded-full border border-line px-3 py-1 text-bf-blue hover:bg-sage"
                           >
                             Send Link
                           </button>
                           <button
                             type="button"
                             onClick={() => subscriberAction({ action: "unsubscribe", email: row.email })}
-                            className="rounded-full border border-white/20 px-3 py-1 text-cream/80 hover:border-white/40"
+                            className="rounded-full border border-line px-3 py-1 text-muted hover:border-ink hover:text-ink"
                           >
                             Unsub
                           </button>
                           <button
                             type="button"
                             onClick={() => subscriberAction({ action: "delete", id: row.id })}
-                            className="rounded-full border border-red-400/40 px-3 py-1 text-red-200 hover:bg-red-500/15"
+                            className="rounded-full border border-red-200 px-3 py-1 text-red-700 hover:bg-red-50"
                           >
                             Delete
                           </button>
@@ -422,7 +422,7 @@ export default function AdminPage() {
                   ))}
                   {filtered.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="px-4 py-8 text-center text-cream/55">
+                      <td colSpan={6} className="px-4 py-8 text-center text-muted">
                         No enrollments yet.
                       </td>
                     </tr>
@@ -442,9 +442,9 @@ export default function AdminPage() {
         )}
 
         {tab === "deliveries" && (
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10 bg-charcoal-2">
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-b border-white/10 text-xs uppercase tracking-[0.14em] text-bf-blue-bright">
+              <thead className="border-b border-line text-xs uppercase tracking-[0.14em] text-bf-blue">
                 <tr>
                   <th className="px-4 py-3">Recipient</th>
                   <th className="px-4 py-3">Template</th>
@@ -452,20 +452,20 @@ export default function AdminPage() {
                   <th className="px-4 py-3">Sent</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/8">
+              <tbody className="divide-y divide-line">
                 {(overview?.emailLog ?? []).map((log) => (
                   <tr key={log.id}>
                     <td className="px-4 py-3">{log.email}</td>
-                    <td className="px-4 py-3 text-xs text-bf-ice">{log.template_key}</td>
+                    <td className="px-4 py-3 text-xs text-bf-blue">{log.template_key}</td>
                     <td className="px-4 py-3 text-xs">{log.status}</td>
-                    <td className="px-4 py-3 text-xs text-cream/65">
+                    <td className="px-4 py-3 text-xs text-muted">
                       {new Date(log.sent_at).toLocaleString()}
                     </td>
                   </tr>
                 ))}
                 {(overview?.emailLog ?? []).length === 0 && (
                   <tr>
-                    <td colSpan={4} className="px-4 py-8 text-center text-cream/55">
+                    <td colSpan={4} className="px-4 py-8 text-center text-muted">
                       No email deliveries logged yet.
                     </td>
                   </tr>
@@ -477,37 +477,37 @@ export default function AdminPage() {
 
         {tab === "suppression" && (
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-charcoal-2 p-5">
-              <h2 className="font-serif text-2xl text-cream">Unsubscribed</h2>
+            <div className="rounded-2xl border border-line bg-white p-5">
+              <h2 className="font-serif text-2xl text-ink">Unsubscribed</h2>
               <div className="mt-4 space-y-2 text-sm">
                 {(overview?.unsubscribed ?? []).map((u) => (
-                  <div key={u.email} className="flex items-center justify-between gap-2 rounded-xl bg-charcoal/60 px-3.5 py-2">
+                  <div key={u.email} className="flex items-center justify-between gap-2 rounded-xl bg-cool px-3.5 py-2">
                     <span className="truncate">{u.email}</span>
                     <button
                       type="button"
                       onClick={() => subscriberAction({ action: "resubscribe", email: u.email })}
-                      className="text-xs text-bf-blue-bright underline"
+                      className="text-xs text-bf-blue underline"
                     >
                       Remove
                     </button>
                   </div>
                 ))}
                 {(overview?.unsubscribed ?? []).length === 0 && (
-                  <p className="text-xs text-cream/55">No unsubscribed addresses.</p>
+                  <p className="text-xs text-muted">No unsubscribed addresses.</p>
                 )}
               </div>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-charcoal-2 p-5">
-              <h2 className="font-serif text-2xl text-cream">Suppressed (Bounces &amp; Complaints)</h2>
+            <div className="rounded-2xl border border-line bg-white p-5">
+              <h2 className="font-serif text-2xl text-ink">Suppressed (Bounces &amp; Complaints)</h2>
               <div className="mt-4 space-y-2 text-sm">
                 {(overview?.suppressed ?? []).map((s) => (
-                  <div key={s.email} className="flex items-center justify-between gap-2 rounded-xl bg-charcoal/60 px-3.5 py-2">
+                  <div key={s.email} className="flex items-center justify-between gap-2 rounded-xl bg-cool px-3.5 py-2">
                     <span className="truncate">{s.email}</span>
-                    <span className="text-xs text-cream/65">{s.reason}</span>
+                    <span className="text-xs text-muted">{s.reason}</span>
                   </div>
                 ))}
                 {(overview?.suppressed ?? []).length === 0 && (
-                  <p className="text-xs text-cream/55">No suppressed addresses.</p>
+                  <p className="text-xs text-muted">No suppressed addresses.</p>
                 )}
               </div>
             </div>
@@ -534,13 +534,13 @@ function TemplateEditorCard({
   }, [template.subject, template.bodyText]);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-charcoal-2 p-6">
+    <div className="rounded-2xl border border-line bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-serif text-2xl text-cream">{template.label}</h3>
-          <p className="text-xs text-cream/65">{template.description}</p>
+          <h3 className="font-serif text-2xl text-ink">{template.label}</h3>
+          <p className="text-xs text-muted">{template.description}</p>
         </div>
-        <span className="text-xs text-bf-blue-bright">
+        <span className="text-xs text-bf-blue">
           Placeholders: {template.placeholders.join(", ")}
         </span>
       </div>
@@ -549,13 +549,13 @@ function TemplateEditorCard({
           type="text"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="dark-input w-full rounded-xl border border-white/15 bg-[#121824] px-4 py-2.5 text-sm text-cream focus:border-bf-blue-bright focus:outline-none"
+          className="bfmc-field"
         />
         <textarea
           rows={7}
           value={bodyText}
           onChange={(e) => setBodyText(e.target.value)}
-          className="w-full rounded-xl border border-white/15 bg-[#121824] px-4 py-3 text-sm text-cream focus:border-bf-blue-bright focus:outline-none"
+          className="bfmc-field"
         />
         <div className="flex flex-wrap gap-2">
           <button
@@ -568,7 +568,7 @@ function TemplateEditorCard({
           <button
             type="button"
             onClick={() => onAction({ action: "test", key: template.key, subject, bodyText })}
-            className="rounded-full border border-bf-blue-bright/45 px-4 py-2 text-xs font-semibold text-bf-ice hover:bg-bf-blue/15"
+            className="rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink hover:bg-sage"
           >
             Send Test to Admin
           </button>
@@ -576,7 +576,7 @@ function TemplateEditorCard({
             <button
               type="button"
               onClick={() => onAction({ action: "reset", key: template.key })}
-              className="rounded-full border border-white/20 px-4 py-2 text-xs text-cream/80 hover:border-white/40"
+              className="rounded-full border border-line px-4 py-2 text-xs text-muted hover:border-ink hover:text-ink"
             >
               Reset to Default
             </button>

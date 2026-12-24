@@ -184,12 +184,12 @@ export function renderEmailFromTemplate(input: {
       .map((line) => {
         const trimmed = line.trim();
         if (trimmed === input.actionUrl) {
-          return `<a href="${escapeHtml(input.actionUrl)}" style="color:#5B94E8;text-decoration:underline;word-break:break-all;">${escapeHtml(input.actionUrl)}</a>`;
+          return `<a href="${escapeHtml(input.actionUrl)}" style="color:#376CBE;text-decoration:underline;word-break:break-all;">${escapeHtml(input.actionUrl)}</a>`;
         }
         return escapeHtml(line);
       })
       .join("<br />");
-    return `<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#E6EEF9;">${lines}</p>`;
+    return `<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#31425A;">${lines}</p>`;
   });
 
   const hasButton = bodyParts.some((part) => part.includes("padding:9px 18px"));
@@ -203,19 +203,19 @@ export function renderEmailFromTemplate(input: {
 
   const html = `<!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:0;background:#090C12;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#E6EEF9;">
+  <body style="margin:0;padding:0;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#142033;">
     <div style="max-width:600px;margin:0 auto;padding:32px 20px;">
-      <div style="background:#111622;border:1px solid rgba(91,148,232,0.22);border-radius:18px;padding:32px 28px;">
-        <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#5B94E8;">
+      <div style="background:#FFFFFF;border:1px solid #D5E3F4;border-radius:18px;padding:32px 28px;">
+        <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#376CBE;">
           BeFulfilled Master Class
         </p>
         <div style="height:2px;width:44px;background:#376CBE;margin:0 0 24px;border-radius:2px;"></div>
         ${bodyHtml}
       </div>
-      <div style="padding:20px 8px 0;text-align:center;font-size:12px;line-height:1.6;color:#8EA3C2;">
+      <div style="padding:20px 8px 0;text-align:center;font-size:12px;line-height:1.6;color:#31425A;">
         <p style="margin:0 0 6px;">Tony Grebmeier / TAEO, LLC · BeFulfilled Master Class</p>
         <p style="margin:0;">
-          <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#5B94E8;text-decoration:underline;">Unsubscribe in one click</a>
+          <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#376CBE;text-decoration:underline;">Unsubscribe in one click</a>
         </p>
       </div>
     </div>

@@ -101,13 +101,13 @@ export default function WeekCarousel({
                     : "Play Week " + lesson.week + ": " + lesson.title + (done ? " (completed)" : "")
                 }
                 className={
-                  "group block w-full overflow-hidden rounded-2xl border bg-charcoal-2 text-left transition " +
+                  "group block w-full overflow-hidden rounded-2xl border bg-white text-left shadow-[0_10px_28px_-20px_rgba(20,32,51,0.28)] transition " +
                   (active
-                    ? "border-bf-blue-bright shadow-lg shadow-bf-blue/25"
-                    : "border-white/10 hover:border-bf-blue-bright/50")
+                    ? "border-bf-blue shadow-lg shadow-bf-blue/15"
+                    : "border-line hover:border-line-hover")
                 }
               >
-                <div className="relative aspect-video overflow-hidden bg-black">
+                <div className="relative aspect-video overflow-hidden bg-cool">
                   <img
                     src={lesson.image}
                     alt=""
@@ -117,10 +117,10 @@ export default function WeekCarousel({
                     draggable={false}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     {locked ? (
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-charcoal/65 text-cream/85 backdrop-blur-sm transition group-hover:border-bf-blue-bright">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-ink shadow-sm backdrop-blur-sm transition group-hover:border-bf-blue">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
                           <rect x="5" y="11" width="14" height="9" rx="2" />
                           <path d="M8 11V8a4 4 0 0 1 8 0v3" />
@@ -131,8 +131,8 @@ export default function WeekCarousel({
                         className={
                           "flex h-11 w-11 items-center justify-center rounded-full border text-white backdrop-blur-sm transition duration-300 group-hover:scale-110 " +
                           (active
-                            ? "border-bf-blue-bright bg-bf-blue"
-                            : "border-white/30 bg-charcoal/65 group-hover:border-bf-blue-bright group-hover:bg-bf-blue")
+                            ? "border-bf-blue bg-bf-blue"
+                            : "border-white/70 bg-bf-blue/90 group-hover:border-bf-blue group-hover:bg-bf-blue")
                         }
                       >
                         <svg viewBox="0 0 24 24" fill="currentColor" className="ml-0.5 h-4 w-4" aria-hidden="true">
@@ -146,17 +146,17 @@ export default function WeekCarousel({
                       ✓
                     </span>
                   )}
-                  <span className="absolute bottom-2.5 right-2.5 rounded bg-charcoal/85 px-1.5 py-0.5 text-[11px] font-medium text-cream/90">
+                  <span className="absolute bottom-2.5 right-2.5 rounded bg-white/92 px-1.5 py-0.5 text-[11px] font-medium text-ink">
                     {lesson.duration}
                   </span>
                 </div>
                 <div className="px-4 py-3.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-bf-blue-bright">
-                    Week{"\u00A0"}{lesson.week} <span className="text-cream/40">·</span>{" "}
-                    <span className="text-bf-ice/70">{lesson.pillarName}</span>
-                    {active && <span className="ml-2 text-cream/80">Now playing</span>}
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-bf-blue">
+                    Week{"\u00A0"}{lesson.week} <span className="text-line">·</span>{" "}
+                    <span className="text-muted">{lesson.pillarName}</span>
+                    {active && <span className="ml-2 text-ink">Now playing</span>}
                   </p>
-                  <h3 className="mt-1 truncate font-serif text-xl leading-snug text-cream">
+                  <h3 className="mt-1 truncate font-serif text-xl leading-snug text-ink">
                     {lesson.title}
                   </h3>
                 </div>
@@ -167,7 +167,7 @@ export default function WeekCarousel({
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="text-xs font-medium tabular-nums tracking-[0.12em] text-bf-ice/70" aria-live="polite">
+        <p className="text-xs font-medium tabular-nums tracking-[0.12em] text-muted" aria-live="polite">
           {firstVisible} / {COURSE_WEEKS.length}
         </p>
         <div className="hidden items-center gap-2 md:flex">
@@ -176,7 +176,7 @@ export default function WeekCarousel({
             onClick={() => scrollByPage(-1)}
             disabled={!canPrev}
             aria-label="Previous lessons"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-cream/85 transition hover:border-bf-blue-bright hover:text-white disabled:opacity-30"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
               <path d="M15 6l-6 6 6 6" />
@@ -187,7 +187,7 @@ export default function WeekCarousel({
             onClick={() => scrollByPage(1)}
             disabled={!canNext}
             aria-label="Next lessons"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-cream/85 transition hover:border-bf-blue-bright hover:text-white disabled:opacity-30"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
               <path d="M9 6l6 6-6 6" />

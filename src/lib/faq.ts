@@ -10,9 +10,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Yes. Enter your email address, click the confirmation link we send to your inbox, and you will receive free, self-paced access to all twelve video lessons and both printable Week 1 resources.",
   },
   {
-    question: "Do all twelve weeks unlock right away?",
+    question: "Do all twelve weeks open right away?",
     answer:
-      "Yes. As soon as you confirm your email address, every lesson from Week 1 through Week 12 is unlocked immediately so you can move at your own pace, rewatch any session, and check off weeks as you complete them.",
+      "Yes. As soon as you confirm your email address, every lesson from Week 1 through Week 12 opens right away so you can move at your own pace, rewatch any session, and check off weeks as you complete them.",
   },
   {
     question: "How long are the video lessons?",
@@ -27,7 +27,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Do I need a physical journal to start?",
     answer:
-      "No. You can begin right away with the included printable Week 1 Assignment Worksheet and the BeFulfilled Journal Week 1 Sample PDF, or use any notebook you already keep on your desk.",
+      "No. The class works great alongside the BeFulfilled Journal, and you do not need the journal to get the full value of the class. You can begin with the included Week 1 Assignment Worksheet and BeFulfilled Journal Week 1 Sample PDF, or use any notebook or blank page.",
   },
   {
     question: "How do I sign back in on another device or browser?",

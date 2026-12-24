@@ -30,19 +30,19 @@ export default function CourseLock({ notice }: CourseLockProps) {
 
   return (
     <section className="mx-auto max-w-xl px-5 py-16 sm:py-24">
-      <div className="rounded-3xl border border-bf-blue-bright/25 bg-charcoal-2 p-7 shadow-2xl sm:p-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue-bright">
+      <div className="rounded-3xl border border-line bg-white p-7 shadow-[0_18px_40px_-24px_rgba(20,32,51,0.28)] sm:p-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue">
           Student Access
         </p>
-        <h1 className="mt-2 font-serif text-3xl text-cream sm:text-4xl">
+        <h1 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
           Sign in to the BeFulfilled Master Class
         </h1>
-        <p className="mt-3 text-sm leading-6 text-cream/72">
+        <p className="mt-3 text-sm leading-6 text-muted">
           Enter the email address you used to enroll and we will send a fresh sign-in link straight to your inbox.
         </p>
 
         {notice && (
-          <p className="mt-4 rounded-xl border border-bf-blue-bright/35 bg-bf-blue/12 px-4 py-3 text-sm text-bf-ice">
+          <p className="mt-4 rounded-xl border border-line bg-sage px-4 py-3 text-sm text-ink">
             {notice}
           </p>
         )}
@@ -51,7 +51,7 @@ export default function CourseLock({ notice }: CourseLockProps) {
           <div>
             <label
               htmlFor="signin-email"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-bf-ice/80"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted"
             >
               Email Address
             </label>
@@ -64,7 +64,7 @@ export default function CourseLock({ notice }: CourseLockProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="dark-input w-full rounded-xl border border-white/15 bg-[#121824] px-4 py-3 text-sm text-cream placeholder:text-cream/40 focus:border-bf-blue-bright focus:outline-none"
+              className="bfmc-field"
             />
           </div>
 
@@ -81,13 +81,13 @@ export default function CourseLock({ notice }: CourseLockProps) {
           </div>
 
           {error && (
-            <p role="alert" className="rounded-xl border border-red-400/35 bg-red-500/12 px-4 py-2.5 text-sm text-red-200">
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
               {error}
             </p>
           )}
 
           {message && (
-            <p role="status" className="rounded-xl border border-bf-blue-bright/40 bg-bf-blue/15 px-4 py-3 text-sm text-bf-ice">
+            <p role="status" className="rounded-xl border border-line bg-sage px-4 py-3 text-sm text-ink">
               {message}
             </p>
           )}
@@ -101,9 +101,9 @@ export default function CourseLock({ notice }: CourseLockProps) {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-cream/60">
+        <p className="mt-6 text-center text-sm text-muted">
           New here?{" "}
-          <Link to="/#enroll" className="font-medium text-bf-blue-bright underline underline-offset-4 hover:text-bf-ice">
+          <Link to="/#enroll" className="font-medium text-bf-blue underline underline-offset-4 hover:text-ink">
             Start the class free on the home page
           </Link>
         </p>

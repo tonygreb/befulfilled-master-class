@@ -129,8 +129,8 @@ export default function LessonVideo({ lessonId, title, poster }: LessonVideoProp
 
   if (error) {
     return (
-      <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-red-400/30 bg-charcoal-2 p-6 text-center">
-        <p className="text-sm text-red-200">{error}</p>
+      <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
+        <p className="text-sm text-red-800">{error}</p>
       </div>
     );
   }
@@ -144,7 +144,7 @@ export default function LessonVideo({ lessonId, title, poster }: LessonVideoProp
       onKeyDown={onKeyDown}
       onContextMenu={(e) => e.preventDefault()}
       aria-label={`Video player: ${title}`}
-      className="group relative aspect-video w-full select-none overflow-hidden rounded-2xl border border-bf-blue-bright/25 bg-black shadow-2xl shadow-bf-blue/15 focus-visible:outline-2 focus-visible:outline-bf-blue-bright"
+      className="group relative aspect-video w-full select-none overflow-hidden rounded-2xl border border-line bg-ink shadow-[0_18px_40px_-24px_rgba(20,32,51,0.35)] focus-visible:outline-2 focus-visible:outline-bf-blue"
     >
       {url ? (
         <>
@@ -182,9 +182,9 @@ export default function LessonVideo({ lessonId, title, poster }: LessonVideoProp
               type="button"
               onClick={togglePlay}
               aria-label={hasStarted ? `Resume ${title}` : `Play ${title}`}
-              className="absolute inset-0 flex items-center justify-center bg-charcoal/35 transition hover:bg-charcoal/20"
+              className="absolute inset-0 flex items-center justify-center bg-ink/25 transition hover:bg-ink/15"
             >
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-bf-blue-bright/70 bg-bf-blue text-white shadow-xl shadow-bf-blue/40 transition duration-200 hover:scale-105 hover:bg-bf-blue-hover">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/70 bg-bf-blue text-white shadow-xl shadow-bf-blue/30 transition duration-200 hover:scale-105 hover:bg-bf-blue-hover">
                 <svg viewBox="0 0 24 24" fill="currentColor" className="ml-1 h-7 w-7" aria-hidden="true">
                   <path d="M8 5.14v14l11-7-11-7z" />
                 </svg>
@@ -250,7 +250,7 @@ export default function LessonVideo({ lessonId, title, poster }: LessonVideoProp
                 </button>
 
                 {/* Time Readout */}
-                <span className="font-mono text-xs tabular-nums text-bf-ice/90">
+                <span className="font-mono text-xs tabular-nums text-white/90">
                   {formatTime(currentTime)} / {formatTime(duration)}
                 </span>
               </div>
@@ -264,8 +264,8 @@ export default function LessonVideo({ lessonId, title, poster }: LessonVideoProp
                   className={
                     "rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums transition " +
                     (rate === 1.5
-                      ? "border-bf-blue-bright bg-bf-blue text-white"
-                      : "border-white/25 bg-white/10 text-bf-ice hover:border-bf-blue-bright")
+                      ? "border-bf-blue bg-bf-blue text-white"
+                      : "border-white/25 bg-white/10 text-white hover:border-white/60")
                   }
                 >
                   {rate}x
@@ -288,9 +288,9 @@ export default function LessonVideo({ lessonId, title, poster }: LessonVideoProp
         </>
       ) : (
         <div className="relative h-full w-full">
-          <img src={poster} alt={title} className="h-full w-full object-cover opacity-55" />
-          <div className="absolute inset-0 flex items-center justify-center bg-charcoal/45">
-            <span className="rounded-full border border-bf-blue-bright/45 bg-charcoal/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-bf-ice">
+          <img src={poster} alt={title} className="h-full w-full object-cover opacity-70" />
+          <div className="absolute inset-0 flex items-center justify-center bg-ink/35">
+            <span className="rounded-full border border-white/50 bg-white/92 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink">
               {loading ? "Preparing Video..." : "Ready"}
             </span>
           </div>
