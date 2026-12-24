@@ -30,7 +30,7 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
       <div className="bg-ink px-4 py-2 text-center text-[12.5px] font-medium tracking-[0.01em] text-white/92">
         Free 12-week class
         <span className="mx-2 opacity-40">·</span>
-        Confirm your email to unlock every lesson
+        Confirm your email to open every lesson
       </div>
 
       <header className="sticky top-0 z-40 border-b border-line bg-white/92 text-ink backdrop-blur-md">

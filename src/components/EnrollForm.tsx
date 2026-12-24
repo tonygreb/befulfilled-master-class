@@ -28,7 +28,7 @@ export default function EnrollForm() {
       });
       setSuccessMessage(
         result.message ||
-          "Check your inbox and click the confirmation link to unlock all twelve weeks immediately.",
+          "Check your inbox and click the confirmation link to open all twelve weeks right away.",
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not complete your sign-up.");
@@ -47,7 +47,7 @@ export default function EnrollForm() {
           Check Your Inbox
         </p>
         <h3 className="mt-2 font-serif text-2xl text-ink">
-          One click to unlock all 12 weeks
+          One click to open all 12 weeks
         </h3>
         <p className="mt-2 text-sm text-muted">{successMessage}</p>
         <p className="mt-3 text-xs text-muted">
@@ -131,7 +131,7 @@ export default function EnrollForm() {
       </button>
 
       <p className="text-xs leading-5 text-muted">
-        Confirm your inbox with one click to unlock all twelve weeks immediately. Weekly check-in emails arrive at 7:00 AM in your local time zone, and you can unsubscribe anytime.
+        Confirm your inbox with one click to open all twelve weeks right away. Weekly check-in emails arrive at 7:00 AM in your local time zone, and you can unsubscribe anytime.
       </p>
     </form>
   );

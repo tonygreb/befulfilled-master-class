@@ -10,9 +10,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Yes. Enter your email address, click the confirmation link we send to your inbox, and you will receive free, self-paced access to all twelve video lessons and both printable Week 1 resources.",
   },
   {
-    question: "Do all twelve weeks unlock right away?",
+    question: "Do all twelve weeks open right away?",
     answer:
-      "Yes. As soon as you confirm your email address, every lesson from Week 1 through Week 12 is unlocked immediately so you can move at your own pace, rewatch any session, and check off weeks as you complete them.",
+      "Yes. As soon as you confirm your email address, every lesson from Week 1 through Week 12 opens right away so you can move at your own pace, rewatch any session, and check off weeks as you complete them.",
   },
   {
     question: "How long are the video lessons?",

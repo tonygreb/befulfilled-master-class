@@ -10,59 +10,67 @@ import { FAQ_ITEMS } from "../lib/faq";
 import { GROWTH_PILLARS, type WeekLesson } from "../../shared/course";
 
 const highlights = [
-  { value: "12", label: "Weekly video lessons" },
-  { value: "6", label: "G.R.O.W.T.H. pillars" },
-  { value: "Self-paced", label: "All weeks unlock on confirm" },
-  { value: "100% free", label: "Confirm your email to start" },
+  {
+    title: "12 weekly lessons",
+    detail: "Short videos from 90 seconds to 9 minutes, 43 minutes total.",
+  },
+  {
+    title: "6 G.R.O.W.T.H. pillars",
+    detail: "Two focused weeks on each pillar so the ideas actually stick.",
+  },
+  {
+    title: "Weekly 7:00 AM check-in",
+    detail: "A friendly morning email each week to keep your momentum going.",
+  },
+  {
+    title: "100% free to start",
+    detail: "Includes the Week 1 worksheet and BeFulfilled Journal Week 1 sample PDF.",
+  },
 ];
 
 const features = [
   {
-    title: "12 structured video lessons",
-    body: "Each lesson runs between 90 seconds and 9 minutes, 43 minutes in total, so you get one clear idea from Tony and then spend the week putting it into practice.",
+    title: "12 focused video lessons",
+    body: "Each video runs between 90 seconds and 9 minutes, totaling 43 minutes. You get one clear idea from Tony, then spend the week living it out.",
   },
   {
     title: "The 6 G.R.O.W.T.H. pillars",
-    body: "You move through Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty, with two focused weekly lessons under each pillar.",
+    body: "Move through Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty, spending two practical weeks on each one.",
   },
   {
-    title: "Weekly action and reflection",
-    body: "Every week includes a lesson focus and a journal prompt designed to pair with the BeFulfilled Journal, or with any notebook you already keep.",
-  },
-  {
-    title: "Built-in progress tracking",
-    body: "Mark each week complete as you go. Your finished weeks stay synced to your account, so you can pick up where you left off.",
-  },
-  {
-    title: "Watch anywhere",
-    body: "Watch on desktop or mobile. Sign back in from another device or browser with a fresh email link, and your completed weeks stay with you.",
+    title: "Weekly journal prompts",
+    body: "Every lesson comes with a clear focus and prompt made to pair with the BeFulfilled Journal, or any notebook you already own.",
   },
   {
     title: "Week 1 printables included",
-    body: "Enrollment includes the Week 1 Assignment Worksheet and the BeFulfilled Journal Week 1 Sample PDF, so you can start without buying anything else.",
+    body: "Start without buying a thing. Your free signup includes the Week 1 Assignment Worksheet and the BeFulfilled Journal Week 1 Sample PDF.",
+  },
+  {
+    title: "Weekly 7:00 AM check-in emails",
+    body: "Get a simple weekly nudge in your inbox at 7:00 AM so this doesn't turn into another course you forget about.",
+  },
+  {
+    title: "Progress that follows you",
+    body: "Watch on your phone or computer and check off each week as you go. Your finished weeks stay saved to your account.",
   },
 ];
 
 const outcomes = [
   {
-    title: "Gratitude as a daily anchor",
-    body: "Weeks 1 and 2 help you protect morning and evening reflection, then look honestly at the habits and patterns that repeated.",
+    title: "A calmer, clearer weekly rhythm",
+    body: "Trade reactive weeks for a simple habit of checking in with yourself before the week runs away from you.",
   },
   {
-    title: "Honesty without the edit",
-    body: "The closing Honesty weeks ask you to write the good, the bad, and the ugly, then carry the six pillars forward as a daily rhythm.",
+    title: "Honest clarity on what matters",
+    body: "Cut through busywork and get real about what deserves your time and energy.",
   },
   {
-    title: "Daily follow-through",
-    body: "You practice getting into action, choosing commitment over casual interest, and taking ownership instead of waiting to be rescued.",
+    title: "Follow-through you can see on paper",
+    body: "Pairing short videos with weekly prompts turns good intentions into habits you can actually track.",
   },
   {
-    title: "Clarity when life is loud",
-    body: "A brain dump, a drainers-and-drivers audit, and a weekly journal prompt help you see what is draining you and what deserves your attention first.",
-  },
-  {
-    title: "A clearer sense of purpose",
-    body: "You revisit your history with goals, name a dream you shelved, and take one small step toward the life you actually want to live.",
+    title: "A framework you can revisit anytime",
+    body: "Because all 12 weeks stay open in your portal, you can come back to any G.R.O.W.T.H. pillar whenever life gets noisy.",
   },
 ];
 
@@ -77,7 +85,7 @@ const takeaways = [
   },
   {
     title: "Self-paced with gentle weekly check-ins",
-    body: "All twelve weeks unlock as soon as you confirm your email, and a short check-in arrives at 7:00 AM in your local time zone each week to keep you steady.",
+    body: "All twelve weeks open as soon as you confirm your email, and a short check-in arrives at 7:00 AM in your local time zone each week to keep you steady.",
   },
 ];
 
@@ -117,19 +125,19 @@ export default function LandingPage() {
 
   return (
     <Layout signedIn={enrolled}>
-      {/* HERO — bright editorial stage with journal showcase */}
+      {/* HERO: bright editorial stage with journal showcase */}
       <section className="bfmc-hero relative overflow-hidden border-b border-line">
         <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-5 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-16 lg:pt-14">
           <div className="relative z-10 text-center lg:text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-bf-blue">
-              BeFulfilled Master Class
+              Free 12-week master class
             </p>
             <h1 className="mt-3 font-serif text-[2.85rem] leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-[4.6rem]">
-              Build a life you are{" "}
-              <span className="bfmc-hero-accent italic">proud to live</span>
+              Stop drifting through the week. Start living{" "}
+              <span className="bfmc-hero-accent italic">on purpose.</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-[1.02rem] leading-relaxed text-muted sm:text-lg lg:mx-0">
-              Twelve short video lessons walk you through the six G.R.O.W.T.H. pillars so gratitude, honesty, and daily follow-through become the way you actually live.
+              Twelve short weekly lessons with Tony Grebmeier built around the six G.R.O.W.T.H. pillars. Watch one quick video a week, put the prompt on paper, and build a rhythm you can actually keep.
             </p>
 
             <div className="mt-7 flex justify-center lg:justify-start">
@@ -149,6 +157,11 @@ export default function LandingPage() {
                 </a>
               )}
             </div>
+            {!enrolled && (
+              <p className="mx-auto mt-3 max-w-xl text-sm text-muted lg:mx-0">
+                100% free. Confirm your email and all 12 weeks open right away.
+              </p>
+            )}
           </div>
 
           <div className="bfmc-stage relative mx-auto flex w-full max-w-[440px] items-center justify-center lg:max-w-none" aria-label="Version Six BeFulfilled Journal">
@@ -170,11 +183,9 @@ export default function LandingPage() {
       <section aria-label="Course at a glance" className="bg-white">
         <div className="bfmc-highlights mx-auto max-w-6xl">
           {highlights.map((item) => (
-            <div key={item.label}>
-              <p className="font-serif text-2xl text-ink sm:text-3xl">{item.value}</p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                {item.label}
-              </p>
+            <div key={item.title}>
+              <p className="font-serif text-2xl text-ink sm:text-[1.7rem]">{item.title}</p>
+              <p className="mt-1.5 text-sm leading-5 text-muted">{item.detail}</p>
             </div>
           ))}
         </div>
@@ -188,10 +199,10 @@ export default function LandingPage() {
               Features &amp; What&apos;s Included
             </p>
             <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
-              Everything you need for the 12-week class
+              Twelve short lessons designed for real life
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-              Confirm your email and every lesson unlocks. Watch a short video, take the week&apos;s prompt into your journal, and mark the week complete when you are ready.
+              Confirm your email and all 12 weeks open right away. Watch a quick video, take the week&apos;s prompt into your journal, and mark the week done when you&apos;re ready.
             </p>
           </div>
 
@@ -236,7 +247,7 @@ export default function LandingPage() {
             <p className="text-sm text-muted">
               {enrolled
                 ? "Swipe or use the arrows to choose any week."
-                : "Confirm your email to unlock every week."}
+                : "Confirm your email to open every week."}
             </p>
           </div>
 
@@ -319,20 +330,17 @@ export default function LandingPage() {
               Benefits &amp; Outcomes
             </p>
             <h2 className="mt-2 font-serif text-4xl leading-[1.08] text-ink sm:text-5xl">
-              What you&apos;ll build over 12 weeks
+              What twelve honest weeks can do
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-              The class is built around real weekly practice: gratitude, honesty, daily follow-through, clarity, and purpose. Results depend on your own effort and consistency.
+              Small weekly shifts add up faster than big resolutions. Here is what you&apos;ll build along the way.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {outcomes.map((item, index) => (
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {outcomes.map((item) => (
               <div key={item.title} className="bfmc-card rounded-2xl border border-line bg-sage p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
-                  Outcome {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2 font-serif text-2xl leading-snug text-ink">{item.title}</h3>
+                <h3 className="font-serif text-2xl leading-snug text-ink">{item.title}</h3>
                 <p className="mt-2.5 text-sm leading-6 text-muted">{item.body}</p>
               </div>
             ))}
@@ -359,17 +367,9 @@ export default function LandingPage() {
             <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
               Meet Tony Grebmeier
             </h2>
-            <div className="mt-5 space-y-4 text-sm leading-7 text-muted sm:text-base">
-              <p>
-                Tony Grebmeier is an entrepreneur, speaker, and coach who spent a decade behind the microphone in Northern California commercial radio from 1991 to 2001, learning how to listen closely, ask honest questions, and speak directly to one person even when thousands are listening.
-              </p>
-              <p>
-                While working nights in radio, he started building online businesses in 1996 and went on to co-found ShipOffers in 2001. After getting sober in 2008 and rebuilding his life around clarity and purpose, he created the BeFulfilled Journal, which has reached over 35,000 journals worldwide.
-              </p>
-              <p>
-                Over the years he has interviewed over 500 guests on his own podcast and appeared as a guest on over 100 podcasts, sharing practical tools that help leaders and everyday people live with deeper gratitude, honesty, and intention.
-              </p>
-            </div>
+            <p className="mt-5 text-sm leading-7 text-muted sm:text-base">
+              Tony Grebmeier spent ten years behind the mic in Northern California commercial radio before co-founding ShipOffers in 2001. Over the years, he has interviewed more than 500 guests on his own podcast, joined over 100 others as a guest, and sent more than 35,000 BeFulfilled Journals into the world. He built this 12-week class the same way he built the journal: simple, honest, and meant to be used in the middle of a real, busy life.
+            </p>
           </div>
         </div>
       </section>
@@ -381,12 +381,12 @@ export default function LandingPage() {
             Start Free
           </p>
           <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
-            Begin the BeFulfilled Master Class today
+            {enrolled ? "You are already in" : "Ready to start Week 1?"}
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted sm:text-base">
             {enrolled
               ? "You are already enrolled, so you can head straight to your class dashboard."
-              : "Enter your name and email below, then confirm the link in your inbox to unlock all twelve weekly video lessons."}
+              : "Confirm your email to open all 12 weekly lessons and grab your free Week 1 printables right away."}
           </p>
           <div className="mt-8 rounded-3xl border border-line bg-white p-6 shadow-[0_18px_40px_-24px_rgba(20,32,51,0.28)] sm:p-9">
             {enrolled ? (
