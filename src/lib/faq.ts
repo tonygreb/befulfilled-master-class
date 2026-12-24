@@ -27,7 +27,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Do I need a physical journal to start?",
     answer:
-      "No. You can begin right away with the included printable Week 1 Assignment Worksheet and the BeFulfilled Journal Week 1 Sample PDF, or use any notebook you already keep on your desk.",
+      "No. The class works great alongside the BeFulfilled Journal, and you do not need the journal to get the full value of the class. You can begin with the included Week 1 Assignment Worksheet and BeFulfilled Journal Week 1 Sample PDF, or use any notebook or blank page.",
   },
   {
     question: "How do I sign back in on another device or browser?",

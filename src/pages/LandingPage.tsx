@@ -39,7 +39,7 @@ const features = [
   },
   {
     title: "Weekly journal prompts",
-    body: "Every lesson comes with a clear focus and prompt made to pair with the BeFulfilled Journal, or any notebook you already own.",
+    body: "Every lesson comes with a clear focus and prompt. Use the BeFulfilled Journal if you have it, or any notebook or blank page. You do not need the journal to get the full value of the class.",
   },
   {
     title: "Week 1 printables included",
@@ -159,7 +159,7 @@ export default function LandingPage() {
             </div>
             {!enrolled && (
               <p className="mx-auto mt-3 max-w-xl text-sm text-muted lg:mx-0">
-                100% free. Confirm your email and all 12 weeks open right away.
+                100% free. Works great alongside the BeFulfilled Journal, and you don&apos;t need the journal to get the full value of the class.
               </p>
             )}
           </div>
@@ -191,49 +191,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* FEATURES & WHAT'S INCLUDED */}
-      <section id="features" className="border-b border-line bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-              Features &amp; What&apos;s Included
-            </p>
-            <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
-              Twelve short lessons designed for real life
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-              Confirm your email and all 12 weeks open right away. Watch a quick video, take the week&apos;s prompt into your journal, and mark the week done when you&apos;re ready.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((item) => (
-              <div key={item.title} className="bfmc-card rounded-2xl border border-line bg-cool p-6">
-                <h3 className="font-serif text-2xl leading-snug text-ink">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-6 text-muted">{item.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {GROWTH_PILLARS.map((pillar) => (
-              <div
-                key={pillar.key}
-                className="bfmc-pillar rounded-2xl border border-line bg-white px-5 py-4"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
-                  {pillar.letter} · Weeks {pillar.weeks[0]}–{pillar.weeks[1]}
-                </p>
-                <h3 className="mt-1 font-serif text-2xl text-ink">{pillar.name}</h3>
-                <p className="mt-1.5 text-sm leading-6 text-muted">{pillar.tagline}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 12-WEEK VIDEO CAROUSEL */}
-      <section id="curriculum" className="relative overflow-hidden border-b border-line bg-white py-14 sm:py-20">
+      <section id="curriculum" className="relative overflow-hidden border-b border-line bg-white py-12 sm:py-16">
         <div className="relative mx-auto min-w-0 max-w-6xl px-5">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
@@ -289,6 +248,46 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* FEATURES & WHAT'S INCLUDED */}
+      <section id="features" className="border-b border-line bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
+              Features &amp; What&apos;s Included
+            </p>
+            <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
+              Twelve short lessons designed for real life
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+              Confirm your email and all 12 weeks open right away. Watch a quick video, take the week&apos;s prompt onto paper, and mark the week done when you&apos;re ready. The BeFulfilled Journal is a great companion if you have it, and any notebook works just as well.
+            </p>
+          </div>
+
+          <div className="mt-10">
+            {features.map((item) => (
+              <div key={item.title} className="bfmc-editorial-row">
+                <h3 className="font-serif text-2xl leading-snug text-ink">{item.title}</h3>
+                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">{item.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12">
+            {GROWTH_PILLARS.map((pillar) => (
+              <div key={pillar.key} className="bfmc-editorial-row">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
+                    {pillar.letter} · Weeks {pillar.weeks[0]}–{pillar.weeks[1]}
+                  </p>
+                  <h3 className="mt-1 font-serif text-2xl text-ink">{pillar.name}</h3>
+                </div>
+                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">{pillar.tagline}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WHY THIS COURSE WORKS */}
       <section id="why" className="relative border-b border-line bg-sage py-14 sm:py-20">
         <div className="relative mx-auto max-w-6xl px-5">
@@ -304,20 +303,17 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mx-auto mt-10 max-w-4xl">
             {takeaways.map((item) => (
-              <div
-                key={item.title}
-                className="bfmc-card rounded-2xl border border-line bg-white p-6"
-              >
+              <div key={item.title} className="bfmc-editorial-row">
                 <h3 className="font-serif text-2xl leading-snug text-ink">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-6 text-muted">{item.body}</p>
+                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">{item.body}</p>
               </div>
             ))}
           </div>
 
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
-            Your enrollment also includes a companion PDF with the Week{"\u00A0"}1 journal sample and assignment worksheet.
+            Your enrollment also includes the Week{"\u00A0"}1 journal sample and assignment worksheet. You can use those pages, the BeFulfilled Journal, or any notebook you already have.
           </p>
         </div>
       </section>
@@ -337,11 +333,11 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="mx-auto mt-10 max-w-4xl">
             {outcomes.map((item) => (
-              <div key={item.title} className="bfmc-card rounded-2xl border border-line bg-sage p-6">
+              <div key={item.title} className="bfmc-editorial-row">
                 <h3 className="font-serif text-2xl leading-snug text-ink">{item.title}</h3>
-                <p className="mt-2.5 text-sm leading-6 text-muted">{item.body}</p>
+                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">{item.body}</p>
               </div>
             ))}
           </div>
