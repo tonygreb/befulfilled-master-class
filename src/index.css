@@ -217,6 +217,28 @@ html.bfmc-a11y-text-xl .bfmc-a11y-panel{width:calc((100vw - 1rem) / 1.3);max-wid
   .bfmc-hero-cta:hover, .bfmc-pillar:hover { transform: none; }
 }
 
+.bfmc-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: #d5e3f4;
+  border-top: 1px solid #d5e3f4;
+  border-bottom: 1px solid #d5e3f4;
+}
+.bfmc-highlights > div {
+  background: #ffffff;
+  padding: 1.15rem 1rem;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .bfmc-highlights {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bfmc-highlights > div {
+    padding: 1.4rem 1.25rem;
+  }
+}
+
 /* Clean editorial portrait frame — no vignette, glow, or crop mask */
 .bfmc-portrait-frame {
   overflow: hidden;

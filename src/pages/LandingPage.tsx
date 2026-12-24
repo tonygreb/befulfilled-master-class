@@ -7,7 +7,64 @@ import LessonVideo from "../components/LessonVideo";
 import WeekCarousel from "../components/WeekCarousel";
 import { fetchCourseSession, type CourseSession } from "../lib/api";
 import { FAQ_ITEMS } from "../lib/faq";
-import { type WeekLesson } from "../../shared/course";
+import { GROWTH_PILLARS, type WeekLesson } from "../../shared/course";
+
+const highlights = [
+  { value: "12", label: "Weekly video lessons" },
+  { value: "6", label: "G.R.O.W.T.H. pillars" },
+  { value: "Self-paced", label: "All weeks unlock on confirm" },
+  { value: "100% free", label: "Confirm your email to start" },
+];
+
+const features = [
+  {
+    title: "12 structured video lessons",
+    body: "Each lesson runs between 90 seconds and 9 minutes, 43 minutes in total, so you get one clear idea from Tony and then spend the week putting it into practice.",
+  },
+  {
+    title: "The 6 G.R.O.W.T.H. pillars",
+    body: "You move through Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty, with two focused weekly lessons under each pillar.",
+  },
+  {
+    title: "Weekly action and reflection",
+    body: "Every week includes a lesson focus and a journal prompt designed to pair with the BeFulfilled Journal, or with any notebook you already keep.",
+  },
+  {
+    title: "Built-in progress tracking",
+    body: "Mark each week complete as you go. Your finished weeks stay synced to your account, so you can pick up where you left off.",
+  },
+  {
+    title: "Watch anywhere",
+    body: "Watch on desktop or mobile. Sign back in from another device or browser with a fresh email link, and your completed weeks stay with you.",
+  },
+  {
+    title: "Week 1 printables included",
+    body: "Enrollment includes the Week 1 Assignment Worksheet and the BeFulfilled Journal Week 1 Sample PDF, so you can start without buying anything else.",
+  },
+];
+
+const outcomes = [
+  {
+    title: "Gratitude as a daily anchor",
+    body: "Weeks 1 and 2 help you protect morning and evening reflection, then look honestly at the habits and patterns that repeated.",
+  },
+  {
+    title: "Honesty without the edit",
+    body: "The closing Honesty weeks ask you to write the good, the bad, and the ugly, then carry the six pillars forward as a daily rhythm.",
+  },
+  {
+    title: "Daily follow-through",
+    body: "You practice getting into action, choosing commitment over casual interest, and taking ownership instead of waiting to be rescued.",
+  },
+  {
+    title: "Clarity when life is loud",
+    body: "A brain dump, a drainers-and-drivers audit, and a weekly journal prompt help you see what is draining you and what deserves your attention first.",
+  },
+  {
+    title: "A clearer sense of purpose",
+    body: "You revisit your history with goals, name a dream you shelved, and take one small step toward the life you actually want to live.",
+  },
+];
 
 const takeaways = [
   {
@@ -109,6 +166,61 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* COURSE AT A GLANCE */}
+      <section aria-label="Course at a glance" className="bg-white">
+        <div className="bfmc-highlights mx-auto max-w-6xl">
+          {highlights.map((item) => (
+            <div key={item.label}>
+              <p className="font-serif text-2xl text-ink sm:text-3xl">{item.value}</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FEATURES & WHAT'S INCLUDED */}
+      <section id="features" className="border-b border-line bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
+              Features &amp; What&apos;s Included
+            </p>
+            <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
+              Everything you need for the 12-week class
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+              Confirm your email and every lesson unlocks. Watch a short video, take the week&apos;s prompt into your journal, and mark the week complete when you are ready.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((item) => (
+              <div key={item.title} className="bfmc-card rounded-2xl border border-line bg-cool p-6">
+                <h3 className="font-serif text-2xl leading-snug text-ink">{item.title}</h3>
+                <p className="mt-2.5 text-sm leading-6 text-muted">{item.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {GROWTH_PILLARS.map((pillar) => (
+              <div
+                key={pillar.key}
+                className="bfmc-pillar rounded-2xl border border-line bg-white px-5 py-4"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
+                  {pillar.letter} · Weeks {pillar.weeks[0]}–{pillar.weeks[1]}
+                </p>
+                <h3 className="mt-1 font-serif text-2xl text-ink">{pillar.name}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-muted">{pillar.tagline}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 12-WEEK VIDEO CAROUSEL */}
       <section id="curriculum" className="relative overflow-hidden border-b border-line bg-white py-14 sm:py-20">
         <div className="relative mx-auto min-w-0 max-w-6xl px-5">
@@ -196,6 +308,35 @@ export default function LandingPage() {
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
             Your enrollment also includes a companion PDF with the Week{"\u00A0"}1 journal sample and assignment worksheet.
           </p>
+        </div>
+      </section>
+
+      {/* BENEFITS & OUTCOMES */}
+      <section id="outcomes" className="border-b border-line bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
+              Benefits &amp; Outcomes
+            </p>
+            <h2 className="mt-2 font-serif text-4xl leading-[1.08] text-ink sm:text-5xl">
+              What you&apos;ll build over 12 weeks
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+              The class is built around real weekly practice: gratitude, honesty, daily follow-through, clarity, and purpose. Results depend on your own effort and consistency.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {outcomes.map((item, index) => (
+              <div key={item.title} className="bfmc-card rounded-2xl border border-line bg-sage p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
+                  Outcome {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-2 font-serif text-2xl leading-snug text-ink">{item.title}</h3>
+                <p className="mt-2.5 text-sm leading-6 text-muted">{item.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
