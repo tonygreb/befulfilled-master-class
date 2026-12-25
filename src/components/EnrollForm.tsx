@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { enroll } from "../lib/api";
 import { detectBrowserTimeZone } from "../lib/timezones";
 import { readUtmParams } from "../lib/utm";
@@ -131,7 +132,15 @@ export default function EnrollForm() {
       </button>
 
       <p className="text-xs leading-5 text-muted">
-        Confirm your inbox with one click to open all twelve weeks right away. Weekly check-in emails arrive at 7:00 AM in your local time zone, and you can unsubscribe anytime.
+        By enrolling, you confirm you are 13 or older and agree to our{" "}
+        <Link to="/privacy" className="underline decoration-bf-blue/60 underline-offset-2 hover:text-ink">
+          Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link to="/terms" className="underline decoration-bf-blue/60 underline-offset-2 hover:text-ink">
+          Terms
+        </Link>
+        . Confirm your inbox with one click to open all twelve weeks right away. Weekly check-in emails arrive at 7:00 AM in your local time zone, and you can unsubscribe anytime.
       </p>
     </form>
   );

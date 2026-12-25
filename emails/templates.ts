@@ -164,7 +164,7 @@ export function renderEmailFromTemplate(input: {
     rawBody,
     "",
     "---",
-    "BeFulfilled Master Class · Tony Grebmeier / TAEO, LLC",
+    "BeFulfilled Master Class · Tony Grebmeier / TAEO, LLC, 8668 Concord Center Drive, Englewood, CO 80012, USA",
     `Unsubscribe with one click: ${input.unsubscribeUrl}`,
   ].join("\n");
 
@@ -213,7 +213,8 @@ export function renderEmailFromTemplate(input: {
         ${bodyHtml}
       </div>
       <div style="padding:20px 8px 0;text-align:center;font-size:12px;line-height:1.6;color:#31425A;">
-        <p style="margin:0 0 6px;">Tony Grebmeier / TAEO, LLC · BeFulfilled Master Class</p>
+        <p style="margin:0 0 4px;">Tony Grebmeier / TAEO, LLC · BeFulfilled Master Class</p>
+        <p style="margin:0 0 6px;">8668 Concord Center Drive, Englewood, CO 80012, USA</p>
         <p style="margin:0;">
           <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#376CBE;text-decoration:underline;">Unsubscribe in one click</a>
         </p>
