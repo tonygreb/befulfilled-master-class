@@ -60,14 +60,14 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
   {
     key: "confirm",
     label: "Confirmation Email",
-    description: "Sent immediately when a student signs up so they can verify their inbox and unlock all 12 weeks.",
-    defaultSubject: "Confirm your email to unlock the BeFulfilled Master Class",
+    description: "Sent immediately when a student signs up so they can verify their inbox and open all 12 weeks.",
+    defaultSubject: "Confirm your email for the BeFulfilled Master Class",
     defaultBody: [
       "Hi {{firstName}},",
       "",
       "Thank you for signing up for the BeFulfilled Master Class with Tony Grebmeier.",
       "",
-      "Click the button below to confirm your email address and unlock immediate, self-paced access to all 12 weekly video lessons across the six G.R.O.W.T.H. pillars plus your printable Week 1 BeFulfilled Journal Sample and worksheet.",
+      "Click the button below to confirm your email address and get immediate, self-paced access to all 12 weekly video lessons across the six G.R.O.W.T.H. pillars plus your printable Week 1 BeFulfilled Journal Sample and worksheet.",
       "",
       "{{actionUrl}}",
       "",
@@ -81,11 +81,11 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
     key: "welcome",
     label: "Welcome Email (Week 1)",
     description: "Sent once right after the student confirms their email address.",
-    defaultSubject: "Welcome to the BeFulfilled Master Class (all 12 weeks unlocked)",
+    defaultSubject: "Welcome to the BeFulfilled Master Class",
     defaultBody: [
       "Hi {{firstName}},",
       "",
-      "You are officially in, and all 12 weekly lessons of the BeFulfilled Master Class are unlocked for you right now.",
+      "You are officially in, and all 12 weekly lessons of the BeFulfilled Master Class are open for you right now.",
       "",
       "You can move through the six G.R.O.W.T.H. pillars (Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty) at your own pace, download the new 2026 Week 1 BeFulfilled Journal Sample PDF and Week 1 Assignment Worksheet, and check off each week as you go.",
       "",
@@ -124,6 +124,9 @@ export function getTemplateMeta(key: EmailTemplateKey): EmailTemplateMeta {
   return EMAIL_TEMPLATE_META.find((m) => m.key === key)!;
 }
 
+const FONT_STACK = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const BUTTON_MARKER = "data-email-button";
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
@@ -139,6 +142,82 @@ function substitute(template: string, vars: Record<string, string>): string {
     out = out.replaceAll(`{{${k}}}`, v);
   }
   return out;
+}
+
+function buttonHtml(href: string, label: string): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;"><tr><td bgcolor="#376CBE" style="background:#376CBE;border-radius:6px;"><a ${BUTTON_MARKER}="1" href="${escapeHtml(href)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:10px 20px;border-radius:6px;white-space:nowrap;">${escapeHtml(label)}</a></td></tr></table>`;
+}
+
+/**
+ * Shared white layout for every BeFulfilled Master Class email.
+ * Table-based with inline styles so it renders the same in Gmail and Apple Mail.
+ */
+export function renderEmailLayout(input: {
+  title: string;
+  preview?: string;
+  bodyHtml: string;
+  unsubscribeUrl?: string | null;
+  headerLabel?: string;
+}): string {
+  const footerLines = [
+    `<p style="margin:0 0 4px;">BeFulfilled Master Class &middot; TAEO, LLC</p>`,
+    `<p style="margin:0 0 10px;">8668 Concord Center Drive, Englewood, CO 80012, USA</p>`,
+  ];
+  if (input.unsubscribeUrl) {
+    footerLines.push(
+      `<p style="margin:0;"><a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#57534E;text-decoration:underline;">Unsubscribe in one click</a></p>`,
+    );
+  }
+  const preview = input.preview
+    ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(input.preview)}</div>`
+    : "";
+
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>${escapeHtml(input.title)}</title>
+  </head>
+  <body style="margin:0;padding:0;background:#F5F5F4;color:#1F2937;font-family:${FONT_STACK};">
+    ${preview}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F5F5F4" style="background:#F5F5F4;">
+      <tr>
+        <td align="center" style="padding:32px 12px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;">
+            <tr>
+              <td style="height:4px;line-height:4px;font-size:0;background:#376CBE;border-radius:8px 8px 0 0;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td style="padding:26px 32px 0;font-family:${FONT_STACK};font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#2458A6;">
+                ${escapeHtml(input.headerLabel ?? "BeFulfilled Master Class")}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:18px 32px 0;">
+                <div style="height:1px;line-height:1px;font-size:0;background:#E5E7EB;">&nbsp;</div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 32px 16px;font-family:${FONT_STACK};font-size:16px;line-height:1.7;color:#1F2937;">
+                ${input.bodyHtml}
+              </td>
+            </tr>
+          </table>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+            <tr>
+              <td align="center" style="padding:20px 24px 8px;font-family:${FONT_STACK};font-size:12px;line-height:1.7;color:#6B7280;">
+                ${footerLines.join("\n                ")}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
 }
 
 export function renderEmailFromTemplate(input: {
@@ -173,55 +252,39 @@ export function renderEmailFromTemplate(input: {
     .map((block) => block.trim())
     .filter(Boolean);
 
-
+  const pStyle = `margin:0 0 16px;font-size:16px;line-height:1.7;color:#1F2937;`;
 
   const bodyParts = paragraphs.map((block) => {
     if (block === input.actionUrl) {
-      return `<p style="margin:22px 0;"><a href="${escapeHtml(input.actionUrl)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:9px 18px;border-radius:6px;white-space:nowrap;">${escapeHtml(input.ctaLabel)}</a></p>`;
+      return buttonHtml(input.actionUrl, input.ctaLabel);
     }
     const lines = block
       .split("\n")
       .map((line) => {
         const trimmed = line.trim();
         if (trimmed === input.actionUrl) {
-          return `<a href="${escapeHtml(input.actionUrl)}" style="color:#376CBE;text-decoration:underline;word-break:break-all;">${escapeHtml(input.actionUrl)}</a>`;
+          return `<a href="${escapeHtml(input.actionUrl)}" style="color:#2458A6;text-decoration:underline;word-break:break-all;">${escapeHtml(input.actionUrl)}</a>`;
         }
         return escapeHtml(line);
       })
       .join("<br />");
-    return `<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#31425A;">${lines}</p>`;
+    return `<p style="${pStyle}">${lines}</p>`;
   });
 
-  const hasButton = bodyParts.some((part) => part.includes("padding:9px 18px"));
+  const hasButton = bodyParts.some((part) => part.includes(BUTTON_MARKER));
   if (!hasButton) {
-    const fallbackButton = `<p style="margin:22px 0;"><a href="${escapeHtml(input.actionUrl)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:9px 18px;border-radius:6px;white-space:nowrap;">${escapeHtml(input.ctaLabel)}</a></p>`;
+    const fallbackButton = buttonHtml(input.actionUrl, input.ctaLabel);
     const last = paragraphs[paragraphs.length - 1] ?? "";
     if (/^tony/i.test(last.trim())) bodyParts.splice(bodyParts.length - 1, 0, fallbackButton);
     else bodyParts.push(fallbackButton);
   }
-  const bodyHtml = bodyParts.join("");
+  const bodyHtml = bodyParts.join("\n");
 
-  const html = `<!doctype html>
-<html lang="en">
-  <body style="margin:0;padding:0;background:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#142033;">
-    <div style="max-width:600px;margin:0 auto;padding:32px 20px;">
-      <div style="background:#FFFFFF;border:1px solid #D5E3F4;border-radius:18px;padding:32px 28px;">
-        <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#376CBE;">
-          BeFulfilled Master Class
-        </p>
-        <div style="height:2px;width:44px;background:#376CBE;margin:0 0 24px;border-radius:2px;"></div>
-        ${bodyHtml}
-      </div>
-      <div style="padding:20px 8px 0;text-align:center;font-size:12px;line-height:1.6;color:#31425A;">
-        <p style="margin:0 0 4px;">Tony Grebmeier / TAEO, LLC · BeFulfilled Master Class</p>
-        <p style="margin:0 0 6px;">8668 Concord Center Drive, Englewood, CO 80012, USA</p>
-        <p style="margin:0;">
-          <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#376CBE;text-decoration:underline;">Unsubscribe in one click</a>
-        </p>
-      </div>
-    </div>
-  </body>
-</html>`;
+  const html = renderEmailLayout({
+    title: subject,
+    bodyHtml,
+    unsubscribeUrl: input.unsubscribeUrl,
+  });
 
   return { subject, text, html };
 }
