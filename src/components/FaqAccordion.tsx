@@ -10,7 +10,7 @@ export default function FaqAccordion({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="divide-y divide-line">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -21,7 +21,7 @@ export default function FaqAccordion({
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               className="flex w-full items-center justify-between gap-4 text-left"
             >
-              <span className="font-serif text-xl text-ink sm:text-2xl">
+              <span className="font-heading text-base text-ink sm:text-lg">
                 {item.question}
               </span>
               <span className="text-xl text-bf-blue" aria-hidden="true">

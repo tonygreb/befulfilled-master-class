@@ -25,7 +25,7 @@ export default function UnsubscribePage() {
     <LegalPage eyebrow="Email Preferences" title="Unsubscribe">
       {status === "working" && <p>Processing your one-click unsubscribe request...</p>}
       {status === "done" && (
-        <div role="status" className="rounded-2xl border border-bf-blue/35 bg-bf-blue/10 p-5 text-ink">
+        <div role="status" className="bg-sage p-5 text-ink">
           <p className="font-semibold">You are unsubscribed.</p>
           <p className="mt-1 text-sm text-muted">
             We have recorded your preference and will not send future BeFulfilled Master Class emails to your address.

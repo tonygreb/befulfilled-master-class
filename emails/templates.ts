@@ -124,7 +124,8 @@ export function getTemplateMeta(key: EmailTemplateKey): EmailTemplateMeta {
   return EMAIL_TEMPLATE_META.find((m) => m.key === key)!;
 }
 
-const FONT_STACK = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const FONT_STACK = "Poppins,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const LOGO_URL = "https://cdn.shopify.com/s/files/1/1073/1703/5291/files/bf-logo-dark.png?v=1798135444";
 const BUTTON_MARKER = "data-email-button";
 
 function escapeHtml(text: string): string {
@@ -145,7 +146,7 @@ function substitute(template: string, vars: Record<string, string>): string {
 }
 
 function buttonHtml(href: string, label: string): string {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;"><tr><td bgcolor="#376CBE" style="background:#376CBE;border-radius:6px;"><a ${BUTTON_MARKER}="1" href="${escapeHtml(href)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:10px 20px;border-radius:6px;white-space:nowrap;">${escapeHtml(label)}</a></td></tr></table>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px auto;"><tr><td bgcolor="#376CBE" style="background:#376CBE;border-radius:8px;"><a ${BUTTON_MARKER}="1" href="${escapeHtml(href)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:12px 22px;border-radius:8px;white-space:nowrap;letter-spacing:0.04em;text-transform:uppercase;">${escapeHtml(label)}</a></td></tr></table>`;
 }
 
 /**
@@ -181,27 +182,24 @@ export function renderEmailLayout(input: {
     <meta name="supported-color-schemes" content="light" />
     <title>${escapeHtml(input.title)}</title>
   </head>
-  <body style="margin:0;padding:0;background:#F5F5F4;color:#1F2937;font-family:${FONT_STACK};">
+  <body style="margin:0;padding:0;background:#FFFFFF;color:#1B2433;font-family:${FONT_STACK};">
     ${preview}
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F5F5F4" style="background:#F5F5F4;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background:#FFFFFF;">
       <tr>
-        <td align="center" style="padding:32px 12px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:8px;">
+        <td align="center" style="padding:36px 16px 20px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px;background:#FFFFFF;">
             <tr>
-              <td style="height:4px;line-height:4px;font-size:0;background:#376CBE;border-radius:8px 8px 0 0;">&nbsp;</td>
+              <td align="center" style="padding:0 24px 18px;">
+                <img src="${LOGO_URL}" alt="BeFulfilled" width="168" height="34" style="display:block;width:168px;height:auto;border:0;" />
+              </td>
             </tr>
             <tr>
-              <td style="padding:26px 32px 0;font-family:${FONT_STACK};font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#2458A6;">
+              <td align="center" style="padding:0 24px 8px;font-family:${FONT_STACK};font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#376CBE;">
                 ${escapeHtml(input.headerLabel ?? "BeFulfilled Master Class")}
               </td>
             </tr>
             <tr>
-              <td style="padding:18px 32px 0;">
-                <div style="height:1px;line-height:1px;font-size:0;background:#E5E7EB;">&nbsp;</div>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:24px 32px 16px;font-family:${FONT_STACK};font-size:16px;line-height:1.7;color:#1F2937;">
+              <td style="padding:18px 24px 8px;font-family:${FONT_STACK};font-size:16px;line-height:1.7;color:#1B2433;">
                 ${input.bodyHtml}
               </td>
             </tr>
@@ -252,7 +250,7 @@ export function renderEmailFromTemplate(input: {
     .map((block) => block.trim())
     .filter(Boolean);
 
-  const pStyle = `margin:0 0 16px;font-size:16px;line-height:1.7;color:#1F2937;`;
+  const pStyle = `margin:0 0 16px;font-size:16px;line-height:1.7;color:#1B2433;`;
 
   const bodyParts = paragraphs.map((block) => {
     if (block === input.actionUrl) {

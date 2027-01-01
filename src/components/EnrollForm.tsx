@@ -42,12 +42,12 @@ export default function EnrollForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-line bg-sage p-6 text-left"
+        className="bg-sage p-6 text-left"
       >
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue">
           Check Your Inbox
         </p>
-        <h3 className="mt-2 font-serif text-2xl text-ink">
+        <h3 className="mt-2 font-heading text-2xl text-ink">
           One click to open all 12 weeks
         </h3>
         <p className="mt-2 text-sm text-muted">{successMessage}</p>
@@ -126,7 +126,7 @@ export default function EnrollForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex h-12 w-full items-center justify-center rounded-full bg-bf-blue px-7 text-sm font-semibold tracking-[0.04em] text-white shadow-lg shadow-bf-blue/20 transition hover:bg-bf-blue-hover disabled:opacity-60"
+        className="bfmc-btn w-full disabled:opacity-60"
       >
         {submitting ? "Sending Confirmation Link..." : "Start Class Free"}
       </button>

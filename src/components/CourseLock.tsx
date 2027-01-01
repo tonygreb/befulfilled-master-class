@@ -30,11 +30,11 @@ export default function CourseLock({ notice }: CourseLockProps) {
 
   return (
     <section className="mx-auto max-w-xl px-5 py-16 sm:py-24">
-      <div className="rounded-3xl border border-line bg-white p-7 shadow-[0_18px_40px_-24px_rgba(20,32,51,0.28)] sm:p-10">
+      <div>
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue">
           Student Access
         </p>
-        <h1 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">
+        <h1 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
           Sign in to the BeFulfilled Master Class
         </h1>
         <p className="mt-3 text-sm leading-6 text-muted">

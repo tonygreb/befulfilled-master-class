@@ -144,7 +144,7 @@ export default function LessonVideo({ lessonId, title, poster }: LessonVideoProp
       onKeyDown={onKeyDown}
       onContextMenu={(e) => e.preventDefault()}
       aria-label={`Video player: ${title}`}
-      className="group relative aspect-video w-full select-none overflow-hidden rounded-2xl border border-line bg-ink shadow-[0_18px_40px_-24px_rgba(20,32,51,0.35)] focus-visible:outline-2 focus-visible:outline-bf-blue"
+      className="group relative aspect-video w-full select-none overflow-hidden rounded-2xl bg-ink focus-visible:outline-2 focus-visible:outline-bf-blue"
     >
       {url ? (
         <>

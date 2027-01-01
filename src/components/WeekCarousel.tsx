@@ -101,10 +101,8 @@ export default function WeekCarousel({
                     : "Play Week " + lesson.week + ": " + lesson.title + (done ? " (completed)" : "")
                 }
                 className={
-                  "group block w-full overflow-hidden rounded-2xl border bg-white text-left shadow-[0_10px_28px_-20px_rgba(20,32,51,0.28)] transition " +
-                  (active
-                    ? "border-bf-blue shadow-lg shadow-bf-blue/15"
-                    : "border-line hover:border-line-hover")
+                  "bfmc-week-card group block w-full overflow-hidden rounded-2xl bg-white text-left transition " +
+                  (active ? "ring-2 ring-bf-blue" : "")
                 }
               >
                 <div className="relative aspect-video overflow-hidden bg-cool">
@@ -150,13 +148,13 @@ export default function WeekCarousel({
                     {lesson.duration}
                   </span>
                 </div>
-                <div className="px-4 py-3.5">
+                <div className="px-1 py-3.5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-bf-blue">
                     Week{"\u00A0"}{lesson.week} <span className="text-line">·</span>{" "}
                     <span className="text-muted">{lesson.pillarName}</span>
                     {active && <span className="ml-2 text-ink">Now playing</span>}
                   </p>
-                  <h3 className="mt-1 truncate font-serif text-xl leading-snug text-ink">
+                  <h3 className="mt-1 truncate font-heading text-base leading-snug text-ink sm:text-lg">
                     {lesson.title}
                   </h3>
                 </div>

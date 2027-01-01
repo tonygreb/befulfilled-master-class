@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import AccessibilityWidget from "./AccessibilityWidget";
+import BrandLogo from "./BrandLogo";
 import {
   AI_DISCLOSURE,
   COPYRIGHT,
@@ -33,18 +34,15 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
         Confirm your email to open every lesson
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-white/92 text-ink backdrop-blur-md">
+      <header className="sticky top-0 z-40 bg-white/92 text-ink backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5">
           <Link
             to="/"
-            className="flex items-center gap-2 whitespace-nowrap"
+            className="flex items-center gap-3 whitespace-nowrap"
             aria-label="BeFulfilled Master Class home"
           >
-            <span className="inline-flex items-center overflow-hidden rounded-[3px] border border-ink text-[11px] font-bold uppercase tracking-[0.08em]">
-              <span className="bg-ink px-1.5 py-0.5 text-white">BE</span>
-              <span className="px-1.5 py-0.5 text-ink">FULFILLED</span>
-            </span>
-            <span className="hidden text-xs font-semibold uppercase tracking-[0.16em] text-muted sm:inline">
+            <BrandLogo className="h-7 w-auto sm:h-8" />
+            <span className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-muted sm:inline">
               Master Class
             </span>
           </Link>
@@ -59,7 +57,7 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
               FAQ
             </Link>
             {signedIn ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-sage px-3 py-1 text-xs font-medium text-ink">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-bf-blue">
                 <span className="h-1.5 w-1.5 rounded-full bg-bf-blue" aria-hidden="true" />
                 Enrolled
               </span>
@@ -84,15 +82,15 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
 
       <main id="main">{children}</main>
 
-      <footer className="border-t border-line bg-cool text-ink">
+      <footer className="bg-cool text-ink">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:py-14">
           <div className="pb-8">
-            <Link
-              to="/"
-              className="font-serif text-2xl tracking-tight text-ink transition hover:text-bf-blue sm:text-3xl"
-            >
-              BeFulfilled Master Class
+            <Link to="/" className="inline-flex items-center gap-3" aria-label="BeFulfilled Master Class home">
+              <BrandLogo className="h-8 w-auto" />
             </Link>
+            <p className="mt-3 font-heading text-lg tracking-[0.08em] text-ink">
+              Master Class
+            </p>
             <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue">
               Tony Grebmeier
             </p>
@@ -144,7 +142,7 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
             <p>{AI_DISCLOSURE}</p>
           </div>
 
-          <div className="border-t border-line pt-5 text-xs text-muted">
+          <div className="pt-5 text-xs text-muted">
             <p>{COPYRIGHT}</p>
           </div>
         </div>

@@ -117,14 +117,14 @@ export default function CoursePage() {
   return (
     <Layout signedIn>
       {/* Compact progress header */}
-      <section className="border-b border-line bg-sage">
+      <section className="bg-sage">
         <div className="mx-auto max-w-6xl px-5 py-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue">
                 BeFulfilled Master Class
               </p>
-              <h1 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
+              <h1 className="mt-1 font-heading text-3xl text-ink sm:text-4xl">
                 {session.firstName ? `Welcome back, ${session.firstName}` : "Your 12-Week Class"}
               </h1>
             </div>
@@ -153,7 +153,7 @@ export default function CoursePage() {
               </div>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line pt-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3 pt-3">
             <TimeZoneSelect
               id="course-timezone"
               label="Weekly 7 AM check-in time zone:"
@@ -184,7 +184,7 @@ export default function CoursePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue">
                 {currentWeek.pillarName} · Week{"\u00A0"}{currentWeek.week} · {currentWeek.duration}
               </p>
-              <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
+              <h2 className="mt-1 font-heading text-3xl text-ink sm:text-4xl">
                 {currentWeek.title}
               </h2>
             </div>
@@ -219,7 +219,7 @@ export default function CoursePage() {
           />
         </div>
 
-        <div className="mx-auto mt-8 max-w-4xl space-y-5 rounded-2xl border border-line bg-white p-6">
+        <div className="mx-auto mt-8 max-w-4xl space-y-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
               Lesson Focus
@@ -231,12 +231,12 @@ export default function CoursePage() {
             <blockquote className="border-l-2 border-bf-blue pl-4 italic text-ink">
               “{currentWeek.quote.text}”
               <footer className="mt-1 text-xs not-italic text-muted">
-                — {currentWeek.quote.author}
+                {currentWeek.quote.author}
               </footer>
             </blockquote>
           )}
 
-          <div className="rounded-xl border border-line bg-sage p-4">
+          <div className="bg-sage p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
               This Week&apos;s Journal Prompt
             </p>
@@ -245,7 +245,7 @@ export default function CoursePage() {
         </div>
 
         {/* Compact companion download bar */}
-        <div className="mx-auto mt-6 flex max-w-4xl flex-col gap-2 rounded-xl border border-line bg-cool px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-5">
+        <div className="mx-auto mt-6 flex max-w-4xl flex-col gap-2 bg-cool px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-5">
           <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
             Companion PDFs
           </span>
