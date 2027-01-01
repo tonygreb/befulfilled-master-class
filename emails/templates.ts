@@ -69,8 +69,6 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
       "",
       "Click the button below to confirm your email address and get immediate, self-paced access to all 12 weekly video lessons across the six G.R.O.W.T.H. pillars plus your printable Week 1 BeFulfilled Journal Sample and worksheet.",
       "",
-      "Joining also includes a welcome gift: the BeFulfilled Journal at 50% off, $15 instead of $30 for one journal.",
-      "",
       "{{actionUrl}}",
       "",
       "If you did not request this course, you can safely ignore this message and nothing further will be sent.",

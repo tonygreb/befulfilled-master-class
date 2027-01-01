@@ -28,12 +28,6 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
         Skip to content
       </a>
 
-      <div className="bfmc-topbar bg-ink px-3 py-2 text-center text-[12.5px] font-medium tracking-[0.01em] text-white/92">
-        Free class
-        <span className="mx-2 opacity-40">·</span>
-        Journal 50% off when you join
-      </div>
-
       <header className="sticky top-0 z-40 bg-white/92 text-ink backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5">
           <Link

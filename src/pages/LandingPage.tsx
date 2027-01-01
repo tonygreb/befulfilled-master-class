@@ -1,52 +1,104 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+function JournalLoop() {
+  const [reduced, setReduced] = useState(() =>
+    typeof window === "undefined"
+      ? false
+      : window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [phone, setPhone] = useState(() =>
+    typeof window === "undefined" ? false : window.matchMedia("(max-width: 767px)").matches,
+  );
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const size = window.matchMedia("(max-width: 767px)");
+    const onMotion = () => setReduced(motion.matches);
+    const onSize = () => setPhone(size.matches);
+    motion.addEventListener("change", onMotion);
+    size.addEventListener("change", onSize);
+    return () => {
+      motion.removeEventListener("change", onMotion);
+      size.removeEventListener("change", onSize);
+    };
+  }, []);
+
+  if (reduced) {
+    return (
+      <img
+        className="bfmc-journal-loop"
+        src="/images/hero-journal-poster.webp"
+        alt="The BeFulfilled Journal open beside a cup of coffee"
+        width={1600}
+        height={935}
+      />
+    );
+  }
+
+  return (
+    <video
+      key={phone ? "phone" : "desktop"}
+      className="bfmc-journal-loop"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster="/images/hero-journal-poster.webp"
+      aria-label="The BeFulfilled Journal"
+    >
+      <source
+        src={phone ? "/videos/hero-journal-loop-mobile.mp4" : "/videos/hero-journal-loop.mp4"}
+        type="video/mp4"
+      />
+    </video>
+  );
+}
+import { Link, useNavigate } from "react-router-dom";
 import EnrollForm from "../components/EnrollForm";
 import FaqAccordion from "../components/FaqAccordion";
-import HeroOfferVisual from "../components/HeroOfferVisual";
+import JournalFlip from "../components/JournalFlip";
 import Layout from "../components/Layout";
-import LessonVideo from "../components/LessonVideo";
+import PillarIcon from "../components/PillarIcon";
 import Reveal from "../components/Reveal";
 import WeekCarousel from "../components/WeekCarousel";
 import { fetchCourseSession, type CourseSession } from "../lib/api";
 import { FAQ_ITEMS } from "../lib/faq";
-import { COURSE_WEEKS, GROWTH_PILLARS, type WeekLesson } from "../../shared/course";
-
-const heroBenefits = [
-  "Learn from Tony in short videos, about 90 seconds to 9 minutes each.",
-  "Take one clear idea each week and actually use it.",
-  "Build on six pillars that steady how you live and work.",
-  "Go at your own pace, with your progress saved along the way.",
-  "Pair it with your BeFulfilled Journal, now half off for you.",
-];
+import { COURSE_WEEKS, GROWTH_PILLARS } from "../../shared/course";
 
 const pillarCopy: Record<string, string> = {
-  G: "Notice what's already good, and let it change how you show up.",
-  R: "Be honest about where you are so you can move forward from there.",
-  O: "Make room for ideas that stretch you.",
-  W: "Say yes to the work that growth asks of you.",
-  T: "Learn from people, setbacks and your own mistakes.",
-  H: "Keep your word with others and with yourself.",
+  G: "Notice what is already good, and let it change the day.",
+  R: "Tell the truth about where you are, then move from there.",
+  O: "Make room for a better story than the one you keep repeating.",
+  W: "Say yes to the work that growth actually asks of you.",
+  T: "Let people, setbacks, and your own misses teach you.",
+  H: "Keep your word with other people, and with yourself.",
 };
 
-function OfferCta({ enrolled, label }: { enrolled: boolean; label: string }) {
+const becomeLines = [
+  "You start the day on purpose, instead of catching up to it.",
+  "You can name what drained you, and what is worth keeping.",
+  "You have a simple rhythm for the weeks that used to blur.",
+];
+
+function StartCta({ enrolled }: { enrolled: boolean }) {
   if (enrolled) {
     return (
-      <Link to="/course" className="bfmc-btn w-full sm:w-auto">
+      <Link to="/course" className="bfmc-chunk bfmc-chunk-sun">
         Continue Your Class
       </Link>
     );
   }
   return (
-    <a href="#enroll" className="bfmc-btn bfmc-btn-lg w-full sm:w-auto">
-      {label}
+    <a href="#enroll" className="bfmc-chunk bfmc-chunk-sun">
+      Start the Class Free
     </a>
   );
 }
 
 export default function LandingPage() {
+  const navigate = useNavigate();
   const [session, setSession] = useState<CourseSession | null>(null);
-  const [selectedWeek, setSelectedWeek] = useState<WeekLesson | null>(null);
-  const playerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -62,11 +114,8 @@ export default function LandingPage() {
 
   const enrolled = Boolean(session);
 
-  function handleSelect(week: WeekLesson) {
-    setSelectedWeek(week);
-    requestAnimationFrame(() => {
-      playerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+  function handleSelect() {
+    navigate("/course");
   }
 
   function handleLocked() {
@@ -79,153 +128,95 @@ export default function LandingPage() {
 
   return (
     <Layout signedIn={enrolled}>
-      <section className="bfmc-hero">
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-16">
-          <div className="bfmc-hero-copy w-full max-w-xl text-left">
-            <p className="bfmc-gift-badge">Join free and get the BeFulfilled Journal at 50% off</p>
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-bf-blue">
-              FREE MASTER CLASS WITH TONY GREBMEIER
+      <section className="bfmc-play-hero">
+        <div className="bfmc-play-hero-inner">
+          <div className="bfmc-play-copy">
+            <p className="bfmc-play-kicker">Free Master Class</p>
+            <h1>The days blur. Let&apos;s change that.</h1>
+            <p className="bfmc-play-lead">
+              Twelve short videos. Six pillars. A free class you can start today, in 43 minutes total.
             </p>
-            <h1 className="mt-3 font-heading text-[2.35rem] leading-[1.02] text-ink sm:text-5xl lg:text-[3.7rem]">
-              GROW INTO THE PERSON YOU KEEP PICTURING
-            </h1>
-            <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed text-muted sm:text-lg">
-              Twelve short videos, six pillars that matter, and a simple way to put each one into practice. It's free, it takes 43 minutes total, and you can start today.
-            </p>
-
-            <div className="bfmc-value-row mt-5">
-              <img
-                className="bfmc-value-cover"
-                src="/images/journal-cover.webp"
-                alt="The BeFulfilled Journal"
-                width={720}
-                height={1050}
-              />
-              <p className="bfmc-value-stack">
-                BeFulfilled Journal <s>$30</s>{" "}
-                <span className="bfmc-value-price">
-                  <strong>$15</strong> when you join
-                </span>
-              </p>
-            </div>
-
-            <div className="mt-6">
-              <OfferCta enrolled={enrolled} label="Join the Master Class Free" />
-            </div>
-
-            <ul className="mt-6 max-w-lg space-y-2 text-sm leading-6 text-ink">
-              {heroBenefits.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-bf-blue" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </div>
-          <HeroOfferVisual />
+          <div className="bfmc-play-actions">
+            <StartCta enrolled={enrolled} />
+          </div>
+          <div className="bfmc-play-journal">
+            <JournalFlip />
+          </div>
+        </div>
+        <svg className="bfmc-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 48c180 42 360 42 540 12s360-54 540-18 240 42 360 18V90H0Z" fill="#fff8e8" />
+        </svg>
+      </section>
+
+      <section className="bfmc-story bfmc-story-stuck">
+        <div className="bfmc-story-inner">
+          <Reveal>
+            <p className="bfmc-play-kicker">Stuck</p>
+            <h2>A full life, and the weeks still disappear.</h2>
+            <p>
+              Work, family, plans, and a calendar that fills itself. You get a lot done. Then you look up and the days have blurred together. Busy is not the same as feeling like yourself.
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      <section id="what-you-get" className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5">
+      <section id="what-you-get" className="bfmc-story bfmc-story-weeks scroll-mt-20">
+        <div className="bfmc-story-inner">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-              What you'll get
-            </p>
-            <h2 className="mt-2 max-w-3xl font-heading text-3xl text-ink sm:text-4xl">
-              Everything you need to start growing on purpose, in one free class.
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-              Twelve lessons with Tony Grebmeier, 43 minutes in all. Each one is short enough to watch over morning coffee and gives you something real to try before the next one.
+            <p className="bfmc-play-kicker">The 12 weeks</p>
+            <h2>Twelve short videos. Six pillars. About two weeks each.</h2>
+            <p>
+              Each lesson runs about 90 seconds to 9 minutes. Watch one, take the idea with you, and come back when you are ready. The whole class is 43 minutes, and it is free.
             </p>
           </Reveal>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {COURSE_WEEKS.map((lesson, index) => (
-              <Reveal key={lesson.id} delayMs={(index % 4) * 60}>
-                <figure className="bfmc-lesson-tile">
-                  <img
-                    src={lesson.image}
-                    alt={`Tony Grebmeier teaching Week ${lesson.week}: ${lesson.title}`}
-                    width={960}
-                    height={540}
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    <span>Week {lesson.week}</span>
-                    <strong>{lesson.title}</strong>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="bfmc-pillar-grid">
             {GROWTH_PILLARS.map((pillar, index) => (
-              <Reveal key={pillar.key} delayMs={index * 50}>
-                <p className="font-heading text-2xl text-bf-blue">{pillar.letter}</p>
-                <h3 className="mt-1 font-heading text-xl text-ink">{pillar.name}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{pillarCopy[pillar.key]}</p>
+              <Reveal key={pillar.key} delayMs={index * 70} className="bfmc-pillar-card">
+                <span className="bfmc-pillar-icon">
+                  <PillarIcon pillar={pillar.key} />
+                </span>
+                <p className="bfmc-pillar-letter">{pillar.letter}</p>
+                <h3>{pillar.name}</h3>
+                <p>{pillarCopy[pillar.key]}</p>
               </Reveal>
             ))}
           </div>
 
-          <div className="mt-10">
-            <OfferCta enrolled={enrolled} label="Join the Master Class Free" />
+          <div className="bfmc-week-grid">
+            {COURSE_WEEKS.map((lesson, index) => (
+              <Reveal key={lesson.id} delayMs={(index % 4) * 50}>
+                <article className={`bfmc-type-card bfmc-type-${(index % 3) + 1}`}>
+                  <span>Week {lesson.week}</span>
+                  <strong>{lesson.title}</strong>
+                  <em>
+                    <PillarIcon pillar={lesson.pillar} />
+                    {lesson.pillarName}
+                  </em>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="curriculum" className="relative overflow-hidden bg-cool py-12 sm:py-16">
-        <div className="relative mx-auto min-w-0 max-w-6xl px-5">
+      <section id="curriculum" className="bfmc-story bfmc-story-carousel scroll-mt-20">
+        <div className="bfmc-story-inner">
           <Reveal>
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-                  The 12-Week Class
-                </p>
-                <h2 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
-                  Twelve weekly video lessons
-                </h2>
-              </div>
-              <p className="text-sm text-muted">
-                {enrolled
-                  ? "Swipe or use the arrows to choose any week."
-                  : "Confirm your email to open every week."}
-              </p>
-            </div>
+            <p className="bfmc-play-kicker">Pick a week</p>
+            <h2>Start anywhere once you are in.</h2>
+            <p>
+              {enrolled
+                ? "Open your class and choose any week."
+                : "Confirm your email to open every week."}
+            </p>
           </Reveal>
-
-          {enrolled && selectedWeek && (
-            <div ref={playerRef} className="mt-8 scroll-mt-24">
-              <LessonVideo
-                lessonId={selectedWeek.id}
-                title={"Week " + selectedWeek.week + ": " + selectedWeek.title}
-                poster={selectedWeek.image}
-              />
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue">
-                    {selectedWeek.pillarName} · Week{"\u00A0"}{selectedWeek.week} · {selectedWeek.duration}
-                  </p>
-                  <h3 className="mt-1 font-heading text-2xl text-ink sm:text-3xl">
-                    {selectedWeek.title}
-                  </h3>
-                </div>
-                <Link
-                  to="/course"
-                  className="text-sm font-medium text-bf-blue underline-offset-4 hover:underline"
-                >
-                  Open your class dashboard
-                </Link>
-              </div>
-            </div>
-          )}
-
           <div className="mt-8 min-w-0">
             <WeekCarousel
+              illustrated
               locked={!enrolled}
-              activeWeek={selectedWeek?.week ?? null}
+              activeWeek={null}
               completedWeeks={session?.completedWeeks ?? []}
               onSelect={handleSelect}
               onLockedSelect={handleLocked}
@@ -234,70 +225,66 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="bfmc-story bfmc-story-become">
+        <svg className="bfmc-wave bfmc-wave-top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 42c200-36 380-30 560 0s380 48 560 8 220-40 320-8V0H0Z" fill="#376cbe" />
+        </svg>
+        <div className="bfmc-story-inner">
           <Reveal>
-            <img
-              src="/images/tony-grebmeier-studio.webp"
-              alt="Tony Grebmeier, instructor of the BeFulfilled Master Class"
-              width={1600}
-              height={1066}
-              loading="lazy"
-              className="mx-auto block h-auto w-full max-w-[560px]"
-            />
+            <p className="bfmc-play-kicker bfmc-play-kicker-light">Who you become</p>
+            <h2>Someone who can see the week, and choose it.</h2>
           </Reveal>
-          <Reveal delayMs={80} className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-              Your Instructor
-            </p>
-            <h2 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
-              Meet Tony Grebmeier
-            </h2>
-            <div className="mt-5 space-y-4 text-sm leading-7 text-muted sm:text-base">
-              <p>
-                Tony knows firsthand what it feels like to build a big life and still feel stretched thin. He started ShipOffers in his garage in 2001 while raising a young family and spent the next 25 years as CEO growing it into a 12x Inc. 5000 company. Along the way, he learned the hard way that being busy is not the same as being fulfilled, and that the wrong habits and commitments will quietly drain your energy if you do not protect it.
-              </p>
-              <p>
-                That is why he teaches. After years of coaching entrepreneurs, creating the BeFulfilled Journal, and sitting down with hundreds of guests on his podcast to talk honestly about what actually works in life and business, Tony shares the exact tools he uses himself. A decade in Northern California radio taught him to skip the fluff and speak to one person at a time, so everything in this class is plain, practical, and built to help you make real changes starting today.
-              </p>
+          <ul className="bfmc-become-list">
+            {becomeLines.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <div className="bfmc-become-journal">
+            <JournalLoop />
+            <div>
+              <JournalFlip compact />
+              <p>The BeFulfilled Journal can sit beside the class, if you want a paper place for the prompts. Any notebook works too.</p>
             </div>
-            <p className="mt-6 text-xs leading-relaxed tracking-[0.02em] text-muted sm:text-sm">
-              Co-Founder &amp; Co-Chair, ShipOffers · Creator of the BeFulfilled Journal · Host of The Real Stories Behind Success
-            </p>
-          </Reveal>
+          </div>
+          <div className="bfmc-play-actions">
+            <StartCta enrolled={enrolled} />
+          </div>
         </div>
       </section>
 
-      <section id="enroll" className="relative scroll-mt-16 bg-cool py-14 sm:py-20">
-        <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="bfmc-story bfmc-instructor-strip">
+        <div className="bfmc-story-inner bfmc-instructor-row">
+          <img
+            src="/images/tony-grebmeier-studio.webp"
+            alt="Tony Grebmeier, instructor of the BeFulfilled Master Class"
+            width={1600}
+            height={1066}
+            loading="lazy"
+          />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-              Start Free
+            <p className="bfmc-play-kicker">Your instructor</p>
+            <h2>Tony Grebmeier</h2>
+            <p>
+              Tony teaches the class in plain language. He started ShipOffers in his garage and spent 25 years as CEO, growing it into a 12x Inc. 5000 company. He made this class for the stretch between a full calendar and a life that feels like yours.
             </p>
-            <h2 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
-              {enrolled ? "You are already in" : "Join the Master Class Free"}
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
-              {enrolled
-                ? "You are already enrolled, so you can head straight to your class dashboard."
-                : "Join free today and your welcome email brings your code for 50% off the BeFulfilled Journal. That's $15 instead of $30 for the journal that goes hand in hand with the class."}
-            </p>
-            {!enrolled && (
-              <p className="mt-3 text-sm font-medium text-ink">
-                Sign up free and get the BeFulfilled Journal for $15, half off.
-              </p>
-            )}
-            <img
-              src="/images/journal-cover.webp"
-              alt="The BeFulfilled Journal"
-              width={720}
-              height={1050}
-              className="mt-6 h-auto w-36"
-            />
           </div>
-          <div className="text-left">
+        </div>
+      </section>
+
+      <section id="enroll" className="bfmc-story bfmc-story-enroll scroll-mt-20">
+        <div className="bfmc-story-inner bfmc-enroll-grid">
+          <div>
+            <p className="bfmc-play-kicker">Start free</p>
+            <h2>{enrolled ? "You are already in" : "Join the Master Class free"}</h2>
+            <p>
+              {enrolled
+                ? "You are already enrolled, so you can head straight to your class."
+                : "Enter your email, confirm it with one click, and all 12 weeks open. No payment. Go at your own pace."}
+            </p>
+          </div>
+          <div>
             {enrolled ? (
-              <Link to="/course" className="bfmc-btn w-full sm:w-auto">
+              <Link to="/course" className="bfmc-chunk bfmc-chunk-blue">
                 Continue Your Class
               </Link>
             ) : (
@@ -307,19 +294,15 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl px-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-            Common Questions
-          </p>
-          <h2 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
-            Frequently asked questions
-          </h2>
+      <section className="bfmc-story bfmc-story-faq">
+        <div className="bfmc-story-inner bfmc-faq-inner">
+          <p className="bfmc-play-kicker">Common questions</p>
+          <h2>Frequently asked questions</h2>
           <div className="mt-8">
             <FaqAccordion items={FAQ_ITEMS} />
           </div>
-          <div className="mt-10">
-            <OfferCta enrolled={enrolled} label="Join the Master Class Free" />
+          <div className="bfmc-play-actions">
+            <StartCta enrolled={enrolled} />
           </div>
         </div>
       </section>
