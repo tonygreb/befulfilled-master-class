@@ -2,99 +2,46 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import EnrollForm from "../components/EnrollForm";
 import FaqAccordion from "../components/FaqAccordion";
-import CourseHeroVisual from "../components/CourseHeroVisual";
+import HeroOfferVisual from "../components/HeroOfferVisual";
 import Layout from "../components/Layout";
 import LessonVideo from "../components/LessonVideo";
 import Reveal from "../components/Reveal";
 import WeekCarousel from "../components/WeekCarousel";
 import { fetchCourseSession, type CourseSession } from "../lib/api";
 import { FAQ_ITEMS } from "../lib/faq";
-import { GROWTH_PILLARS, type WeekLesson } from "../../shared/course";
-
-const highlights = [
-  {
-    title: "12 weekly lessons",
-    detail: "Short videos from 90 seconds to 9 minutes, 43 minutes total.",
-  },
-  {
-    title: "6 G.R.O.W.T.H. pillars",
-    detail: "Two focused weeks on each pillar so the ideas actually stick.",
-  },
-  {
-    title: "Weekly 7:00 AM check-in",
-    detail: "A friendly morning email each week to keep your momentum going.",
-  },
-  {
-    title: "100% free to start",
-    detail: "Includes the Week 1 worksheet and BeFulfilled Journal Week 1 sample PDF.",
-  },
-];
-
-const features = [
-  {
-    title: "12 focused video lessons",
-    body: "Each video runs between 90 seconds and 9 minutes, totaling 43 minutes. You get one clear idea from Tony, then spend the week living it out.",
-  },
-  {
-    title: "The 6 G.R.O.W.T.H. pillars",
-    body: "Move through Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty, spending two practical weeks on each one.",
-  },
-  {
-    title: "Weekly journal prompts",
-    body: "Every lesson comes with a clear focus and prompt. Use the BeFulfilled Journal if you have it, or any notebook or blank page. You do not need the journal to get the full value of the class.",
-  },
-  {
-    title: "Week 1 printables included",
-    body: "Start without buying a thing. Your free signup includes the Week 1 Assignment Worksheet and the BeFulfilled Journal Week 1 Sample PDF.",
-  },
-  {
-    title: "Weekly 7:00 AM check-in emails",
-    body: "Get a simple weekly nudge in your inbox at 7:00 AM so this doesn't turn into another course you forget about.",
-  },
-  {
-    title: "Progress that follows you",
-    body: "Watch on your phone or computer and check off each week as you go. Your finished weeks stay saved to your account.",
-  },
-];
-
-const outcomes = [
-  {
-    title: "A calmer, clearer weekly rhythm",
-    body: "Trade reactive weeks for a simple habit of checking in with yourself before the week runs away from you.",
-  },
-  {
-    title: "Honest clarity on what matters",
-    body: "Cut through busywork and get real about what deserves your time and energy.",
-  },
-  {
-    title: "Follow-through you can see on paper",
-    body: "Pairing short videos with weekly prompts turns good intentions into habits you can actually track.",
-  },
-  {
-    title: "A framework you can revisit anytime",
-    body: "Because all 12 weeks stay open in your portal, you can come back to any G.R.O.W.T.H. pillar whenever life gets noisy.",
-  },
-];
-
-const takeaways = [
-  {
-    title: "Short lessons you can apply all week",
-    body: "Each of the twelve videos runs between 90 seconds and 9 minutes, so you get one clear idea from Tony and then spend the week putting it into practice.",
-  },
-  {
-    title: "The six G.R.O.W.T.H. pillars in the right order",
-    body: "You move step by step through Grateful, Real, Open-Minded, Willingness, Teachable, and Honesty, turning awareness into daily follow-through.",
-  },
-  {
-    title: "Self-paced with gentle weekly check-ins",
-    body: "All twelve weeks open as soon as you confirm your email, and a short check-in arrives at 7:00 AM in your local time zone each week to keep you steady.",
-  },
-];
+import { COURSE_WEEKS, GROWTH_PILLARS, type WeekLesson } from "../../shared/course";
 
 const heroBenefits = [
-  "12 videos, 90 seconds to 9 minutes each.",
-  "One clear idea a week, with a prompt to put it into practice.",
+  "Learn from Tony in short videos, 90 seconds to 9 minutes each.",
+  "Take one clear idea each week and actually use it.",
+  "Build on six pillars that steady how you live and work.",
+  "Go at your own pace, with your progress saved along the way.",
+  "Pair it with your BeFulfilled Journal, now half off for you.",
 ];
+
+const pillarCopy: Record<string, string> = {
+  G: "Notice what's already good, and let it change how you show up.",
+  R: "Be honest about where you are so you can move forward from there.",
+  O: "Make room for ideas that stretch you.",
+  W: "Say yes to the work that growth asks of you.",
+  T: "Learn from people, setbacks and your own mistakes.",
+  H: "Keep your word with others and with yourself.",
+};
+
+function OfferCta({ enrolled, label }: { enrolled: boolean; label: string }) {
+  if (enrolled) {
+    return (
+      <Link to="/course" className="bfmc-btn w-full sm:w-auto">
+        Continue Your Class
+      </Link>
+    );
+  }
+  return (
+    <a href="#enroll" className="bfmc-btn bfmc-btn-lg w-full sm:w-auto">
+      {label}
+    </a>
+  );
+}
 
 export default function LandingPage() {
   const [session, setSession] = useState<CourseSession | null>(null);
@@ -133,28 +80,25 @@ export default function LandingPage() {
   return (
     <Layout signedIn={enrolled}>
       <section className="bfmc-hero">
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-16">
           <div className="bfmc-hero-copy w-full max-w-xl text-left">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-bf-blue">
-              FREE BeFulfilled MASTER CLASS · 12 VIDEOS
+            <p className="bfmc-gift-badge">Join free and get the BeFulfilled Journal at 50% off</p>
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-bf-blue">
+              FREE MASTER CLASS WITH TONY GREBMEIER
             </p>
-            <h1 className="mt-3 font-heading text-[2.15rem] leading-[1.08] text-ink sm:text-5xl lg:text-[3.35rem]">
-              GROW ON PURPOSE, ONE WEEK AT A TIME
+            <h1 className="mt-3 font-heading text-[2.35rem] leading-[1.02] text-ink sm:text-5xl lg:text-[3.7rem]">
+              GROW INTO THE PERSON YOU KEEP PICTURING
             </h1>
-            <p className="mt-4 max-w-lg text-[1.02rem] leading-relaxed text-muted sm:text-lg">
-              A free master class with Tony Grebmeier, built on the six G.R.O.W.T.H. pillars. Watch one short video a week, take the prompt to your BeFulfilled Journal or any notebook, and build a rhythm you can keep.
+            <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed text-muted sm:text-lg">
+              Twelve short videos, six pillars that matter, and a simple way to put each one into practice. It's free, it takes 43 minutes total, and you can start today.
             </p>
 
-            <div className="mt-7">
-              {enrolled ? (
-                <Link to="/course" className="bfmc-btn w-full sm:w-auto">
-                  Continue Your Class
-                </Link>
-              ) : (
-                <a href="#enroll" className="bfmc-btn w-full sm:w-auto">
-                  Start the Master Class Free
-                </a>
-              )}
+            <p className="bfmc-value-stack mt-5">
+              BeFulfilled Journal <s>$30</s> <strong>$15</strong> when you join
+            </p>
+
+            <div className="mt-6">
+              <OfferCta enrolled={enrolled} label="Join the Master Class Free" />
             </div>
 
             <ul className="mt-6 max-w-lg space-y-2 text-sm leading-6 text-ink">
@@ -166,22 +110,61 @@ export default function LandingPage() {
               ))}
             </ul>
           </div>
-          <CourseHeroVisual />
+          <HeroOfferVisual />
         </div>
       </section>
 
-      <section aria-label="Course at a glance" className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          {highlights.map((item, index) => (
-            <Reveal key={item.title} delayMs={index * 70}>
-              <p className="font-heading text-lg text-ink sm:text-xl">{item.title}</p>
-              <p className="mt-2 text-sm leading-6 text-muted">{item.detail}</p>
-            </Reveal>
-          ))}
+      <section id="what-you-get" className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
+              What you'll get
+            </p>
+            <h2 className="mt-2 max-w-3xl font-heading text-3xl text-ink sm:text-4xl">
+              Everything you need to start growing on purpose, in one free class.
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+              Twelve lessons with Tony Grebmeier, 43 minutes in all. Each one is short enough to watch over morning coffee and gives you something real to try before the next one.
+            </p>
+          </Reveal>
+
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {COURSE_WEEKS.map((lesson, index) => (
+              <Reveal key={lesson.id} delayMs={(index % 4) * 60}>
+                <figure className="bfmc-lesson-tile">
+                  <img
+                    src={lesson.image}
+                    alt={`Tony Grebmeier teaching Week ${lesson.week}: ${lesson.title}`}
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <span>Week {lesson.week}</span>
+                    <strong>{lesson.title}</strong>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {GROWTH_PILLARS.map((pillar, index) => (
+              <Reveal key={pillar.key} delayMs={index * 50}>
+                <p className="font-heading text-2xl text-bf-blue">{pillar.letter}</p>
+                <h3 className="mt-1 font-heading text-xl text-ink">{pillar.name}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{pillarCopy[pillar.key]}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-10">
+            <OfferCta enrolled={enrolled} label="Join the Master Class Free" />
+          </div>
         </div>
       </section>
 
-      <section id="curriculum" className="relative overflow-hidden bg-white py-12 sm:py-16">
+      <section id="curriculum" className="relative overflow-hidden bg-cool py-12 sm:py-16">
         <div className="relative mx-auto min-w-0 max-w-6xl px-5">
           <Reveal>
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -239,107 +222,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="features" className="bg-cool py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <Reveal>
-            <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-                Features &amp; What&apos;s Included
-              </p>
-              <h2 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
-                Twelve short lessons designed for real life
-              </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-                Confirm your email and all 12 weeks open right away. Watch a quick video, take the week&apos;s prompt onto paper, and mark the week done when you&apos;re ready. The BeFulfilled Journal is a great companion if you have it, and any notebook works just as well.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-10">
-            {features.map((item) => (
-              <div key={item.title} className="bfmc-editorial-row">
-                <h3 className="font-heading text-lg leading-snug text-ink sm:text-xl">{item.title}</h3>
-                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">{item.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12">
-            {GROWTH_PILLARS.map((pillar) => (
-              <div key={pillar.key} className="bfmc-editorial-row">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bf-blue">
-                    {pillar.letter} · Weeks {pillar.weeks[0]} to {pillar.weeks[1]}
-                  </p>
-                  <h3 className="mt-1 font-heading text-xl text-ink">{pillar.name}</h3>
-                </div>
-                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">{pillar.tagline}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="why" className="relative bg-white py-14 sm:py-20">
-        <div className="relative mx-auto max-w-6xl px-5">
-          <Reveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-                Why This Course Works
-              </p>
-              <h2 className="mt-2 font-heading text-3xl leading-[1.15] text-ink sm:text-4xl">
-                You can check every box on your calendar and still feel empty at the end of the day
-              </h2>
-              <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-                More willpower and longer to-do lists will not fix a life that has drifted off course. The BeFulfilled Master Class gives you a simple, repeatable daily and weekly rhythm rooted in the six G.R.O.W.T.H. pillars so you can let go of what drains you and follow through on what matters most.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mx-auto mt-10 max-w-4xl">
-            {takeaways.map((item) => (
-              <div key={item.title} className="bfmc-editorial-row">
-                <h3 className="font-heading text-lg leading-snug text-ink sm:text-xl">{item.title}</h3>
-                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">{item.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
-            Your enrollment also includes the Week{"\u00A0"}1 journal sample and assignment worksheet. You can use those pages, the BeFulfilled Journal, or any notebook you already have.
-          </p>
-        </div>
-      </section>
-
-      <section id="outcomes" className="bg-cool py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <Reveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-                Benefits &amp; Outcomes
-              </p>
-              <h2 className="mt-2 font-heading text-3xl leading-[1.15] text-ink sm:text-4xl">
-                What twelve honest weeks can do
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
-                Small weekly shifts add up faster than big resolutions. Here is what you&apos;ll build along the way.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mx-auto mt-10 max-w-4xl">
-            {outcomes.map((item) => (
-              <div key={item.title} className="bfmc-editorial-row">
-                <h3 className="font-heading text-lg leading-snug text-ink sm:text-xl">{item.title}</h3>
-                <p className="text-sm leading-6 text-muted sm:text-base sm:leading-7">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="bg-white py-14 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[1.05fr_0.95fr]">
           <Reveal>
             <img
               src="/images/tony-grebmeier-studio.webp"
@@ -350,7 +234,7 @@ export default function LandingPage() {
               className="mx-auto block h-auto w-full max-w-[560px]"
             />
           </Reveal>
-          <Reveal delayMs={80}>
+          <Reveal delayMs={80} className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
               Your Instructor
             </p>
@@ -373,25 +257,37 @@ export default function LandingPage() {
       </section>
 
       <section id="enroll" className="relative scroll-mt-16 bg-cool py-14 sm:py-20">
-        <div className="relative mx-auto max-w-2xl px-5 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
-            Start Free
-          </p>
-          <h2 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
-            {enrolled ? "You are already in" : "Ready to start Week 1?"}
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted sm:text-base">
-            {enrolled
-              ? "You are already enrolled, so you can head straight to your class dashboard."
-              : "Confirm your email to open all 12 weekly lessons and grab your free Week 1 printables right away."}
-          </p>
-          <div className="mt-8 text-left">
+        <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-5 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bf-blue">
+              Start Free
+            </p>
+            <h2 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
+              {enrolled ? "You are already in" : "Join the Master Class Free"}
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+              {enrolled
+                ? "You are already enrolled, so you can head straight to your class dashboard."
+                : "Join free today and your welcome email brings your code for 50% off the BeFulfilled Journal. That's $15 instead of $30 for the journal that goes hand in hand with the class."}
+            </p>
+            {!enrolled && (
+              <p className="mt-3 text-sm font-medium text-ink">
+                Sign up free and get the BeFulfilled Journal for $15, half off.
+              </p>
+            )}
+            <img
+              src="/images/journal-cover.webp"
+              alt="The BeFulfilled Journal"
+              width={720}
+              height={1050}
+              className="mt-6 h-auto w-36"
+            />
+          </div>
+          <div className="text-left">
             {enrolled ? (
-              <div className="text-center">
-                <Link to="/course" className="bfmc-btn w-full sm:w-auto">
-                  Continue Your Class
-                </Link>
-              </div>
+              <Link to="/course" className="bfmc-btn w-full sm:w-auto">
+                Continue Your Class
+              </Link>
             ) : (
               <EnrollForm />
             )}
@@ -409,6 +305,9 @@ export default function LandingPage() {
           </h2>
           <div className="mt-8">
             <FaqAccordion items={FAQ_ITEMS} />
+          </div>
+          <div className="mt-10">
+            <OfferCta enrolled={enrolled} label="Join the Master Class Free" />
           </div>
         </div>
       </section>

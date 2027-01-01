@@ -6,6 +6,7 @@ import {
   type EmailTemplateOverride,
 } from "../../emails/templates.js";
 import { getFromEmail, getSiteUrl } from "./env.js";
+import { journalBonusCodeFromEnrollment, journalDiscountUrl } from "./journal-bonus.js";
 import { getSupabase, type EnrollmentRow } from "./supabase.js";
 
 function getResend(): Resend | null {
@@ -71,6 +72,7 @@ export async function sendTemplateEmail(input: {
   const oneClickApiUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(enrollment.access_token)}`;
 
   const override = await getTemplateOverride(key);
+  const journalBonusCode = key === "welcome" ? journalBonusCodeFromEnrollment(enrollment) : null;
   const rendered = renderEmailFromTemplate({
     key,
     firstName: enrollment.first_name,
@@ -78,6 +80,8 @@ export async function sendTemplateEmail(input: {
     ctaLabel,
     unsubscribeUrl,
     override,
+    journalBonusCode,
+    journalDiscountUrl: journalBonusCode ? journalDiscountUrl(journalBonusCode) : null,
   });
 
   const { data, error } = await resend.emails.send({

@@ -101,6 +101,12 @@ export default function AccessibilityWidget() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, closePanel]);
 
+  useEffect(() => {
+    const onOpen = () => openPanel();
+    window.addEventListener("bfmc-open-a11y", onOpen);
+    return () => window.removeEventListener("bfmc-open-a11y", onOpen);
+  }, [openPanel]);
+
   return (
     <>
       <button

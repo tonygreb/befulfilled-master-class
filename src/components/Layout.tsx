@@ -28,10 +28,10 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
         Skip to content
       </a>
 
-      <div className="bg-ink px-4 py-2 text-center text-[12.5px] font-medium tracking-[0.01em] text-white/92">
-        Free 12-week class
+      <div className="bfmc-topbar bg-ink px-3 py-2 text-center text-[12.5px] font-medium tracking-[0.01em] text-white/92">
+        Free class
         <span className="mx-2 opacity-40">·</span>
-        Confirm your email to open every lesson
+        Journal 50% off when you join
       </div>
 
       <header className="sticky top-0 z-40 bg-white/92 text-ink backdrop-blur-md">
@@ -53,6 +53,14 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
                 Sign In
               </Link>
             )}
+            <button
+              type="button"
+              className="bfmc-a11y-header sm:hidden"
+              aria-label="Open accessibility options"
+              onClick={() => window.dispatchEvent(new Event("bfmc-open-a11y"))}
+            >
+              Access
+            </button>
             <Link to="/faq" className="hover:text-ink">
               FAQ
             </Link>

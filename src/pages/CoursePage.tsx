@@ -128,6 +128,18 @@ export default function CoursePage() {
                 {session.firstName ? `Welcome back, ${session.firstName}` : "Your 12-Week Class"}
               </h1>
             </div>
+            {session.journalBonusCode && session.journalDiscountUrl && (
+              <p className="text-sm text-muted">
+                Your single-use journal code is{" "}
+                <strong className="text-ink">{session.journalBonusCode}</strong>.{" "}
+                <a
+                  href={session.journalDiscountUrl}
+                  className="font-medium text-bf-blue underline-offset-4 hover:underline"
+                >
+                  Claim My 50% Off
+                </a>
+              </p>
+            )}
             <div className="w-full sm:w-72">
               <div className="flex items-center justify-between text-xs font-medium text-muted">
                 <span>

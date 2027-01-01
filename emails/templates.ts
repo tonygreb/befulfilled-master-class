@@ -69,6 +69,8 @@ export const EMAIL_TEMPLATE_META: EmailTemplateMeta[] = [
       "",
       "Click the button below to confirm your email address and get immediate, self-paced access to all 12 weekly video lessons across the six G.R.O.W.T.H. pillars plus your printable Week 1 BeFulfilled Journal Sample and worksheet.",
       "",
+      "Joining also includes a welcome gift: the BeFulfilled Journal at 50% off, $15 instead of $30 for one journal.",
+      "",
       "{{actionUrl}}",
       "",
       "If you did not request this course, you can safely ignore this message and nothing further will be sent.",
@@ -218,6 +220,20 @@ export function renderEmailLayout(input: {
 </html>`;
 }
 
+const WELCOME_GIFT_HEADING = "Your welcome gift: 50% off the BeFulfilled Journal";
+
+function welcomeGiftBody(code: string): string {
+  return [
+    WELCOME_GIFT_HEADING,
+    "",
+    "Thanks for joining the Master Class. To help you get the most out of it, here's a gift from me. Use the single-use code below to get one BeFulfilled Journal for $15, half off the usual $30. The code works once, for a single journal. It's 200 pages built to carry you through 90 days of planning your day, closing your day, and writing down what you're grateful for. It's a great place to work through each week's lesson.",
+    "",
+    code,
+    "",
+    "Glad you're here. Let's grow.",
+  ].join("\n");
+}
+
 export function renderEmailFromTemplate(input: {
   key: EmailTemplateKey;
   firstName: string | null;
@@ -225,17 +241,24 @@ export function renderEmailFromTemplate(input: {
   ctaLabel: string;
   unsubscribeUrl: string;
   override?: EmailTemplateOverride | null;
+  journalBonusCode?: string | null;
+  journalDiscountUrl?: string | null;
 }): { subject: string; text: string; html: string } {
   const meta = getTemplateMeta(input.key);
   const name = input.firstName?.trim() || "friend";
+  const code = input.journalBonusCode?.trim() || "";
   const vars: Record<string, string> = {
     firstName: name,
     actionUrl: input.actionUrl,
     courseUrl: input.actionUrl,
+    code,
   };
 
   const subject = substitute(input.override?.subject?.trim() || meta.defaultSubject, vars);
-  const rawBody = substitute(input.override?.body_text?.trim() || meta.defaultBody, vars);
+  let rawBody = substitute(input.override?.body_text?.trim() || meta.defaultBody, vars);
+  if (input.key === "welcome" && code && !rawBody.includes(code)) {
+    rawBody = `${rawBody}\n\n${welcomeGiftBody(code)}`;
+  }
 
   const text = [
     rawBody,
@@ -255,6 +278,12 @@ export function renderEmailFromTemplate(input: {
   const bodyParts = paragraphs.map((block) => {
     if (block === input.actionUrl) {
       return buttonHtml(input.actionUrl, input.ctaLabel);
+    }
+    if (code && block === code) {
+      return `<p style="margin:8px 0 16px;font-size:22px;line-height:1.4;font-weight:600;letter-spacing:0.08em;color:#376CBE;">${escapeHtml(code)}</p>`;
+    }
+    if (input.journalDiscountUrl && block === "Glad you're here. Let's grow.") {
+      return `${buttonHtml(input.journalDiscountUrl, "Claim My 50% Off")}<p style="${pStyle}">Glad you're here. Let's grow.</p>`;
     }
     const lines = block
       .split("\n")

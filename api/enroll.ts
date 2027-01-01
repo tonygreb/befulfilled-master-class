@@ -16,6 +16,11 @@ import {
   readJson,
 } from "./_lib/http.js";
 import { issueConfirmToken } from "./_lib/issue-token.js";
+import {
+  ensureJournalBonusCode,
+  journalBonusCodeFromEnrollment,
+  journalDiscountUrl,
+} from "./_lib/journal-bonus.js";
 import { takeRateLimit } from "./_lib/rate-limit.js";
 import { sendTemplateEmail } from "./_lib/send.js";
 import { getSupabase, type EnrollmentRow } from "./_lib/supabase.js";
@@ -119,6 +124,7 @@ export async function POST(request: Request): Promise<Response> {
 
   // Note: Do NOT clear bfmc_unsubscribed here! Only confirm.ts clears unsubscribe
   // after the inbox owner clicks the confirmation link.
+  enrollment = await ensureJournalBonusCode(enrollment);
   const issued = await issueConfirmToken(enrollment.id, "confirm", enrollment.metadata);
   if (!issued.token) {
     return json({ error: "Could not create your confirmation link." }, 500);
@@ -137,10 +143,17 @@ export async function POST(request: Request): Promise<Response> {
     return json({ error: "We could not send your confirmation email right now. Please try again." }, 502);
   }
 
+  const journalBonusCode = journalBonusCodeFromEnrollment(enrollment);
   return json({
     ok: true,
     pendingConfirmation: true,
     message: "Check your inbox and click the confirmation link to open all 12 weeks right away.",
+    ...(journalBonusCode
+      ? {
+          journalBonusCode,
+          journalDiscountUrl: journalDiscountUrl(journalBonusCode),
+        }
+      : {}),
   });
 }
 
