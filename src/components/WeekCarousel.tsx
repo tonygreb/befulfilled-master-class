@@ -128,7 +128,7 @@ export default function WeekCarousel({
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
                     </>
                   )}
-                  <div className="absolute inset-0 flex items-center justify-center">
+                  <div className={`absolute inset-0 flex ${illustrated && locked ? "items-start justify-end p-2.5" : "items-center justify-center"}`}>
                     {locked ? (
                       <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-ink shadow-sm backdrop-blur-sm transition group-hover:border-bf-blue">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">

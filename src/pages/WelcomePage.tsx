@@ -87,7 +87,7 @@ export default function WelcomePage() {
           </div>
 
           <p className="bfmc-welcome-price">
-            <s>$30</s> <strong>$15</strong>
+            <s>$30</s> <span aria-hidden="true">→</span> <strong>$15</strong>
           </p>
 
           {code && <p className="bfmc-welcome-code">{code}</p>}

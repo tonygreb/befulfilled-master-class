@@ -265,7 +265,7 @@ export default function LandingPage() {
             <p className="bfmc-play-kicker">Your instructor</p>
             <h2>Tony Grebmeier</h2>
             <p>
-              Tony teaches the class in plain language. He started ShipOffers in his garage and spent 25 years as CEO, growing it into a 12x Inc. 5000 company. He made this class for the stretch between a full calendar and a life that feels like yours.
+              Tony teaches the class in plain language. He co-founded ShipOffers in his garage and spent 25 years building it into a 12x Inc. 5000 company. He made this class for the stretch between a full calendar and a life that feels like yours.
             </p>
           </div>
         </div>
