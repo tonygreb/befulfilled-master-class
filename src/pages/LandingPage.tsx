@@ -11,9 +11,8 @@ import { fetchCourseSession, type CourseSession } from "../lib/api";
 import { FAQ_ITEMS } from "../lib/faq";
 import { GROWTH_PILLARS, type WeekLesson } from "../../shared/course";
 
-/** Drop a Higgsfield loop here later. Leave null to keep the still hero images. */
-const HERO_VIDEO_DESKTOP: string | null = null;
-const HERO_VIDEO_MOBILE: string | null = null;
+const HERO_VIDEO_DESKTOP = "/videos/hero-loop.mp4";
+const HERO_VIDEO_MOBILE = "/videos/hero-loop-mobile.mp4";
 
 const highlights = [
   {
@@ -138,7 +137,7 @@ export default function LandingPage() {
     <Layout signedIn={enrolled}>
       <section className="bfmc-hero">
         <HeroMedia
-          alt="BeFulfilled Journal with weekly pages and a cup of coffee"
+          alt="BeFulfilled Journal open on a wood table beside a cup of coffee"
           videoSrc={HERO_VIDEO_DESKTOP}
           videoSrcMobile={HERO_VIDEO_MOBILE}
         />

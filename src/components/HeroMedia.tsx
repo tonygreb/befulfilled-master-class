@@ -1,10 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export type HeroMediaProps = {
   alt: string;
-  /** Optional looping muted autoplay video for desktop. Poster falls back to the still image. */
   videoSrc?: string | null;
-  /** Optional looping muted autoplay video for phones. Falls back to videoSrc. */
   videoSrcMobile?: string | null;
 };
 
@@ -44,25 +42,67 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
+function StillHero({ alt }: { alt: string }) {
+  return (
+    <picture>
+      <source
+        media="(min-width: 768px)"
+        type="image/webp"
+        srcSet="/images/hero-hf-desktop-1440.webp 1440w, /images/hero-hf-desktop.webp 2400w"
+        sizes="100vw"
+      />
+      <source media="(min-width: 768px)" srcSet="/images/hero-hf-desktop.jpg" />
+      <source
+        type="image/webp"
+        srcSet="/images/hero-hf-mobile-780.webp 780w, /images/hero-hf-mobile.webp 1080w"
+        sizes="100vw"
+      />
+      <img
+        src="/images/hero-hf-mobile.jpg"
+        alt={alt}
+        width={1080}
+        height={1350}
+        decoding="async"
+        fetchPriority="high"
+      />
+    </picture>
+  );
+}
+
 export default function HeroMedia({
   alt,
-  videoSrc = null,
-  videoSrcMobile = null,
+  videoSrc = "/videos/hero-loop.mp4",
+  videoSrcMobile = "/videos/hero-loop-mobile.mp4",
 }: HeroMediaProps) {
   const isDesktop = useIsDesktop();
   const reducedMotion = usePrefersReducedMotion();
-  const poster = isDesktop ? "/images/hero-desktop.jpg" : "/images/hero-mobile.jpg";
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const poster = isDesktop ? "/images/hero-loop-poster.jpg" : "/images/hero-hf-mobile.jpg";
   const activeVideo = useMemo(() => {
     if (reducedMotion) return null;
     if (isDesktop) return videoSrc;
     return videoSrcMobile || videoSrc;
   }, [isDesktop, reducedMotion, videoSrc, videoSrcMobile]);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !activeVideo) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    const play = () => {
+      void video.play().catch(() => undefined);
+    };
+    play();
+    video.addEventListener("loadeddata", play);
+    return () => video.removeEventListener("loadeddata", play);
+  }, [activeVideo]);
+
   return (
-    <div className="bfmc-hero-media" aria-hidden={activeVideo ? undefined : true}>
+    <div className="bfmc-hero-media">
       {activeVideo ? (
         <video
           key={activeVideo}
+          ref={videoRef}
           autoPlay
           muted
           loop
@@ -71,34 +111,10 @@ export default function HeroMedia({
           preload="metadata"
           aria-label={alt}
         >
-          <source src={activeVideo} />
+          <source src={activeVideo} type="video/mp4" />
         </video>
       ) : (
-        <picture>
-          <source
-            media="(min-width: 768px)"
-            type="image/webp"
-            srcSet="/images/hero-desktop-1440.webp 1440w, /images/hero-desktop.webp 2400w"
-            sizes="100vw"
-          />
-          <source
-            media="(min-width: 768px)"
-            srcSet="/images/hero-desktop.jpg"
-          />
-          <source
-            type="image/webp"
-            srcSet="/images/hero-mobile-780.webp 780w, /images/hero-mobile.webp 1080w"
-            sizes="100vw"
-          />
-          <img
-            src="/images/hero-mobile.jpg"
-            alt={alt}
-            width={1080}
-            height={1350}
-            decoding="async"
-            fetchPriority="high"
-          />
-        </picture>
+        <StillHero alt={alt} />
       )}
     </div>
   );
