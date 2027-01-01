@@ -8,4 +8,4 @@ Where the previous site clashed with befulfilledjournal.com, the approved NEWYEA
 - Sections sat inside borders, boxed highlight grids, framed portraits, and a shadowed enrollment card. The NEWYEAR email and journal store use open white space and clean rows, with no frames around sections.
 - The homepage felt like a quiet editorial page. tonygrebmeier.com is warmer and more modern, with large type, a strong hero image, and motion. This restyle adds that energy without changing the class itself.
 - Course emails used a gray canvas, a bordered white card, and a blue top bar. The approved NEWYEAR email is a white page, the real logo, brand blue, and a simple Shop now style button.
-- The old hero showed a floating journal cover beside the headline. The new hero uses the Higgsfield wood-table loop, with still images when motion is reduced.
+- The old hero showed a floating journal cover beside the headline. The homepage now uses Master Class lesson frames and the six G.R.O.W.T.H. pillars, with no journal product shots.

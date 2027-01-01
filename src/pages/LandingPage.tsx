@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import EnrollForm from "../components/EnrollForm";
 import FaqAccordion from "../components/FaqAccordion";
-import HeroMedia from "../components/HeroMedia";
+import CourseHeroVisual from "../components/CourseHeroVisual";
 import Layout from "../components/Layout";
 import LessonVideo from "../components/LessonVideo";
 import Reveal from "../components/Reveal";
@@ -10,9 +10,6 @@ import WeekCarousel from "../components/WeekCarousel";
 import { fetchCourseSession, type CourseSession } from "../lib/api";
 import { FAQ_ITEMS } from "../lib/faq";
 import { GROWTH_PILLARS, type WeekLesson } from "../../shared/course";
-
-const HERO_VIDEO_DESKTOP = "/videos/hero-loop.mp4";
-const HERO_VIDEO_MOBILE = "/videos/hero-loop-mobile.mp4";
 
 const highlights = [
   {
@@ -136,13 +133,7 @@ export default function LandingPage() {
   return (
     <Layout signedIn={enrolled}>
       <section className="bfmc-hero">
-        <HeroMedia
-          alt="BeFulfilled Journal open on a wood table beside a cup of coffee"
-          videoSrc={HERO_VIDEO_DESKTOP}
-          videoSrcMobile={HERO_VIDEO_MOBILE}
-        />
-        <div className="bfmc-hero-scrim" />
-        <div className="relative mx-auto flex min-h-[1080px] max-w-6xl items-start px-5 pb-[58vh] pt-10 sm:pt-14 md:min-h-[min(88vh,820px)] md:items-center md:pb-16 md:pt-16">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-20">
           <div className="bfmc-hero-copy w-full max-w-xl text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-bf-blue">
               FREE BeFulfilled MASTER CLASS · 12 VIDEOS
@@ -175,6 +166,7 @@ export default function LandingPage() {
               ))}
             </ul>
           </div>
+          <CourseHeroVisual />
         </div>
       </section>
 
