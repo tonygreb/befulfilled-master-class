@@ -12,7 +12,7 @@ import { FAQ_ITEMS } from "../lib/faq";
 import { COURSE_WEEKS, GROWTH_PILLARS, type WeekLesson } from "../../shared/course";
 
 const heroBenefits = [
-  "Learn from Tony in short videos, 90 seconds to 9 minutes each.",
+  "Learn from Tony in short videos, about 90 seconds to 9 minutes each.",
   "Take one clear idea each week and actually use it.",
   "Build on six pillars that steady how you live and work.",
   "Go at your own pace, with your progress saved along the way.",
@@ -93,9 +93,21 @@ export default function LandingPage() {
               Twelve short videos, six pillars that matter, and a simple way to put each one into practice. It's free, it takes 43 minutes total, and you can start today.
             </p>
 
-            <p className="bfmc-value-stack mt-5">
-              BeFulfilled Journal <s>$30</s> <strong>$15</strong> when you join
-            </p>
+            <div className="bfmc-value-row mt-5">
+              <img
+                className="bfmc-value-cover"
+                src="/images/journal-cover.webp"
+                alt="The BeFulfilled Journal"
+                width={720}
+                height={1050}
+              />
+              <p className="bfmc-value-stack">
+                BeFulfilled Journal <s>$30</s>{" "}
+                <span className="bfmc-value-price">
+                  <strong>$15</strong> when you join
+                </span>
+              </p>
+            </div>
 
             <div className="mt-6">
               <OfferCta enrolled={enrolled} label="Join the Master Class Free" />
@@ -243,7 +255,7 @@ export default function LandingPage() {
             </h2>
             <div className="mt-5 space-y-4 text-sm leading-7 text-muted sm:text-base">
               <p>
-                Tony knows firsthand what it feels like to build a big life and still feel stretched thin. He started ShipOffers in his garage in 2001 while raising a young family and spent the next 25 years as CEO growing it into an 11x Inc. 5000 company. Along the way, he learned the hard way that being busy is not the same as being fulfilled, and that the wrong habits and commitments will quietly drain your energy if you do not protect it.
+                Tony knows firsthand what it feels like to build a big life and still feel stretched thin. He started ShipOffers in his garage in 2001 while raising a young family and spent the next 25 years as CEO growing it into a 12x Inc. 5000 company. Along the way, he learned the hard way that being busy is not the same as being fulfilled, and that the wrong habits and commitments will quietly drain your energy if you do not protect it.
               </p>
               <p>
                 That is why he teaches. After years of coaching entrepreneurs, creating the BeFulfilled Journal, and sitting down with hundreds of guests on his podcast to talk honestly about what actually works in life and business, Tony shares the exact tools he uses himself. A decade in Northern California radio taught him to skip the fluff and speak to one person at a time, so everything in this class is plain, practical, and built to help you make real changes starting today.

@@ -177,8 +177,25 @@ select:-webkit-autofill {
   line-height: 1.35;
 }
 
+.bfmc-value-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 100%;
+}
+
+.bfmc-value-cover {
+  display: none;
+  width: 3.15rem;
+  height: auto;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 8px 14px rgba(27, 36, 51, 0.18));
+}
+
 .bfmc-value-stack {
+  min-width: 0;
   font-size: 1.05rem;
+  line-height: 1.35;
   color: #1b2433;
 }
 
@@ -190,6 +207,26 @@ select:-webkit-autofill {
 .bfmc-value-stack strong {
   color: #376cbe;
   font-size: 1.35rem;
+}
+
+.bfmc-value-price {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .bfmc-value-cover {
+    display: block;
+  }
+}
+
+@media (max-width: 380px) {
+  .bfmc-value-stack {
+    font-size: 0.95rem;
+  }
+
+  .bfmc-value-stack strong {
+    font-size: 1.2rem;
+  }
 }
 
 .bfmc-offer-visual {

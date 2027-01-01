@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How long are the video lessons?",
     answer:
-      "The twelve videos run 43 minutes in total, ranging from 90 seconds to 9 minutes each. You can watch a lesson in a few minutes and spend the rest of the week applying the reflection prompt in your daily routine.",
+      "The twelve videos run 43 minutes in total, ranging from about 90 seconds to 9 minutes each. You can watch a lesson in a few minutes and spend the rest of the week applying the reflection prompt in your daily routine.",
   },
   {
     question: "What are the six G.R.O.W.T.H. pillars?",
