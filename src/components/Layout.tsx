@@ -4,7 +4,7 @@ import AccessibilityWidget from "./AccessibilityWidget";
 import BrandLogo from "./BrandLogo";
 import {
   AI_DISCLOSURE,
-  COPYRIGHT,
+  copyrightNotice,
   EDUCATIONAL_DISCLAIMER,
 } from "../../shared/course";
 
@@ -145,7 +145,7 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
           </div>
 
           <div className="pt-5 text-xs text-muted">
-            <p>{COPYRIGHT}</p>
+            <p>{copyrightNotice()}</p>
           </div>
         </div>
       </footer>

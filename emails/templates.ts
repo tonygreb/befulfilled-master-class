@@ -1,4 +1,4 @@
-import { COURSE_WEEKS } from "../shared/course.js";
+import { COURSE_WEEKS, copyrightNotice } from "../shared/course.js";
 
 export type EmailTemplateKey =
   | "confirm"
@@ -163,6 +163,7 @@ export function renderEmailLayout(input: {
   const footerLines = [
     `<p style="margin:0 0 4px;">BeFulfilled Master Class &middot; TAEO, LLC</p>`,
     `<p style="margin:0 0 10px;">8668 Concord Center Drive, Englewood, CO 80012, USA</p>`,
+    `<p style="margin:0 0 10px;">${escapeHtml(copyrightNotice())}</p>`,
   ];
   if (input.unsubscribeUrl) {
     footerLines.push(
@@ -263,6 +264,7 @@ export function renderEmailFromTemplate(input: {
     "",
     "---",
     "BeFulfilled Master Class · Tony Grebmeier / TAEO, LLC, 8668 Concord Center Drive, Englewood, CO 80012, USA",
+    copyrightNotice(),
     `Unsubscribe with one click: ${input.unsubscribeUrl}`,
   ].join("\n");
 
