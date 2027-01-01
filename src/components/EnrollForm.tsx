@@ -1,20 +1,19 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { enroll } from "../lib/api";
 import { detectBrowserTimeZone } from "../lib/timezones";
 import { readUtmParams } from "../lib/utm";
+import { saveWelcomeState } from "../lib/welcome";
 import TimeZoneSelect from "./TimeZoneSelect";
 
 export default function EnrollForm() {
+  const navigate = useNavigate();
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [timezone, setTimezone] = useState(detectBrowserTimeZone);
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [journalBonusCode, setJournalBonusCode] = useState<string | null>(null);
-  const [journalDiscountUrl, setJournalDiscountUrl] = useState<string | null>(null);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -29,47 +28,17 @@ export default function EnrollForm() {
         website,
         ...utm,
       });
-      setSuccessMessage(
-        result.message ||
-          "Check your inbox and click the confirmation link to open all twelve weeks right away.",
-      );
-      setJournalBonusCode(result.journalBonusCode ?? null);
-      setJournalDiscountUrl(result.journalDiscountUrl ?? null);
+      saveWelcomeState({
+        firstName: firstName.trim() || undefined,
+        journalBonusCode: result.journalBonusCode,
+        journalDiscountUrl: result.journalDiscountUrl,
+      });
+      navigate("/welcome");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not complete your sign-up.");
     } finally {
       setSubmitting(false);
     }
-  }
-
-  if (successMessage) {
-    return (
-      <div role="status" className="bg-sage p-6 text-left">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue">
-          Check Your Inbox
-        </p>
-        <h3 className="mt-2 font-heading text-2xl text-ink">
-          One click to open all 12 weeks
-        </h3>
-        <p className="mt-2 text-sm text-muted">{successMessage}</p>
-        {journalBonusCode && (
-          <div className="mt-4">
-            <p className="text-sm text-ink">
-              Your single-use code for 50% off one BeFulfilled Journal is ready. The same code will be in your welcome email after you confirm.
-            </p>
-            <p className="mt-2 font-heading text-2xl tracking-[0.08em] text-bf-blue">{journalBonusCode}</p>
-            {journalDiscountUrl && (
-              <a href={journalDiscountUrl} className="bfmc-btn mt-4 w-full sm:w-auto">
-                Claim My 50% Off
-              </a>
-            )}
-          </div>
-        )}
-        <p className="mt-3 text-xs text-muted">
-          Look for an email from Tony Grebmeier (masterclass@tonygrebmeier.com). If you do not see it within a minute, check your spam or promotions folder.
-        </p>
-      </div>
-    );
   }
 
   return (
@@ -140,7 +109,7 @@ export default function EnrollForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="bfmc-btn w-full disabled:opacity-60"
+        className="bfmc-chunk bfmc-chunk-blue w-full disabled:opacity-60"
       >
         {submitting ? "Sending Confirmation Link..." : "Join the Master Class Free"}
       </button>

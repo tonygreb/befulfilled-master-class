@@ -10,6 +10,8 @@ type WeekCarouselProps = {
   onSelect: (week: WeekLesson) => void;
   onLockedSelect?: () => void;
   label?: string;
+  /** Homepage cards use type and pillar marks instead of lesson photos. */
+  illustrated?: boolean;
 };
 
 export default function WeekCarousel({
@@ -19,6 +21,7 @@ export default function WeekCarousel({
   onSelect,
   onLockedSelect,
   label = "12 weekly video lessons",
+  illustrated = false,
 }: WeekCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [firstVisible, setFirstVisible] = useState(1);
@@ -105,18 +108,27 @@ export default function WeekCarousel({
                   (active ? "ring-2 ring-bf-blue" : "")
                 }
               >
-                <div className="relative aspect-video overflow-hidden bg-cool">
-                  <img
-                    src={lesson.image}
-                    alt=""
-                    width={960}
-                    height={540}
-                    loading="lazy"
-                    draggable={false}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center">
+                <div className={`relative aspect-video overflow-hidden ${illustrated ? "bfmc-illust-slide" : "bg-cool"}`}>
+                  {illustrated ? (
+                    <div className="bfmc-illust-face">
+                      <span>Week {lesson.week}</span>
+                      <strong>{lesson.pillar}</strong>
+                    </div>
+                  ) : (
+                    <>
+                      <img
+                        src={lesson.image}
+                        alt=""
+                        width={960}
+                        height={540}
+                        loading="lazy"
+                        draggable={false}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
+                    </>
+                  )}
+                  <div className={`absolute inset-0 flex ${illustrated && locked ? "items-start justify-end p-2.5" : "items-center justify-center"}`}>
                     {locked ? (
                       <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-ink shadow-sm backdrop-blur-sm transition group-hover:border-bf-blue">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
@@ -154,7 +166,7 @@ export default function WeekCarousel({
                     <span className="text-muted">{lesson.pillarName}</span>
                     {active && <span className="ml-2 text-ink">Now playing</span>}
                   </p>
-                  <h3 className="mt-1 truncate font-heading text-base leading-snug text-ink sm:text-lg">
+                  <h3 className={`mt-1 font-heading text-base leading-snug text-ink sm:text-lg ${illustrated ? "" : "truncate"}`}>
                     {lesson.title}
                   </h3>
                 </div>

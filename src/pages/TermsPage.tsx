@@ -1,5 +1,5 @@
 import LegalPage from "../components/LegalPage";
-import { AI_DISCLOSURE, COPYRIGHT, EDUCATIONAL_DISCLAIMER } from "../../shared/course";
+import { AI_DISCLOSURE, copyrightNotice, EDUCATIONAL_DISCLAIMER } from "../../shared/course";
 
 export default function TermsPage() {
   return (
@@ -15,7 +15,7 @@ export default function TermsPage() {
       </p>
       <h2 className="pt-4 font-heading text-2xl text-ink">AI Disclosure</h2>
       <p>{AI_DISCLOSURE}</p>
-      <p className="pt-2 text-xs text-muted">{COPYRIGHT}</p>
+      <p className="pt-2 text-xs text-muted">{copyrightNotice()}</p>
     </LegalPage>
   );
 }
