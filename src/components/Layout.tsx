@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import AccessibilityWidget from "./AccessibilityWidget";
-import {
-  AI_DISCLOSURE,
-  copyrightNotice,
-  EDUCATIONAL_DISCLAIMER,
-} from "../../shared/course";
+import { copyrightNotice } from "../../shared/course";
 
 type LayoutProps = {
   children: ReactNode;
@@ -78,28 +74,15 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
                 height={87}
               />
             </span>
-            <span className="v3-footer-sub">Master Class</span>
           </Link>
-          <p>{copyrightNotice()}</p>
           <nav aria-label="Footer" className="v3-footer-links">
             <Link to="/faq">FAQ</Link>
+            <Link to="/accessibility">Accessibility</Link>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/opt-out">Opt Out</Link>
-            <Link to="/accessibility">Accessibility</Link>
-            <button
-              type="button"
-              className="v3-footer-access"
-              aria-label="Open accessibility options"
-              onClick={() => window.dispatchEvent(new Event("bfmc-open-a11y"))}
-            >
-              Access
-            </button>
           </nav>
-        </div>
-        <div className="v3-footer-note">
-          <p>{EDUCATIONAL_DISCLAIMER}</p>
-          <p>{AI_DISCLOSURE}</p>
+          <p className="v3-footer-copy">{copyrightNotice()}</p>
         </div>
       </footer>
 
