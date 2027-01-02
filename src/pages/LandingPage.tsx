@@ -116,35 +116,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="v3-stats">
-        <div className="v3-wrap">
-          <Reveal>
-            <div className="v3-sec-eyebrow">BUILT FOR REAL SCHEDULES</div>
-            <h2 className="v3-sec-title">SHORT LESSONS. REAL SHIFT.</h2>
-          </Reveal>
-          <div className="v3-stats-grid">
-            <Reveal>
-              <article className="v3-stat v3-lift">
-                <strong>100% FREE</strong>
-                <span>Every video, weekly check-in email, and Week 1 printable included.</span>
-              </article>
-            </Reveal>
-            <Reveal delayMs={70}>
-              <article className="v3-stat v3-lift">
-                <strong>43 MIN</strong>
-                <span>Total video time across all 12 weeks. Most lessons run 2 to 4 minutes.</span>
-              </article>
-            </Reveal>
-            <Reveal delayMs={140}>
-              <article className="v3-stat v3-lift">
-                <strong>12 WEEKS</strong>
-                <span>Self-paced so you can watch one a week or move on your own schedule.</span>
-              </article>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       <section className="v3-shift">
         <div className="v3-wrap">
           <Reveal>

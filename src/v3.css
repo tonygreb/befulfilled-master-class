@@ -233,23 +233,8 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
 .v3-pillar h3 { margin: 0; font-size: 22px; font-weight: 800; color: #fff; }
 .v3-pillar p { margin: 0; font-size: 16px; font-weight: 500; color: #cbd7f5; line-height: 1.48; }
 
-.v3-stats { background: #fff; padding: 88px 48px; text-align: center; }
-.v3-stats .v3-sec-eyebrow, .v3-shift .v3-sec-eyebrow, .v3-lessons .v3-sec-eyebrow, .v3-faq .v3-sec-eyebrow { color: var(--v3-cobalt); }
-.v3-stats .v3-sec-title, .v3-shift .v3-sec-title { color: var(--v3-navy); }
-.v3-stats .v3-sec-title { margin-bottom: 48px; }
-.v3-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.v3-stat { background: var(--v3-ice); border-top: 7px solid var(--v3-cobalt); border-radius: 22px; padding: 40px 28px; }
-.v3-stat strong {
-  display: block;
-  font-family: "Poppins", sans-serif;
-  font-weight: 900;
-  font-size: 52px;
-  line-height: 1;
-  color: var(--v3-cobalt);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-}
-.v3-stat span { display: block; font-size: 18px; font-weight: 700; color: var(--v3-navy); line-height: 1.4; }
+.v3-shift .v3-sec-eyebrow, .v3-lessons .v3-sec-eyebrow, .v3-faq .v3-sec-eyebrow { color: var(--v3-cobalt); }
+.v3-shift .v3-sec-title { color: var(--v3-navy); }
 
 .v3-shift { background: #fff; padding: 96px 48px; text-align: center; }
 .v3-shift .v3-sec-title { margin-bottom: 44px; }
@@ -537,17 +522,14 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   .v3-hero-frame { border-radius: 20px; }
   .v3-hero-badge { font-size: 12px; padding: 10px 16px; }
 
-  .v3-growth, .v3-stats, .v3-shift, .v3-tools, .v3-lessons, .v3-faq { padding: 56px 18px; }
+  .v3-growth, .v3-shift, .v3-tools, .v3-lessons, .v3-faq { padding: 56px 18px; }
   .v3-sec-title, .v3-lessons h2, .v3-faq h2 { font-size: 32px; }
   .v3-sec-sub { font-size: 16px; margin-bottom: 30px; }
-  .v3-growth-grid, .v3-stats-grid { grid-template-columns: 1fr; gap: 12px; }
+  .v3-growth-grid { grid-template-columns: 1fr; gap: 12px; }
   .v3-pillar { padding: 16px 16px 16px; border-radius: 18px; gap: 4px; }
   .v3-pillar-letter { font-size: 34px; }
   .v3-pillar h3 { font-size: 18px; line-height: 1.15; }
   .v3-pillar p { font-size: 14px; line-height: 1.35; }
-  .v3-stat { padding: 16px 18px 18px; border-radius: 18px; }
-  .v3-stat strong { font-size: 36px; margin-bottom: 6px; }
-  .v3-stat span { font-size: 15px; }
   .v3-shift .v3-sec-title { margin-bottom: 26px; }
   .v3-shift-frame { border-radius: 20px; }
   .v3-shift-label { top: auto; bottom: 10px; font-size: 10px; padding: 6px 9px; letter-spacing: 0.08em; border-radius: 7px; }
