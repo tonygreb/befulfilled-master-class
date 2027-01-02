@@ -4,13 +4,12 @@ import { enroll } from "../lib/api";
 import { detectBrowserTimeZone } from "../lib/timezones";
 import { readUtmParams } from "../lib/utm";
 import { saveWelcomeState } from "../lib/welcome";
-import TimeZoneSelect from "./TimeZoneSelect";
 
 export default function EnrollForm({ submitLabel = "Join the Master Class Free" }: { submitLabel?: string }) {
   const navigate = useNavigate();
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
-  const [timezone, setTimezone] = useState(detectBrowserTimeZone);
+  const [timezone] = useState(detectBrowserTimeZone);
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,13 +41,10 @@ export default function EnrollForm({ submitLabel = "Join the Master Class Free" 
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 text-left" noValidate>
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="text-left" noValidate>
+      <div className="v3-signup-row">
         <div>
-          <label
-            htmlFor="enroll-first-name"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted"
-          >
+          <label htmlFor="enroll-first-name" className="sr-only">
             First Name
           </label>
           <input
@@ -59,15 +55,12 @@ export default function EnrollForm({ submitLabel = "Join the Master Class Free" 
             maxLength={80}
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
-            placeholder="Your first name"
+            placeholder="First name"
             className="bfmc-field"
           />
         </div>
         <div>
-          <label
-            htmlFor="enroll-email"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted"
-          >
+          <label htmlFor="enroll-email" className="sr-only">
             Email Address
           </label>
           <input
@@ -83,9 +76,14 @@ export default function EnrollForm({ submitLabel = "Join the Master Class Free" 
             className="bfmc-field"
           />
         </div>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="v3-signup-submit v3-press disabled:opacity-60"
+        >
+          {submitting ? "Sending..." : submitLabel}
+        </button>
       </div>
-
-      <TimeZoneSelect id="enroll-timezone" value={timezone} onChange={setTimezone} />
 
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="enroll-website">Website</label>
@@ -101,29 +99,21 @@ export default function EnrollForm({ submitLabel = "Join the Master Class Free" 
       </div>
 
       {error && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
+        <p role="alert" className="mt-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
           {error}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="v3-signup-submit v3-press w-full disabled:opacity-60"
-      >
-        {submitting ? "Sending Confirmation Link..." : submitLabel}
-      </button>
-
-      <p className="text-xs leading-5 text-muted">
+      <p className="v3-signup-consent">
         By enrolling, you confirm you are 13 or older and agree to our{" "}
-        <Link to="/privacy" className="underline decoration-bf-blue/60 underline-offset-2 hover:text-ink">
+        <Link to="/privacy" className="underline underline-offset-2">
           Privacy Policy
         </Link>{" "}
         and{" "}
-        <Link to="/terms" className="underline decoration-bf-blue/60 underline-offset-2 hover:text-ink">
+        <Link to="/terms" className="underline underline-offset-2">
           Terms
         </Link>
-        . Confirm your inbox with one click to open all twelve weeks right away. Weekly check-in emails arrive at 7:00 AM in your local time zone, and you can unsubscribe anytime.
+        . Confirm your inbox to open all twelve weeks. Weekly check-in emails arrive at 7:00 AM in your local time zone. Unsubscribe anytime.
       </p>
     </form>
   );

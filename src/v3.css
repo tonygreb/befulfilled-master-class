@@ -41,6 +41,9 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
   padding: 18px 48px;
   background: #fff;
   border-bottom: 2px solid #e5ecf8;
@@ -98,7 +101,7 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
 .v3-hero {
   background: linear-gradient(135deg, #163aa8 0%, #2355c4 55%, #122b7a 100%);
   color: #fff;
-  padding: 72px 48px 84px;
+  padding: 68px 48px 80px;
 }
 .v3-hero-grid {
   max-width: 1240px;
@@ -259,9 +262,22 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   box-shadow: 0 30px 70px rgba(9, 15, 34, 0.22);
 }
 .v3-shift-frame img { width: 100%; height: auto; display: block; }
+.v3-shift-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+}
 .v3-shift-label {
   position: absolute;
   top: 22px;
+  z-index: 5;
   font-family: "Poppins", sans-serif;
   font-weight: 900;
   font-size: 15px;
@@ -285,6 +301,7 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   justify-content: center;
 }
 .v3-spread img { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 28px rgba(9, 15, 34, 0.18)); }
+.v3-tools .v3-sec-eyebrow { color: var(--v3-cobalt); }
 .v3-tools h2 { margin: 0 0 18px; font-size: 46px; font-weight: 900; line-height: 1.06; color: var(--v3-navy); }
 .v3-tools p { margin: 0 0 28px; font-size: 19px; font-weight: 500; line-height: 1.55; color: var(--v3-muted); }
 .v3-tool-pills { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -303,49 +320,82 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
 
 .v3-lessons, .v3-faq { background: #fff; padding: 88px 48px; }
 .v3-lessons h2, .v3-faq h2 { margin: 0 0 12px; font-size: 46px; font-weight: 900; color: var(--v3-navy); }
+.v3-lessons .week-carousel { gap: 10px; }
 .v3-lessons .bfmc-week-card {
   border: 2px solid #e5ecf8;
-  border-radius: 20px;
-  box-shadow: 0 10px 24px rgba(9, 15, 34, 0.06);
+  border-radius: 18px;
+  box-shadow: 0 8px 18px rgba(9, 15, 34, 0.05);
 }
 .v3-lessons .bfmc-week-card h3 { letter-spacing: -0.02em; text-transform: none; font-weight: 700; }
+.v3-lessons .bfmc-week-card > div:last-child { padding-top: 8px; padding-bottom: 10px; }
+.v3-lock-chip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--v3-navy);
+  box-shadow: 0 2px 8px rgba(9, 15, 34, 0.16);
+}
 .v3-lessons > .v3-wrap > p, .v3-faq > .v3-wrap > p { margin: 0 0 28px; color: var(--v3-muted); font-size: 18px; }
 
 .v3-final { background: var(--v3-cobalt); color: #fff; padding: 96px 32px; text-align: center; }
 .v3-final h2 { margin: 0 0 16px; font-size: 58px; font-weight: 900; line-height: 1.02; color: #fff; }
 .v3-final > .v3-wrap > p { margin: 0 0 36px; font-size: 20px; font-weight: 600; color: #e3ecff; }
 .v3-signup {
-  max-width: 640px;
+  max-width: 860px;
   margin: 0 auto;
   background: var(--v3-navy);
-  padding: 18px;
+  padding: 12px;
   border-radius: 20px;
   box-shadow: 0 24px 54px rgba(9, 15, 34, 0.35);
   text-align: left;
 }
+.v3-signup-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) auto;
+  gap: 10px;
+  align-items: stretch;
+}
 .v3-signup .bfmc-field {
+  width: 100%;
+  box-sizing: border-box;
   border-radius: 12px;
   border-color: transparent;
   font-family: "Inter", sans-serif;
   font-size: 16px;
   font-weight: 600;
-  padding: 16px 18px;
+  padding: 16px 16px;
 }
 .v3-signup label { color: #d7e4ff; }
 .v3-signup p { color: #d7e4ff; }
 .v3-signup a { color: #fff; }
 .v3-signup .text-muted { color: #d7e4ff; }
 .v3-signup-submit {
-  width: 100%;
+  width: auto;
+  white-space: nowrap;
   background: var(--v3-gold);
   color: var(--v3-navy);
   border-radius: 12px;
-  padding: 18px 28px;
+  padding: 16px 22px;
   font-weight: 900;
-  font-size: 15px;
-  letter-spacing: 0.06em;
+  font-size: 14px;
+  letter-spacing: 0.05em;
   box-shadow: 0 4px 0 var(--v3-gold-dark);
 }
+.v3-signup-consent {
+  margin: 8px 4px 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #c5d4f2;
+}
+.v3-signup-consent a { color: #fff; }
 .v3-final-micro {
   margin-top: 18px;
   font-size: 14px;
@@ -356,9 +406,12 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
 }
 
 .v3-footer {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
   background: var(--v3-navy);
   color: #9fb0d6;
-  padding: 36px 48px 28px;
+  padding: 28px 48px 22px;
 }
 .v3-footer-row {
   display: flex;
@@ -389,9 +442,34 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   border-left: 2px solid rgba(255,255,255,0.35);
   white-space: nowrap;
 }
-.v3-footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-.v3-footer-links a { color: #9fb0d6; text-decoration: none; }
-.v3-footer-note { max-width: 760px; margin: 18px auto 0; font-size: 12px; line-height: 1.5; text-align: center; }
+.v3-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.v3-footer-links a,
+.v3-footer-access {
+  color: #c5d4f2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.v3-footer-links a:hover,
+.v3-footer-access:hover { color: #fff; }
+.v3-footer-access {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v3-footer-note {
+  max-width: 720px;
+  margin: 12px auto 0;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  color: #9fb0d6;
+}
+.v3-footer-note p { margin: 0 0 4px; }
+.v3-footer-note p:last-child { margin-bottom: 0; }
 
 .v3-press, .v3-nav-cta, .v3-cta, .v3-signup-submit, .bfmc-week-card, .v3-faq button {
   transition: transform 180ms var(--v3-spring), box-shadow 180ms var(--v3-spring);
@@ -407,7 +485,19 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
 .bfmc-week-card:hover { transform: translateY(-4px); }
 .week-carousel { scroll-behavior: smooth; }
 
-.v3-faq-item { border-top: 1px solid #d7e4f5; }
+.v3-faq { padding-top: 64px; padding-bottom: 64px; }
+.v3-faq h2 { font-size: 36px; margin-bottom: 8px; }
+.v3-faq-item { border-top: 1px solid #d7e4f5; padding: 10px 0; }
+.v3-faq-q { font-size: 15px; line-height: 1.3; }
+.v3-faq-a { margin: 6px 0 2px; padding-right: 28px; font-size: 14px; line-height: 1.45; color: var(--v3-muted); }
+.bfmc-a11y-tab {
+  width: 28px;
+  height: 34px;
+  border-radius: 8px 0 0 8px;
+  opacity: 0.78;
+  box-shadow: -2px 3px 10px rgba(27, 36, 51, 0.08);
+}
+.bfmc-a11y-tab svg { width: 15px; height: 15px; }
 .v3-faq-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -438,19 +528,35 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   .v3-growth, .v3-stats, .v3-shift, .v3-tools, .v3-lessons, .v3-faq { padding: 56px 18px; }
   .v3-sec-title, .v3-lessons h2, .v3-faq h2 { font-size: 32px; }
   .v3-sec-sub { font-size: 16px; margin-bottom: 30px; }
-  .v3-growth-grid, .v3-stats-grid { grid-template-columns: 1fr; gap: 14px; }
-  .v3-pillar { padding: 24px 20px; border-radius: 20px; }
-  .v3-pillar-letter { font-size: 40px; }
-  .v3-pillar h3 { font-size: 19px; }
-  .v3-pillar p { font-size: 15px; }
-  .v3-stat { padding: 28px 20px; }
-  .v3-stat strong { font-size: 40px; }
-  .v3-stat span { font-size: 16px; }
+  .v3-growth-grid, .v3-stats-grid { grid-template-columns: 1fr; gap: 12px; }
+  .v3-pillar { padding: 16px 16px 16px; border-radius: 18px; gap: 4px; }
+  .v3-pillar-letter { font-size: 34px; }
+  .v3-pillar h3 { font-size: 18px; line-height: 1.15; }
+  .v3-pillar p { font-size: 14px; line-height: 1.35; }
+  .v3-stat { padding: 16px 18px 18px; border-radius: 18px; }
+  .v3-stat strong { font-size: 36px; margin-bottom: 6px; }
+  .v3-stat span { font-size: 15px; }
   .v3-shift .v3-sec-title { margin-bottom: 26px; }
-  .v3-shift-frame { border-radius: 20px; }
+  .v3-shift-frame { border-radius: 20px; aspect-ratio: 369 / 226; }
+  .v3-shift-frame picture,
+  .v3-shift-frame img { width: 100%; height: 100%; }
+  .v3-shift-frame img { object-fit: cover; object-position: center; }
   .v3-shift-label { top: 10px; font-size: 10px; padding: 6px 9px; letter-spacing: 0.08em; border-radius: 7px; }
   .v3-shift-before { left: 10px; }
   .v3-shift-after { right: 10px; }
+  .v3-signup { max-width: 640px; }
+  .v3-signup-row { grid-template-columns: 1fr; }
+  .v3-signup-submit { width: 100%; padding: 16px; font-size: 15px; }
+  .v3-faq { padding-top: 44px; padding-bottom: 44px; }
+  .v3-faq h2 { font-size: 28px; }
+  .v3-faq-q { font-size: 14px; }
+  .v3-footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 8px 16px;
+  }
+  .v3-footer-access { font-size: 13px; }
   .v3-tools-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
   .v3-spread { padding: 18px; border-radius: 20px; }
   .v3-tools h2 { font-size: 32px; }
@@ -467,8 +573,10 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
 
 @media (max-width: 380px) {
   .v3-hero h1 { font-size: 34px; }
+  .v3-hero-sub { font-size: 15px; }
   .v3-brand-sub { font-size: 9px; }
   .v3-nav-cta { padding: 8px 10px; }
+  .v3-shift-label { font-size: 9px; padding: 5px 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

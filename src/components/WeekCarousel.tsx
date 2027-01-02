@@ -149,15 +149,15 @@ export default function WeekCarousel({
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
                     </>
                   )}
-                  <div className={`absolute inset-0 flex ${illustrated && locked ? "items-start justify-end p-2.5" : "items-center justify-center"}`}>
-                    {locked ? (
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-ink shadow-sm backdrop-blur-sm transition group-hover:border-bf-blue">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
-                          <rect x="5" y="11" width="14" height="9" rx="2" />
-                          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                        </svg>
-                      </span>
-                    ) : (
+                  {locked ? (
+                    <span className="v3-lock-chip" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-3.5 w-3.5">
+                        <rect x="5" y="11" width="14" height="9" rx="2" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                      </svg>
+                    </span>
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
                       <span
                         className={
                           "flex h-11 w-11 items-center justify-center rounded-full border text-white backdrop-blur-sm transition duration-300 group-hover:scale-110 " +
@@ -170,8 +170,8 @@ export default function WeekCarousel({
                           <path d="M8 5.14v14l11-7-11-7z" />
                         </svg>
                       </span>
-                    )}
-                  </div>
+                    </div>
+                  )}
                   {done && (
                     <span className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-bf-blue text-xs text-white" aria-hidden="true">
                       ✓

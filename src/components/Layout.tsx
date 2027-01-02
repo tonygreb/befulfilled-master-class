@@ -89,7 +89,7 @@ export default function Layout({ children, signedIn = false }: LayoutProps) {
             <Link to="/accessibility">Accessibility</Link>
             <button
               type="button"
-              className="bfmc-a11y-header"
+              className="v3-footer-access"
               aria-label="Open accessibility options"
               onClick={() => window.dispatchEvent(new Event("bfmc-open-a11y"))}
             >

@@ -155,6 +155,18 @@ export default function LandingPage() {
             <div className="v3-shift-frame v3-lift">
               <picture>
                 <source
+                  media="(max-width: 768px)"
+                  type="image/avif"
+                  srcSet="/images/v3/tony-shift-phone-800.avif 800w, /images/v3/tony-shift-phone-1200.avif 1200w"
+                  sizes="92vw"
+                />
+                <source
+                  media="(max-width: 768px)"
+                  type="image/webp"
+                  srcSet="/images/v3/tony-shift-phone-800.webp 800w, /images/v3/tony-shift-phone-1200.webp 1200w"
+                  sizes="92vw"
+                />
+                <source
                   type="image/avif"
                   srcSet="/images/v3/tony-shift-800.avif 800w, /images/v3/tony-shift-1200.avif 1200w, /images/v3/tony-shift-1800.avif 1800w"
                   sizes="(max-width: 768px) 92vw, 1080px"
