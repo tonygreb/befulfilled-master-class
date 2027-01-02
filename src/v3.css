@@ -548,10 +548,7 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   .v3-stat strong { font-size: 36px; margin-bottom: 6px; }
   .v3-stat span { font-size: 15px; }
   .v3-shift .v3-sec-title { margin-bottom: 26px; }
-  .v3-shift-frame { border-radius: 20px; aspect-ratio: 369 / 226; }
-  .v3-shift-frame picture,
-  .v3-shift-frame img { width: 100%; height: 100%; }
-  .v3-shift-frame img { object-fit: cover; object-position: center; }
+  .v3-shift-frame { border-radius: 20px; }
   .v3-shift-label { top: 10px; font-size: 10px; padding: 6px 9px; letter-spacing: 0.08em; border-radius: 7px; }
   .v3-shift-before { left: 10px; }
   .v3-shift-after { right: 10px; }

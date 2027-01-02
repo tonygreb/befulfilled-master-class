@@ -153,33 +153,15 @@ export default function LandingPage() {
           </Reveal>
           <Reveal>
             <div className="v3-shift-frame v3-lift">
-              <picture>
-                <source
-                  media="(max-width: 768px)"
-                  type="image/avif"
-                  srcSet="/images/v3/tony-shift-phone-800.avif 800w, /images/v3/tony-shift-phone-1200.avif 1200w"
-                  sizes="92vw"
-                />
-                <source
-                  media="(max-width: 768px)"
-                  type="image/webp"
-                  srcSet="/images/v3/tony-shift-phone-800.webp 800w, /images/v3/tony-shift-phone-1200.webp 1200w"
-                  sizes="92vw"
-                />
-                <source
-                  type="image/avif"
-                  srcSet="/images/v3/tony-shift-800.avif 800w, /images/v3/tony-shift-1200.avif 1200w, /images/v3/tony-shift-1800.avif 1800w"
-                  sizes="(max-width: 768px) 92vw, 1080px"
-                />
-                <img
-                  src="/images/v3/tony-shift-1200.webp"
-                  srcSet="/images/v3/tony-shift-800.webp 800w, /images/v3/tony-shift-1200.webp 1200w, /images/v3/tony-shift-1800.webp 1800w"
-                  sizes="(max-width: 768px) 92vw, 1080px"
-                  alt="Tony Grebmeier in two real lesson frames from the BeFulfilled Master Class"
-                  width={1800}
-                  height={900}
-                />
-              </picture>
+              <img
+                src="/images/v3/before-after-1200.webp"
+                srcSet="/images/v3/before-after-800.webp 800w, /images/v3/before-after-1200.webp 1200w, /images/v3/before-after-1600.webp 1600w, /images/v3/before-after-2000.webp 2000w"
+                sizes="(max-width: 768px) calc(100vw - 36px), (max-width: 1176px) calc(100vw - 96px), 1080px"
+                alt="Left: a commuter on autopilot in winter traffic. Right: a woman writing in her journal on a warm winter evening."
+                width={2000}
+                height={1089}
+                loading="lazy"
+              />
               <span className="v3-shift-label v3-shift-before">Before: Autopilot</span>
               <span className="v3-shift-label v3-shift-after">After: Present</span>
             </div>
