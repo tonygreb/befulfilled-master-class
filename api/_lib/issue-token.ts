@@ -22,10 +22,13 @@ export async function issueConfirmToken(
       confirm_token_expires_at: expiresAt,
       metadata,
     })
-    .eq("id", enrollmentId);
+    .eq("id", enrollmentId)
+    .select("id")
+    .maybeSingle();
 
   if (error) {
     return { token: null, error: error.message };
   }
+  // An empty 201/204 is success. The row is saved even when the backend returns no body.
   return { token, error: null };
 }

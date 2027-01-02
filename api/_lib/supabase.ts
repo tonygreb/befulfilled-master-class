@@ -56,12 +56,16 @@ function createEdgeProxyFetch(backendUrl: string, backendSecret: string): typeof
       }
     });
 
+    if (method === "POST" || method === "PATCH" || method === "PUT" || method === "DELETE") {
+      preferRepresentation(forwardedHeaders);
+    }
+
     let body: string | undefined;
     if (init?.body !== undefined && init?.body !== null) {
       body = typeof init.body === "string" ? init.body : String(init.body);
     }
 
-    return fetch(backendUrl, {
+    const response = await fetch(backendUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -76,7 +80,47 @@ function createEdgeProxyFetch(backendUrl: string, backendSecret: string): typeof
         headers: forwardedHeaders,
       }),
     });
+
+    return relayBackendResponse(response);
   };
+}
+
+function preferRepresentation(headers: Record<string, string>) {
+  const existingKey = Object.keys(headers).find((key) => key.toLowerCase() === "prefer");
+  const current = existingKey ? headers[existingKey] : "";
+  const parts = current
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => part && !/^return=/i.test(part));
+  parts.push("return=representation");
+  if (existingKey && existingKey !== "Prefer") delete headers[existingKey];
+  headers.Prefer = parts.join(", ");
+}
+
+async function relayBackendResponse(response: Response): Promise<Response> {
+  if (response.status === 204 || response.status === 205 || response.status === 304) {
+    return new Response(null, {
+      status: response.status,
+      statusText: response.statusText,
+    });
+  }
+
+  const text = await response.text();
+  if ((response.status === 201 || response.status === 200) && text.trim() === "") {
+    return new Response(null, {
+      status: response.status,
+      statusText: response.statusText,
+    });
+  }
+
+  const headers = new Headers();
+  const contentType = response.headers.get("content-type");
+  if (contentType) headers.set("content-type", contentType);
+  return new Response(text, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 export function getSupabase(): SupabaseClient {
