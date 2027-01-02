@@ -408,7 +408,7 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   box-sizing: border-box;
   background: var(--v3-navy);
   color: #9fb0d6;
-  padding: 28px 48px 22px;
+  padding: 18px 48px;
 }
 .v3-footer-row {
   display: flex;
@@ -418,7 +418,7 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   font-size: 14px;
   font-weight: 600;
 }
-.v3-footer-brand { display: flex; align-items: center; gap: 18px; }
+.v3-footer-brand { display: flex; align-items: center; }
 .v3-footer-plate {
   background: #fff;
   border-radius: 8px;
@@ -428,45 +428,18 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
 }
 .v3-footer-plate img,
 .v3-footer .v3-logo { display: block; height: 26px; width: auto; }
-.v3-footer-sub {
-  font-family: "Poppins", sans-serif;
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  padding-left: 16px;
-  border-left: 2px solid rgba(255,255,255,0.35);
-  white-space: nowrap;
-}
-.v3-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.v3-footer-links a,
-.v3-footer-access {
+.v3-footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.v3-footer-links a {
   color: #c5d4f2;
   text-decoration: none;
   white-space: nowrap;
 }
-.v3-footer-links a:hover,
-.v3-footer-access:hover { color: #fff; }
-.v3-footer-access {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.v3-footer-note {
-  max-width: 720px;
-  margin: 12px auto 0;
-  font-size: 11px;
-  line-height: 1.35;
-  text-align: center;
+.v3-footer-links a:hover { color: #fff; }
+.v3-footer-copy {
+  margin: 0;
   color: #9fb0d6;
+  white-space: nowrap;
 }
-.v3-footer-note p { margin: 0 0 4px; }
-.v3-footer-note p:last-child { margin-bottom: 0; }
 
 .v3-press, .v3-nav-cta, .v3-cta, .v3-signup-submit, .bfmc-week-card, .v3-faq button {
   transition: transform 180ms var(--v3-spring), box-shadow 180ms var(--v3-spring);
@@ -541,13 +514,7 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   .v3-faq { padding-top: 44px; padding-bottom: 44px; }
   .v3-faq h2 { font-size: 28px; }
   .v3-faq-q { font-size: 14px; }
-  .v3-footer-links {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: center;
-    gap: 8px 16px;
-  }
-  .v3-footer-access { font-size: 13px; }
+  .v3-footer-links { gap: 10px 16px; }
   .v3-tools-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
   .v3-spread { padding: 18px; border-radius: 20px; }
   .v3-tools h2 { font-size: 32px; }
@@ -556,10 +523,9 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   .v3-final { padding: 60px 18px; }
   .v3-final h2 { font-size: 36px; }
   .v3-final > .v3-wrap > p { font-size: 16px; margin-bottom: 24px; }
-  .v3-footer { padding: 28px 18px; }
-  .v3-footer-row { flex-direction: column; text-align: center; }
-  .v3-footer-brand { flex-direction: column; gap: 10px; }
-  .v3-footer-sub { border-left: none; padding-left: 0; }
+  .v3-footer { padding: 20px 18px; }
+  .v3-footer-row { flex-direction: column; text-align: center; gap: 14px; }
+  .v3-footer-copy { white-space: normal; }
 }
 
 @media (max-width: 380px) {
