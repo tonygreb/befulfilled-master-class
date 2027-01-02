@@ -10,29 +10,29 @@ export default function FaqAccordion({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="v3-faq-list">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div key={item.question} className="py-4">
+          <div key={item.question} className="v3-faq-item">
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 text-left"
+              className="v3-press flex w-full items-center justify-between gap-3 text-left"
             >
-              <span className="font-serif text-xl text-ink sm:text-2xl">
+              <span className="v3-faq-q font-heading text-ink">
                 {item.question}
               </span>
-              <span className="text-xl text-bf-blue" aria-hidden="true">
+              <span className="text-lg text-bf-blue" aria-hidden="true">
                 {isOpen ? "−" : "+"}
               </span>
             </button>
-            {isOpen && (
-              <p className="mt-3 pr-8 text-sm leading-6 text-muted">
-                {item.answer}
-              </p>
-            )}
+            <div className={`v3-faq-panel ${isOpen ? "is-open" : ""}`}>
+              <div>
+                <p className="v3-faq-a">{item.answer}</p>
+              </div>
+            </div>
           </div>
         );
       })}

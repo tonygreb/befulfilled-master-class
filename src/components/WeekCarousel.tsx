@@ -10,6 +10,8 @@ type WeekCarouselProps = {
   onSelect: (week: WeekLesson) => void;
   onLockedSelect?: () => void;
   label?: string;
+  /** Homepage cards use type and pillar marks instead of lesson photos. */
+  illustrated?: boolean;
 };
 
 export default function WeekCarousel({
@@ -19,6 +21,7 @@ export default function WeekCarousel({
   onSelect,
   onLockedSelect,
   label = "12 weekly video lessons",
+  illustrated = false,
 }: WeekCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [firstVisible, setFirstVisible] = useState(1);
@@ -69,13 +72,34 @@ export default function WeekCarousel({
     }
   }, [activeWeek]);
 
+  function springScroll(track: HTMLElement, target: number) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      track.scrollLeft = target;
+      return;
+    }
+    const start = track.scrollLeft;
+    const distance = target - start;
+    const started = performance.now();
+    const duration = 520;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / duration);
+      const spring = 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 0.42);
+      track.scrollLeft = start + distance * (t === 1 ? 1 : Math.min(1.03, Math.max(0, spring)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   function scrollByPage(direction: 1 | -1) {
     const track = trackRef.current;
     if (!track) return;
     const slide = track.children[0] as HTMLElement | undefined;
     const step = slide ? slide.offsetWidth + 16 : track.clientWidth * 0.8;
     const perView = Math.max(1, Math.floor(track.clientWidth / step));
-    track.scrollBy({ left: direction * step * perView, behavior: "smooth" });
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const target = Math.min(maxScroll, Math.max(0, track.scrollLeft + direction * step * perView));
+    springScroll(track, target);
   }
 
   return (
@@ -101,32 +125,39 @@ export default function WeekCarousel({
                     : "Play Week " + lesson.week + ": " + lesson.title + (done ? " (completed)" : "")
                 }
                 className={
-                  "group block w-full overflow-hidden rounded-2xl border bg-white text-left shadow-[0_10px_28px_-20px_rgba(20,32,51,0.28)] transition " +
-                  (active
-                    ? "border-bf-blue shadow-lg shadow-bf-blue/15"
-                    : "border-line hover:border-line-hover")
+                  "bfmc-week-card v3-press group block w-full overflow-hidden rounded-2xl bg-white text-left transition " +
+                  (active ? "ring-2 ring-bf-blue" : "")
                 }
               >
-                <div className="relative aspect-video overflow-hidden bg-cool">
-                  <img
-                    src={lesson.image}
-                    alt=""
-                    width={960}
-                    height={540}
-                    loading="lazy"
-                    draggable={false}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    {locked ? (
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/70 bg-white/90 text-ink shadow-sm backdrop-blur-sm transition group-hover:border-bf-blue">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
-                          <rect x="5" y="11" width="14" height="9" rx="2" />
-                          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                        </svg>
-                      </span>
-                    ) : (
+                <div className={`relative aspect-video overflow-hidden ${illustrated ? "bfmc-illust-slide" : "bg-cool"}`}>
+                  {illustrated ? (
+                    <div className="bfmc-illust-face">
+                      <span>Week {lesson.week}</span>
+                      <strong>{lesson.pillar}</strong>
+                    </div>
+                  ) : (
+                    <>
+                      <img
+                        src={lesson.image}
+                        alt=""
+                        width={960}
+                        height={540}
+                        loading="lazy"
+                        draggable={false}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
+                    </>
+                  )}
+                  {locked ? (
+                    <span className="v3-lock-chip" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-3.5 w-3.5">
+                        <rect x="5" y="11" width="14" height="9" rx="2" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                      </svg>
+                    </span>
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
                       <span
                         className={
                           "flex h-11 w-11 items-center justify-center rounded-full border text-white backdrop-blur-sm transition duration-300 group-hover:scale-110 " +
@@ -139,8 +170,8 @@ export default function WeekCarousel({
                           <path d="M8 5.14v14l11-7-11-7z" />
                         </svg>
                       </span>
-                    )}
-                  </div>
+                    </div>
+                  )}
                   {done && (
                     <span className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-bf-blue text-xs text-white" aria-hidden="true">
                       ✓
@@ -150,13 +181,13 @@ export default function WeekCarousel({
                     {lesson.duration}
                   </span>
                 </div>
-                <div className="px-4 py-3.5">
+                <div className="px-1 py-3.5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-bf-blue">
                     Week{"\u00A0"}{lesson.week} <span className="text-line">·</span>{" "}
                     <span className="text-muted">{lesson.pillarName}</span>
                     {active && <span className="ml-2 text-ink">Now playing</span>}
                   </p>
-                  <h3 className="mt-1 truncate font-serif text-xl leading-snug text-ink">
+                  <h3 className={`mt-1 font-heading text-base leading-snug text-ink sm:text-lg ${illustrated ? "" : "truncate"}`}>
                     {lesson.title}
                   </h3>
                 </div>
@@ -176,7 +207,7 @@ export default function WeekCarousel({
             onClick={() => scrollByPage(-1)}
             disabled={!canPrev}
             aria-label="Previous lessons"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
+            className="v3-press flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
               <path d="M15 6l-6 6 6 6" />
@@ -187,7 +218,7 @@ export default function WeekCarousel({
             onClick={() => scrollByPage(1)}
             disabled={!canNext}
             aria-label="Next lessons"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
+            className="v3-press flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
               <path d="M9 6l6 6-6 6" />

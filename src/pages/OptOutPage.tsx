@@ -29,7 +29,7 @@ export default function OptOutPage() {
       </p>
 
       {done ? (
-        <div role="status" className="rounded-2xl border border-bf-blue/35 bg-bf-blue/10 p-5 text-ink">
+        <div role="status" className="bg-sage p-5 text-ink">
           <p className="font-semibold">You have been unsubscribed.</p>
           <p className="mt-1 text-sm text-muted">
             Your email address has been added to our unsubscribe list and will not receive further messages from the BeFulfilled Master Class.

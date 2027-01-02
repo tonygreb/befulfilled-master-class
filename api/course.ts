@@ -2,6 +2,7 @@ import { safeTimeZone } from "../shared/course.js";
 import { getConfirmedEnrollment } from "./_lib/auth.js";
 import { hasCourseAuthEnv } from "./_lib/env.js";
 import { json, methodNotAllowed } from "./_lib/http.js";
+import { journalBonusCodeFromEnrollment, journalDiscountUrl } from "./_lib/journal-bonus.js";
 import { completedWeeksFromEnrollment } from "./_lib/supabase.js";
 
 export async function GET(request: Request): Promise<Response> {
@@ -21,12 +22,19 @@ export async function GET(request: Request): Promise<Response> {
   }
 
   const enrollment = access.enrollment;
+  const journalBonusCode = journalBonusCodeFromEnrollment(enrollment);
   return json({
     firstName: enrollment.first_name,
     enrolledAt: enrollment.enrolled_at,
     completedWeeks: completedWeeksFromEnrollment(enrollment),
     completedAt: enrollment.completed_at,
     timezone: safeTimeZone(enrollment.timezone),
+    ...(journalBonusCode
+      ? {
+          journalBonusCode,
+          journalDiscountUrl: journalDiscountUrl(journalBonusCode),
+        }
+      : {}),
   });
 }
 

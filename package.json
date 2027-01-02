@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "BeFulfilled Master Class \u2014 12-week G.R.O.W.T.H. course for befulfilledmasterclass.com",
+  "description": "BeFulfilled Master Class, 12-week G.R.O.W.T.H. course for befulfilledmasterclass.com",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

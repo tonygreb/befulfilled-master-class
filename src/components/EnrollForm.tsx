@@ -1,36 +1,69 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { enroll } from "../lib/api";
 import { detectBrowserTimeZone } from "../lib/timezones";
 import { readUtmParams } from "../lib/utm";
-import TimeZoneSelect from "./TimeZoneSelect";
+import { saveWelcomeState } from "../lib/welcome";
 
-export default function EnrollForm() {
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function signupError(firstName: string, email: string): { message: string; field: "firstName" | "email" } | null {
+  const name = firstName.trim();
+  const address = email.trim();
+  if (!name && !address) {
+    return { message: "Please enter your first name and email address.", field: "firstName" };
+  }
+  if (!name) {
+    return { message: "Please enter your first name.", field: "firstName" };
+  }
+  if (!address) {
+    return { message: "Please enter your email address.", field: "email" };
+  }
+  if (address.length > 254 || !EMAIL_PATTERN.test(address)) {
+    return { message: "Please enter a valid email address.", field: "email" };
+  }
+  return null;
+}
+
+export default function EnrollForm({ submitLabel = "Join the Master Class Free" }: { submitLabel?: string }) {
+  const navigate = useNavigate();
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
-  const [timezone, setTimezone] = useState(detectBrowserTimeZone);
+  const [timezone] = useState(detectBrowserTimeZone);
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [invalidField, setInvalidField] = useState<"firstName" | "email" | null>(null);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
+    const problem = signupError(firstName, email);
+    if (problem) {
+      setError(problem.message);
+      setInvalidField(problem.field);
+      const fieldId = problem.field === "firstName" ? "enroll-first-name" : "enroll-email";
+      document.getElementById(fieldId)?.focus({ preventScroll: true });
+      return;
+    }
+
     setError(null);
+    setInvalidField(null);
     setSubmitting(true);
     try {
       const utm = readUtmParams();
       const result = await enroll({
-        firstName: firstName.trim() || undefined,
+        firstName: firstName.trim(),
         email: email.trim(),
         timezone,
         website,
         ...utm,
       });
-      setSuccessMessage(
-        result.message ||
-          "Check your inbox and click the confirmation link to open all twelve weeks right away.",
-      );
+      saveWelcomeState({
+        firstName: firstName.trim(),
+        journalBonusCode: result.journalBonusCode,
+        journalDiscountUrl: result.journalDiscountUrl,
+      });
+      navigate("/welcome");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not complete your sign-up.");
     } finally {
@@ -38,53 +71,34 @@ export default function EnrollForm() {
     }
   }
 
-  if (successMessage) {
-    return (
-      <div
-        role="status"
-        className="rounded-2xl border border-line bg-sage p-6 text-left"
-      >
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bf-blue">
-          Check Your Inbox
-        </p>
-        <h3 className="mt-2 font-serif text-2xl text-ink">
-          One click to open all 12 weeks
-        </h3>
-        <p className="mt-2 text-sm text-muted">{successMessage}</p>
-        <p className="mt-3 text-xs text-muted">
-          Look for an email from Tony Grebmeier (masterclass@tonygrebmeier.com). If you do not see it within a minute, check your spam or promotions folder.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={onSubmit} className="space-y-4 text-left" noValidate>
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="text-left" noValidate>
+      <div className="v3-signup-row">
         <div>
-          <label
-            htmlFor="enroll-first-name"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted"
-          >
+          <label htmlFor="enroll-first-name" className="sr-only">
             First Name
           </label>
           <input
             id="enroll-first-name"
             name="firstName"
             type="text"
+            required
             autoComplete="given-name"
             maxLength={80}
             value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            placeholder="Your first name"
+            onChange={(e) => {
+              setFirstName(e.target.value);
+              if (error) setError(null);
+              if (invalidField) setInvalidField(null);
+            }}
+            placeholder="First name"
+            aria-invalid={invalidField === "firstName" || undefined}
+            aria-describedby={error ? "enroll-error" : undefined}
             className="bfmc-field"
           />
         </div>
         <div>
-          <label
-            htmlFor="enroll-email"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted"
-          >
+          <label htmlFor="enroll-email" className="sr-only">
             Email Address
           </label>
           <input
@@ -95,14 +109,25 @@ export default function EnrollForm() {
             autoComplete="email"
             maxLength={254}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (error) setError(null);
+              if (invalidField) setInvalidField(null);
+            }}
             placeholder="you@example.com"
+            aria-invalid={invalidField === "email" || undefined}
+            aria-describedby={error ? "enroll-error" : undefined}
             className="bfmc-field"
           />
         </div>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="v3-signup-submit v3-press disabled:opacity-60"
+        >
+          {submitting ? "Sending..." : submitLabel}
+        </button>
       </div>
-
-      <TimeZoneSelect id="enroll-timezone" value={timezone} onChange={setTimezone} />
 
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="enroll-website">Website</label>
@@ -118,29 +143,21 @@ export default function EnrollForm() {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
+        <p id="enroll-error" role="alert" className="v3-signup-error">
           {error}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex h-12 w-full items-center justify-center rounded-full bg-bf-blue px-7 text-sm font-semibold tracking-[0.04em] text-white shadow-lg shadow-bf-blue/20 transition hover:bg-bf-blue-hover disabled:opacity-60"
-      >
-        {submitting ? "Sending Confirmation Link..." : "Start Class Free"}
-      </button>
-
-      <p className="text-xs leading-5 text-muted">
+      <p className="v3-signup-consent">
         By enrolling, you confirm you are 13 or older and agree to our{" "}
-        <Link to="/privacy" className="underline decoration-bf-blue/60 underline-offset-2 hover:text-ink">
+        <Link to="/privacy" className="underline underline-offset-2">
           Privacy Policy
         </Link>{" "}
         and{" "}
-        <Link to="/terms" className="underline decoration-bf-blue/60 underline-offset-2 hover:text-ink">
+        <Link to="/terms" className="underline underline-offset-2">
           Terms
         </Link>
-        . Confirm your inbox with one click to open all twelve weeks right away. Weekly check-in emails arrive at 7:00 AM in your local time zone, and you can unsubscribe anytime.
+        . Confirm your inbox to open all twelve weeks. Weekly check-in emails arrive at 7:00 AM in your local time zone. Unsubscribe anytime.
       </p>
     </form>
   );

@@ -9,7 +9,7 @@ export default function FaqPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue">
           Frequently Asked Questions
         </p>
-        <h1 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
+        <h1 className="mt-2 font-heading text-3xl text-ink sm:text-4xl">
           Everything you need to know about the BeFulfilled Master Class
         </h1>
         <div className="mt-10">

@@ -6,6 +6,7 @@ import {
   type EmailTemplateOverride,
 } from "../../emails/templates.js";
 import { getFromEmail, getSiteUrl } from "./env.js";
+import { journalBonusCodeFromEnrollment, journalDiscountUrl } from "./journal-bonus.js";
 import { getSupabase, type EnrollmentRow } from "./supabase.js";
 
 function getResend(): Resend | null {
@@ -71,6 +72,7 @@ export async function sendTemplateEmail(input: {
   const oneClickApiUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(enrollment.access_token)}`;
 
   const override = await getTemplateOverride(key);
+  const journalBonusCode = key === "welcome" ? journalBonusCodeFromEnrollment(enrollment) : null;
   const rendered = renderEmailFromTemplate({
     key,
     firstName: enrollment.first_name,
@@ -78,6 +80,8 @@ export async function sendTemplateEmail(input: {
     ctaLabel,
     unsubscribeUrl,
     override,
+    journalBonusCode,
+    journalDiscountUrl: journalBonusCode ? journalDiscountUrl(journalBonusCode) : null,
   });
 
   const { data, error } = await resend.emails.send({
@@ -131,8 +135,8 @@ export async function sendAdminLoginEmail(input: {
       title: "Your one-time BeFulfilled Master Class Admin login link",
       headerLabel: "BeFulfilled Master Class Admin",
       bodyHtml: [
-        `<p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#1F2937;">Click the button below to sign in to your admin dashboard. This link expires in 15 minutes and can only be used once.</p>`,
-        `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0 8px;"><tr><td bgcolor="#376CBE" style="background:#376CBE;border-radius:6px;"><a href="${input.loginUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:10px 20px;border-radius:6px;white-space:nowrap;">Admin Sign In</a></td></tr></table>`,
+        `<p style="margin:0 0 16px;font-size:16px;line-height:1.7;color:#1B2433;">Click the button below to sign in to your admin dashboard. This link expires in 15 minutes and can only be used once.</p>`,
+        `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px auto 8px;"><tr><td bgcolor="#376CBE" style="background:#376CBE;border-radius:8px;"><a href="${input.loginUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:12px 22px;border-radius:8px;white-space:nowrap;letter-spacing:0.04em;text-transform:uppercase;">Admin Sign In</a></td></tr></table>`,
       ].join("\n"),
     }),
   });

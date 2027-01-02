@@ -4,6 +4,8 @@ export type CourseSession = {
   completedWeeks: number[];
   completedAt: string | null;
   timezone: string;
+  journalBonusCode?: string;
+  journalDiscountUrl?: string;
 };
 
 export async function enroll(payload: {
@@ -14,17 +16,34 @@ export async function enroll(payload: {
   utm_source?: string;
   utm_medium?: string;
   utm_campaign?: string;
-}): Promise<{ ok: boolean; message?: string; error?: string }> {
+}): Promise<{
+  ok: boolean;
+  message?: string;
+  error?: string;
+  journalBonusCode?: string;
+  journalDiscountUrl?: string;
+}> {
   const response = await fetch("/api/enroll", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  const data = (await response.json()) as { ok?: boolean; message?: string; error?: string };
+  const data = (await response.json()) as {
+    ok?: boolean;
+    message?: string;
+    error?: string;
+    journalBonusCode?: string;
+    journalDiscountUrl?: string;
+  };
   if (!response.ok) {
     throw new Error(data.error || "Could not start your enrollment.");
   }
-  return { ok: true, message: data.message };
+  return {
+    ok: true,
+    message: data.message,
+    journalBonusCode: data.journalBonusCode,
+    journalDiscountUrl: data.journalDiscountUrl,
+  };
 }
 
 export async function requestSignIn(email: string, website = ""): Promise<string> {
@@ -57,6 +76,8 @@ export async function fetchCourseSession(): Promise<{
       completedWeeks: Array.isArray(data.completedWeeks) ? data.completedWeeks : [],
       completedAt: data.completedAt ?? null,
       timezone: data.timezone || "America/Denver",
+      journalBonusCode: data.journalBonusCode,
+      journalDiscountUrl: data.journalDiscountUrl,
     },
     needsAuth: false,
   };

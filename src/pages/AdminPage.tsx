@@ -206,11 +206,11 @@ export default function AdminPage() {
   if (!authed) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-cool px-5 py-12">
-        <div className="w-full max-w-md rounded-3xl border border-line bg-white p-8 shadow-[0_18px_40px_-24px_rgba(20,32,51,0.28)]">
+        <div className="w-full max-w-md bg-white p-2">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bf-blue">
             BeFulfilled Master Class
           </p>
-          <h1 className="mt-2 font-serif text-3xl text-ink">Admin Sign In</h1>
+          <h1 className="mt-2 font-heading text-3xl text-ink">Admin Sign In</h1>
           <p className="mt-2 text-sm text-muted">
             One-time login links are sent exclusively to {adminEmail}.
           </p>
@@ -271,13 +271,13 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-white text-ink">
-      <header className="border-b border-line bg-white">
+      <header className="bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-bf-blue">
               BeFulfilled Master Class
             </p>
-            <h1 className="font-serif text-2xl text-ink">Admin Dashboard</h1>
+            <h1 className="font-heading text-2xl text-ink">Admin Dashboard</h1>
           </div>
           <div className="flex items-center gap-3">
             <button
@@ -318,7 +318,7 @@ export default function AdminPage() {
             ].map(([label, val]) => (
               <div key={String(label)} className="rounded-2xl border border-line bg-cool p-4">
                 <p className="text-[11px] uppercase tracking-[0.14em] text-bf-blue">{label}</p>
-                <p className="mt-1 font-serif text-3xl text-ink">{val}</p>
+                <p className="mt-1 font-heading text-3xl text-ink">{val}</p>
               </div>
             ))}
           </div>
@@ -478,7 +478,7 @@ export default function AdminPage() {
         {tab === "suppression" && (
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-line bg-white p-5">
-              <h2 className="font-serif text-2xl text-ink">Unsubscribed</h2>
+              <h2 className="font-heading text-2xl text-ink">Unsubscribed</h2>
               <div className="mt-4 space-y-2 text-sm">
                 {(overview?.unsubscribed ?? []).map((u) => (
                   <div key={u.email} className="flex items-center justify-between gap-2 rounded-xl bg-cool px-3.5 py-2">
@@ -498,7 +498,7 @@ export default function AdminPage() {
               </div>
             </div>
             <div className="rounded-2xl border border-line bg-white p-5">
-              <h2 className="font-serif text-2xl text-ink">Suppressed (Bounces &amp; Complaints)</h2>
+              <h2 className="font-heading text-2xl text-ink">Suppressed (Bounces &amp; Complaints)</h2>
               <div className="mt-4 space-y-2 text-sm">
                 {(overview?.suppressed ?? []).map((s) => (
                   <div key={s.email} className="flex items-center justify-between gap-2 rounded-xl bg-cool px-3.5 py-2">
@@ -537,7 +537,7 @@ function TemplateEditorCard({
     <div className="rounded-2xl border border-line bg-white p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="font-serif text-2xl text-ink">{template.label}</h3>
+          <h3 className="font-heading text-2xl text-ink">{template.label}</h3>
           <p className="text-xs text-muted">{template.description}</p>
         </div>
         <span className="text-xs text-bf-blue">
