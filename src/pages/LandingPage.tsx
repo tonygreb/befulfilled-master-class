@@ -149,7 +149,10 @@ export default function LandingPage() {
         <div className="v3-wrap">
           <Reveal>
             <div className="v3-sec-eyebrow">THE SHIFT</div>
-            <h2 className="v3-sec-title">FROM AUTOPILOT TO FULFILLED.</h2>
+            <h2 className="v3-sec-title">
+              <span className="v3-shift-title-line">FROM AUTOPILOT</span>{" "}
+              <span className="v3-shift-title-line">TO FULFILLED.</span>
+            </h2>
           </Reveal>
           <Reveal>
             <div className="v3-shift-frame v3-lift">
