@@ -261,6 +261,7 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   overflow: hidden;
   box-shadow: 0 30px 70px rgba(9, 15, 34, 0.22);
 }
+.v3-shift-frame picture { display: block; }
 .v3-shift-frame img { width: 100%; height: auto; display: block; }
 .v3-shift-frame::after {
   content: "";
@@ -549,7 +550,7 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   .v3-stat span { font-size: 15px; }
   .v3-shift .v3-sec-title { margin-bottom: 26px; }
   .v3-shift-frame { border-radius: 20px; }
-  .v3-shift-label { top: 10px; font-size: 10px; padding: 6px 9px; letter-spacing: 0.08em; border-radius: 7px; }
+  .v3-shift-label { top: auto; bottom: 10px; font-size: 10px; padding: 6px 9px; letter-spacing: 0.08em; border-radius: 7px; }
   .v3-shift-before { left: 10px; }
   .v3-shift-after { right: 10px; }
   .v3-signup { max-width: 640px; }
@@ -585,6 +586,12 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   .v3-brand-sub { font-size: 9px; }
   .v3-nav-cta { padding: 8px 10px; }
   .v3-shift-label { font-size: 9px; padding: 5px 7px; }
+}
+
+@media (min-width: 769px) and (max-width: 1175px) {
+  .v3-shift-label { top: auto; bottom: 16px; font-size: 12px; padding: 8px 12px; letter-spacing: 0.08em; }
+  .v3-shift-before { left: 16px; }
+  .v3-shift-after { right: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

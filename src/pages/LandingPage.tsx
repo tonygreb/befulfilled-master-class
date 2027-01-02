@@ -153,15 +153,25 @@ export default function LandingPage() {
           </Reveal>
           <Reveal>
             <div className="v3-shift-frame v3-lift">
-              <img
-                src="/images/v3/before-after-1200.webp"
-                srcSet="/images/v3/before-after-800.webp 800w, /images/v3/before-after-1200.webp 1200w, /images/v3/before-after-1600.webp 1600w, /images/v3/before-after-2000.webp 2000w"
-                sizes="(max-width: 768px) calc(100vw - 36px), (max-width: 1176px) calc(100vw - 96px), 1080px"
-                alt="Left: a commuter on autopilot in winter traffic. Right: a woman writing in her journal on a warm winter evening."
-                width={2000}
-                height={1089}
-                loading="lazy"
-              />
+              <picture>
+                <source
+                  media="(max-width: 768px)"
+                  type="image/webp"
+                  srcSet="/images/v3/tony-desk-sheep-phone-400.webp 400w, /images/v3/tony-desk-sheep-phone-800.webp 800w, /images/v3/tony-desk-sheep-phone-1200.webp 1200w"
+                  sizes="calc(100vw - 36px)"
+                  width={1200}
+                  height={735}
+                />
+                <img
+                  src="/images/v3/tony-desk-sheep-desktop-1200.webp"
+                  srcSet="/images/v3/tony-desk-sheep-desktop-800.webp 800w, /images/v3/tony-desk-sheep-desktop-1200.webp 1200w, /images/v3/tony-desk-sheep-desktop-1600.webp 1600w, /images/v3/tony-desk-sheep-desktop-1800.webp 1800w"
+                  sizes="(max-width: 1176px) calc(100vw - 96px), 1080px"
+                  alt="Left: Tony Grebmeier writing at his desk. Right: Tony and Amber smiling and holding sheep in a barn."
+                  width={1800}
+                  height={900}
+                  loading="lazy"
+                />
+              </picture>
               <span className="v3-shift-label v3-shift-before">Before: Autopilot</span>
               <span className="v3-shift-label v3-shift-after">After: Present</span>
             </div>
