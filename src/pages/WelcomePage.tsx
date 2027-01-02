@@ -4,6 +4,7 @@ import Layout from "../components/Layout";
 import {
   JOURNAL_PRODUCT_URL,
   isProductionHost,
+  journalCartUrl,
   readWelcomeState,
 } from "../lib/welcome";
 
@@ -44,7 +45,11 @@ export default function WelcomePage() {
 
   const code = previewAllowed ? null : saved?.journalBonusCode?.trim() || null;
   const discountUrl = previewAllowed ? null : saved?.journalDiscountUrl?.trim() || null;
-  const claimHref = code && discountUrl ? discountUrl : JOURNAL_PRODUCT_URL;
+  const claimHref = code
+    ? discountUrl?.includes("/cart/")
+      ? discountUrl
+      : journalCartUrl(code)
+    : JOURNAL_PRODUCT_URL;
 
   return (
     <Layout>

@@ -1,11 +1,16 @@
 export const WELCOME_STORAGE_KEY = "bfmc-welcome";
-export const JOURNAL_PRODUCT_URL = "https://www.befulfilledjournal.com";
+export const JOURNAL_PRODUCT_URL = "https://www.befulfilledjournal.com/products/be-fulfilled-journal";
+export const DEFAULT_JOURNAL_VARIANT_ID = "54979521970459";
 
 export type WelcomeState = {
   firstName?: string;
   journalBonusCode?: string;
   journalDiscountUrl?: string;
 };
+
+export function journalCartUrl(code: string, variantId = DEFAULT_JOURNAL_VARIANT_ID): string {
+  return `https://www.befulfilledjournal.com/cart/${variantId}:1?discount=${encodeURIComponent(code)}`;
+}
 
 export function saveWelcomeState(state: WelcomeState) {
   sessionStorage.setItem(WELCOME_STORAGE_KEY, JSON.stringify(state));
