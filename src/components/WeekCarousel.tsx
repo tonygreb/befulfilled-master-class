@@ -72,13 +72,34 @@ export default function WeekCarousel({
     }
   }, [activeWeek]);
 
+  function springScroll(track: HTMLElement, target: number) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      track.scrollLeft = target;
+      return;
+    }
+    const start = track.scrollLeft;
+    const distance = target - start;
+    const started = performance.now();
+    const duration = 520;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / duration);
+      const spring = 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 0.42);
+      track.scrollLeft = start + distance * (t === 1 ? 1 : Math.min(1.03, Math.max(0, spring)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   function scrollByPage(direction: 1 | -1) {
     const track = trackRef.current;
     if (!track) return;
     const slide = track.children[0] as HTMLElement | undefined;
     const step = slide ? slide.offsetWidth + 16 : track.clientWidth * 0.8;
     const perView = Math.max(1, Math.floor(track.clientWidth / step));
-    track.scrollBy({ left: direction * step * perView, behavior: "smooth" });
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const target = Math.min(maxScroll, Math.max(0, track.scrollLeft + direction * step * perView));
+    springScroll(track, target);
   }
 
   return (
@@ -104,7 +125,7 @@ export default function WeekCarousel({
                     : "Play Week " + lesson.week + ": " + lesson.title + (done ? " (completed)" : "")
                 }
                 className={
-                  "bfmc-week-card group block w-full overflow-hidden rounded-2xl bg-white text-left transition " +
+                  "bfmc-week-card v3-press group block w-full overflow-hidden rounded-2xl bg-white text-left transition " +
                   (active ? "ring-2 ring-bf-blue" : "")
                 }
               >
@@ -186,7 +207,7 @@ export default function WeekCarousel({
             onClick={() => scrollByPage(-1)}
             disabled={!canPrev}
             aria-label="Previous lessons"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
+            className="v3-press flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
               <path d="M15 6l-6 6 6 6" />
@@ -197,7 +218,7 @@ export default function WeekCarousel({
             onClick={() => scrollByPage(1)}
             disabled={!canNext}
             aria-label="Next lessons"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
+            className="v3-press flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition hover:border-bf-blue hover:text-bf-blue disabled:opacity-30"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
               <path d="M9 6l6 6-6 6" />

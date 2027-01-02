@@ -6,7 +6,7 @@ import { readUtmParams } from "../lib/utm";
 import { saveWelcomeState } from "../lib/welcome";
 import TimeZoneSelect from "./TimeZoneSelect";
 
-export default function EnrollForm() {
+export default function EnrollForm({ submitLabel = "Join the Master Class Free" }: { submitLabel?: string }) {
   const navigate = useNavigate();
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
@@ -109,9 +109,9 @@ export default function EnrollForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="bfmc-chunk bfmc-chunk-blue w-full disabled:opacity-60"
+        className="v3-signup-submit v3-press w-full disabled:opacity-60"
       >
-        {submitting ? "Sending Confirmation Link..." : "Join the Master Class Free"}
+        {submitting ? "Sending Confirmation Link..." : submitLabel}
       </button>
 
       <p className="text-xs leading-5 text-muted">

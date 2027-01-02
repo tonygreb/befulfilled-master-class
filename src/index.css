@@ -32,6 +32,22 @@
   src: url("/fonts/poppins-700.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/poppins-800.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/poppins-900.woff2") format("woff2");
+}
+
 @theme {
   --color-charcoal: #1b2433;
   --color-charcoal-2: #eef4fc;
