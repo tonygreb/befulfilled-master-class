@@ -5,6 +5,16 @@ const JOURNAL_STORE_URL = "https://www.befulfilledjournal.com";
 export const JOURNAL_PRODUCT_URL = `${JOURNAL_STORE_URL}/products/be-fulfilled-journal`;
 export const DEFAULT_JOURNAL_VARIANT_ID = "54979521970459";
 const CODE_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
+const TOKEN_REFRESH_SKEW_MS = 60_000;
+const DEFAULT_SHOPIFY_API_VERSION = "2026-01";
+
+type CachedShopifyToken = {
+  token: string;
+  expiresAt: number;
+  clientId: string;
+};
+
+let cachedShopifyToken: CachedShopifyToken | null = null;
 
 export function journalBonusEnabled(): boolean {
   return process.env.JOURNAL_BONUS_ENABLED?.trim().toLowerCase() === "true";
@@ -26,11 +36,30 @@ export function journalBonusCodeFromEnrollment(enrollment: EnrollmentRow): strin
   return typeof code === "string" && code.trim() ? code.trim() : null;
 }
 
+function shopifyDomain(): string {
+  return process.env.SHOPIFY_STORE_DOMAIN?.trim().replace(/^https?:\/\//, "") ?? "";
+}
+
+function shopifyApiVersion(): string {
+  return process.env.SHOPIFY_API_VERSION?.trim() || DEFAULT_SHOPIFY_API_VERSION;
+}
+
+function staticAdminToken(): string {
+  return process.env.SHOPIFY_ADMIN_ACCESS_TOKEN?.trim() ?? "";
+}
+
+function clientCredentials(): { clientId: string; clientSecret: string } | null {
+  const clientId = process.env.SHOPIFY_CLIENT_ID?.trim() ?? "";
+  const clientSecret = process.env.SHOPIFY_CLIENT_SECRET?.trim() ?? "";
+  if (!clientId || !clientSecret) return null;
+  return { clientId, clientSecret };
+}
+
 function shopifyReady(): boolean {
   return Boolean(
-    process.env.SHOPIFY_STORE_DOMAIN?.trim() &&
-      process.env.SHOPIFY_ADMIN_ACCESS_TOKEN?.trim() &&
-      process.env.SHOPIFY_JOURNAL_PRODUCT_ID?.trim(),
+    shopifyDomain() &&
+      process.env.SHOPIFY_JOURNAL_PRODUCT_ID?.trim() &&
+      (staticAdminToken() || clientCredentials()),
   );
 }
 
@@ -44,18 +73,113 @@ function makeCode(): string {
   return `BF50-${randomBytes(4).toString("hex").toUpperCase()}`;
 }
 
+function redactSecrets(value: string): string {
+  let out = value;
+  const secrets = [
+    process.env.SHOPIFY_CLIENT_SECRET?.trim(),
+    process.env.SHOPIFY_ADMIN_ACCESS_TOKEN?.trim(),
+    cachedShopifyToken?.token,
+  ];
+  for (const secret of secrets) {
+    if (secret) out = out.split(secret).join("[redacted]");
+  }
+  return out;
+}
+
 function logJournalBonusError(message: string, detail?: unknown) {
   if (detail === undefined) {
     console.error(`[journal-bonus] ${message}`);
     return;
   }
-  console.error(`[journal-bonus] ${message}`, detail);
+  const safeDetail = typeof detail === "string" ? redactSecrets(detail) : detail;
+  console.error(`[journal-bonus] ${message}`, safeDetail);
+}
+
+export function resetShopifyTokenCache() {
+  cachedShopifyToken = null;
+}
+
+async function fetchClientCredentialsToken(): Promise<string | null> {
+  const credentials = clientCredentials();
+  const domain = shopifyDomain();
+  if (!credentials || !domain) {
+    logJournalBonusError("Shopify client credentials are incomplete");
+    return null;
+  }
+
+  if (
+    cachedShopifyToken &&
+    cachedShopifyToken.clientId === credentials.clientId &&
+    Date.now() < cachedShopifyToken.expiresAt - TOKEN_REFRESH_SKEW_MS
+  ) {
+    return cachedShopifyToken.token;
+  }
+
+  try {
+    const response = await fetch(`https://${domain}/admin/oauth/access_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "client_credentials",
+        client_id: credentials.clientId,
+        client_secret: credentials.clientSecret,
+      }),
+    });
+
+    if (!response.ok) {
+      let errorCode = "";
+      try {
+        const payload = (await response.json()) as { error?: unknown; error_description?: unknown };
+        if (typeof payload.error === "string") errorCode = payload.error;
+        else if (typeof payload.error_description === "string") errorCode = payload.error_description;
+      } catch {
+        errorCode = "";
+      }
+      logJournalBonusError(
+        `Shopify token request failed with HTTP ${response.status}${errorCode ? `: ${redactSecrets(errorCode)}` : ""}`,
+      );
+      return null;
+    }
+
+    const payload = (await response.json()) as { access_token?: unknown; expires_in?: unknown };
+    const token = typeof payload.access_token === "string" ? payload.access_token.trim() : "";
+    const expiresIn = typeof payload.expires_in === "number" ? payload.expires_in : Number(payload.expires_in);
+    if (!token || !Number.isFinite(expiresIn) || expiresIn <= 0) {
+      logJournalBonusError("Shopify token response was missing an access token or expiry");
+      return null;
+    }
+
+    cachedShopifyToken = {
+      token,
+      expiresAt: Date.now() + expiresIn * 1000,
+      clientId: credentials.clientId,
+    };
+    return token;
+  } catch (error) {
+    logJournalBonusError(
+      "Shopify token request threw",
+      error instanceof Error ? redactSecrets(error.message) : "unknown error",
+    );
+    return null;
+  }
+}
+
+export async function getShopifyAccessToken(): Promise<string | null> {
+  const adminToken = staticAdminToken();
+  if (adminToken) return adminToken;
+  if (!clientCredentials()) return null;
+  return fetchClientCredentialsToken();
 }
 
 async function createShopifyJournalCode(code: string): Promise<boolean> {
-  const domain = process.env.SHOPIFY_STORE_DOMAIN!.trim().replace(/^https?:\/\//, "");
-  const token = process.env.SHOPIFY_ADMIN_ACCESS_TOKEN!.trim();
-  const version = process.env.SHOPIFY_API_VERSION?.trim() || "2024-10";
+  const domain = shopifyDomain();
+  const token = await getShopifyAccessToken();
+  if (!token) {
+    logJournalBonusError("Shopify access token was unavailable, so no journal gift code was issued");
+    return false;
+  }
+
+  const version = shopifyApiVersion();
   const productId = productGid(process.env.SHOPIFY_JOURNAL_PRODUCT_ID!);
   const startsAt = new Date();
   const endsAt = new Date(startsAt.getTime() + CODE_LIFETIME_MS);
@@ -124,8 +248,9 @@ async function createShopifyJournalCode(code: string): Promise<boolean> {
   return true;
 }
 
-async function issueCode(): Promise<string | null> {
+export async function issueJournalBonusCode(): Promise<string | null> {
   if (shopifyReady()) {
+    if (!(await getShopifyAccessToken())) return null;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const code = makeCode();
       try {
@@ -136,11 +261,12 @@ async function issueCode(): Promise<string | null> {
       }
     }
     logJournalBonusError("Shopify did not issue a journal gift code");
-  } else {
-    logJournalBonusError(
-      "Shopify journal gift is not configured. Need SHOPIFY_STORE_DOMAIN, SHOPIFY_ADMIN_ACCESS_TOKEN, and SHOPIFY_JOURNAL_PRODUCT_ID.",
-    );
+    return null;
   }
+
+  logJournalBonusError(
+    "Shopify journal gift is not configured. Need SHOPIFY_STORE_DOMAIN, SHOPIFY_JOURNAL_PRODUCT_ID, and either SHOPIFY_ADMIN_ACCESS_TOKEN or SHOPIFY_CLIENT_ID plus SHOPIFY_CLIENT_SECRET.",
+  );
 
   const fallback = process.env.JOURNAL_BONUS_CODE?.trim();
   if (fallback) {
@@ -162,7 +288,7 @@ export async function ensureJournalBonusCode(enrollment: EnrollmentRow): Promise
     const existing = journalBonusCodeFromEnrollment(enrollment);
     if (existing) return enrollment;
 
-    const code = await issueCode();
+    const code = await issueJournalBonusCode();
     if (!code) return enrollment;
 
     const metadata = {
