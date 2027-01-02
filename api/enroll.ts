@@ -29,8 +29,6 @@ const FIFTEEN_MIN_MS = 15 * 60 * 1000;
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 export async function POST(request: Request): Promise<Response> {
-  if (!hasCourseAuthEnv()) return missingBackend();
-
   let body: {
     email?: unknown;
     firstName?: unknown;
@@ -52,14 +50,22 @@ export async function POST(request: Request): Promise<Response> {
     return json({ ok: true, pendingConfirmation: true });
   }
 
+  const firstName =
+    typeof body.firstName === "string" ? body.firstName.trim().slice(0, 80) : "";
+  if (!firstName) {
+    return json({ error: "Please enter your first name." }, 400);
+  }
+
   const rawEmail = typeof body.email === "string" ? body.email : "";
   const email = normalizeEmail(rawEmail);
+  if (!email) {
+    return json({ error: "Please enter your email address." }, 400);
+  }
   if (!isValidEmail(email)) {
     return json({ error: "Please enter a valid email address." }, 400);
   }
 
-  const firstName =
-    typeof body.firstName === "string" ? body.firstName.trim().slice(0, 80) || null : null;
+  if (!hasCourseAuthEnv()) return missingBackend();
 
   const ip = getClientIp(request) || "unknown";
   const [ipLimit, emailLimit, dailyLimit] = await Promise.all([

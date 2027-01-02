@@ -5,6 +5,26 @@ import { detectBrowserTimeZone } from "../lib/timezones";
 import { readUtmParams } from "../lib/utm";
 import { saveWelcomeState } from "../lib/welcome";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function signupError(firstName: string, email: string): { message: string; field: "firstName" | "email" } | null {
+  const name = firstName.trim();
+  const address = email.trim();
+  if (!name && !address) {
+    return { message: "Please enter your first name and email address.", field: "firstName" };
+  }
+  if (!name) {
+    return { message: "Please enter your first name.", field: "firstName" };
+  }
+  if (!address) {
+    return { message: "Please enter your email address.", field: "email" };
+  }
+  if (address.length > 254 || !EMAIL_PATTERN.test(address)) {
+    return { message: "Please enter a valid email address.", field: "email" };
+  }
+  return null;
+}
+
 export default function EnrollForm({ submitLabel = "Join the Master Class Free" }: { submitLabel?: string }) {
   const navigate = useNavigate();
   const [firstName, setFirstName] = useState("");
@@ -13,22 +33,33 @@ export default function EnrollForm({ submitLabel = "Join the Master Class Free" 
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [invalidField, setInvalidField] = useState<"firstName" | "email" | null>(null);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
+    const problem = signupError(firstName, email);
+    if (problem) {
+      setError(problem.message);
+      setInvalidField(problem.field);
+      const fieldId = problem.field === "firstName" ? "enroll-first-name" : "enroll-email";
+      document.getElementById(fieldId)?.focus({ preventScroll: true });
+      return;
+    }
+
     setError(null);
+    setInvalidField(null);
     setSubmitting(true);
     try {
       const utm = readUtmParams();
       const result = await enroll({
-        firstName: firstName.trim() || undefined,
+        firstName: firstName.trim(),
         email: email.trim(),
         timezone,
         website,
         ...utm,
       });
       saveWelcomeState({
-        firstName: firstName.trim() || undefined,
+        firstName: firstName.trim(),
         journalBonusCode: result.journalBonusCode,
         journalDiscountUrl: result.journalDiscountUrl,
       });
@@ -51,11 +82,18 @@ export default function EnrollForm({ submitLabel = "Join the Master Class Free" 
             id="enroll-first-name"
             name="firstName"
             type="text"
+            required
             autoComplete="given-name"
             maxLength={80}
             value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
+            onChange={(e) => {
+              setFirstName(e.target.value);
+              if (error) setError(null);
+              if (invalidField) setInvalidField(null);
+            }}
             placeholder="First name"
+            aria-invalid={invalidField === "firstName" || undefined}
+            aria-describedby={error ? "enroll-error" : undefined}
             className="bfmc-field"
           />
         </div>
@@ -71,8 +109,14 @@ export default function EnrollForm({ submitLabel = "Join the Master Class Free" 
             autoComplete="email"
             maxLength={254}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (error) setError(null);
+              if (invalidField) setInvalidField(null);
+            }}
             placeholder="you@example.com"
+            aria-invalid={invalidField === "email" || undefined}
+            aria-describedby={error ? "enroll-error" : undefined}
             className="bfmc-field"
           />
         </div>
@@ -99,7 +143,7 @@ export default function EnrollForm({ submitLabel = "Join the Master Class Free" 
       </div>
 
       {error && (
-        <p role="alert" className="mt-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+        <p id="enroll-error" role="alert" className="v3-signup-error">
           {error}
         </p>
       )}

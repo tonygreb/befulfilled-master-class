@@ -389,6 +389,17 @@ h1, h2, h3, .font-heading { letter-spacing: -0.025em; }
   letter-spacing: 0.05em;
   box-shadow: 0 4px 0 var(--v3-gold-dark);
 }
+.v3-signup .v3-signup-error {
+  margin: 8px 4px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 196, 0, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
 .v3-signup-consent {
   margin: 8px 4px 2px;
   font-size: 11px;
